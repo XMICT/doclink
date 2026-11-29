@@ -22,17 +22,19 @@ Este repositorio renderiza y presenta la documentación técnica del proyecto. C
 │               └── openapi.yaml
 │
 └── doclink/                      ← este repositorio
-    ├── modules/                  ← generado por setup.js (gitignored)
-    │   ├── meta.json             ← generado: secciones y orden del sidebar raíz
-    │   └── [modulo]/             ← directorio real con symlinks por archivo
-    │       ├── meta.json         ← generado: páginas y orden del grupo
-    │       └── *.mdx → backend/  ← symlinks a los archivos fuente
+    ├── .generated/               ← generado por setup.js (gitignored)
+    │   ├── modules/
+    │   │   ├── meta.json         ← generado: secciones y orden del sidebar raíz
+    │   │   └── [modulo]/         ← directorio real con symlinks por archivo
+    │   │       ├── meta.json     ← generado: páginas y orden del grupo
+    │   │       └── *.mdx → backend/  ← symlinks a los archivos fuente
+    │   └── openapi/              ← specs expandidos y caché incremental
     └── scripts/
         ├── nav-resolve.js        ← compone index.json + fragmentos, resuelve rutas
         └── setup.js              ← recorre el árbol, crea symlinks y meta.json
 ```
 
-`modules/` está en `.gitignore`. Se regenera automáticamente antes de cada `dev` y `build`.
+`.generated/` (módulos y caché OpenAPI) está en `.gitignore`. Se regenera automáticamente antes de cada `dev` y `build`.
 
 ---
 
@@ -71,7 +73,7 @@ npm install
 npm run setup
 ```
 
-Lee `../[BACKEND_REPO]/docs/index.json`, compone el árbol y crea los symlinks en `modules/`. Se ejecuta automáticamente antes de `dev` y `build`.
+Lee `../[BACKEND_REPO]/docs/index.json`, compone el árbol y crea los symlinks en `.generated/modules/`. Se ejecuta automáticamente antes de `dev` y `build`.
 
 ---
 

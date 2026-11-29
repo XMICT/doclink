@@ -10,14 +10,16 @@ npm run build        # Genera symlinks y construye para producción
 npm run start        # Inicia el servidor de producción en el puerto 4000
 npm run setup        # Solo regenera los symlinks y meta.json (sin servidor)
 npm run types:check  # Verifica tipos TypeScript (fumadocs-mdx + next typegen + tsc)
-npm run actividades  # Valida .actividades/grafo.json y muestra el resumen (--todas, --github)
+npm run actividades  # Valida .activities/grafo.json y muestra el resumen (--todas, --github)
 ```
 
 No hay suite de tests en este repositorio.
 
-## Registro de actividades (`.actividades/`)
+## Registro de actividades (`.activities/`)
 
-Todo trabajo en este repo (fix, feat, refact…) queda registrado como un nodo en `.actividades/grafo.json`. Convenciones completas en [`.actividades/README.md`](.actividades/README.md); el formato lo define `.actividades/schema.json`.
+Carpeta **local y privada**: está en `.gitignore`, no se versiona ni se publica. Si no existe en tu copia, omite esta sección.
+
+Todo trabajo en este repo (fix, feat, refact…) queda registrado como un nodo en `.activities/grafo.json`. Convenciones completas en [`.activities/README.md`](.activities/README.md); el formato lo define `.activities/schema.json`.
 
 **Al empezar una actividad:**
 1. Busca en `grafo.json` si ya existe un nodo para ese trabajo. Si no, crea uno con el siguiente `DL-xxx` libre (nunca reutilices un ID). Incluye `titulo` (escenario desde la perspectiva del usuario, como en `COMMIT_STYLE.md`), `descripcion` de una o dos oraciones, `tipo`, `estado: en-curso` e `inicio`.
@@ -25,7 +27,7 @@ Todo trabajo en este repo (fix, feat, refact…) queda registrado como un nodo e
 3. Agrega las aristas `depende-de`, `corrige`, `reemplaza` o `relacionada` solo cuando la relación sea real y verificable. No inventes relaciones.
 4. La rama se llama solo con el folio (`DL-023`), sin prefijo de tipo ni slug, y parte de `origin/release`. El mismo ID va en el título del commit (`DL-023 Escenario…`).
 
-**Al avanzar:** mantén actualizados `rama`, `pr`, `commits` (hashes tal como quedan en `dev`), `estado`, `cierre`, `version` y `docs`. Los análisis largos van en `.actividades/docs/` y se enlazan desde `docs`; no se escriben dentro del JSON.
+**Al avanzar:** mantén actualizados `rama`, `pr`, `commits` (hashes tal como quedan en `dev`), `estado`, `cierre`, `version` y `docs`. Los análisis largos van en `.activities/docs/` y se enlazan desde `docs`; no se escriben dentro del JSON.
 
 **Siempre:** actualiza `actualizado` con la fecha del día y ejecuta `npm run actividades` después de editar el grafo. No des por terminada la edición mientras reporte errores. Al usuario menciónale los avisos; no los corrijas sin preguntar.
 
@@ -35,15 +37,15 @@ Todo trabajo en este repo (fix, feat, refact…) queda registrado como un nodo e
 
 ### Flujo de arranque
 
-1. `scripts/setup/index.js` resuelve el árbol de navegación desde `../[BACKEND_REPO]/docs/index.json`, crea symlinks en `modules/` y expande los specs OpenAPI. Ver [`scripts/CLAUDE.md`](scripts/CLAUDE.md) para la documentación completa del pipeline.
-2. `modules/` está en `.gitignore` y se regenera en cada `dev`/`build`.
-3. `source.config.ts` define la colección Fumadocs MDX apuntando a `modules/`.
+1. `scripts/setup/index.js` resuelve el árbol de navegación desde `../[BACKEND_REPO]/docs/index.json`, crea symlinks en `.generated/modules/` y expande los specs OpenAPI. Ver [`scripts/CLAUDE.md`](scripts/CLAUDE.md) para la documentación completa del pipeline.
+2. `.generated/` (`modules/` y `openapi/`) está en `.gitignore` y se regenera en cada `dev`/`build`.
+3. `source.config.ts` define la colección Fumadocs MDX apuntando a `.generated/modules/`.
 4. `lib/source.ts` es el hub central: inicializa el `loader` de Fumadocs combinando las páginas MDX con páginas virtuales OpenAPI, y exporta `getPageImage`, `getPageMarkdownUrl` y `getLLMText`.
-5. `lib/openapi.ts` lee `.openapi-cache/nav.json` (generado por el pipeline) y crea instancias OpenAPI por módulo usando `fumadocs-openapi`.
+5. `lib/openapi.ts` lee `.generated/openapi/nav.json` (generado por el pipeline) y crea instancias OpenAPI por módulo usando `fumadocs-openapi`.
 
 ### Symlinks y webpack
 
-`next.config.mjs` establece `config.resolve.symlinks = true` y `outputFileTracingRoot` al directorio padre del repo. Esto es imprescindible para que webpack resuelva los symlinks de `modules/` hacia el backend hermano.
+`next.config.mjs` establece `config.resolve.symlinks = true` y `outputFileTracingRoot` al directorio padre del repo. Esto es imprescindible para que webpack resuelva los symlinks de `.generated/modules/` hacia el backend hermano.
 
 ### Pipeline de build (`scripts/`)
 
@@ -65,7 +67,7 @@ Ver [`scripts/CLAUDE.md`](scripts/CLAUDE.md) para la documentación completa: á
 
 ### Validación de enlaces (`lib/remark-validate-links.ts`)
 
-Plugin remark que valida los enlaces markdown a `.md`/`.mdx` en cada build. Modo **híbrido** mientras los repos hermanos migran: acepta la ruta **física** (relativa al archivo, con `docs/`, p.ej. `../../compra/docs/flujo.mdx`) y la reescribe a su ubicación en `modules/`, y sigue aceptando la ruta **lógica** heredada (sin `docs/`). Los enlaces que no se pueden resolver (destino inexistente o fuera del nav) **no rompen el build**: se dejan como están y emiten un aviso `⚠ [enlaces]` con archivo, línea y la corrección sugerida cuando se puede. Pruebas: `node --test lib/remark-validate-links.test.mjs`.
+Plugin remark que valida los enlaces markdown a `.md`/`.mdx` en cada build. Modo **híbrido** mientras los repos hermanos migran: acepta la ruta **física** (relativa al archivo, con `docs/`, p.ej. `../../compra/docs/flujo.mdx`) y la reescribe a su ubicación en `.generated/modules/`, y sigue aceptando la ruta **lógica** heredada (sin `docs/`). Los enlaces que no se pueden resolver (destino inexistente o fuera del nav) **no rompen el build**: se dejan como están y emiten un aviso `⚠ [enlaces]` con archivo, línea y la corrección sugerida cuando se puede. Pruebas: `node --test lib/remark-validate-links.test.mjs`.
 
 ### Chat con IA (`app/api/chat/route.ts` + `components/ai/search.tsx`)
 

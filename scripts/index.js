@@ -34,8 +34,8 @@ function loadEnvLocal() {
 const env          = loadEnvLocal();
 const backendRepo  = env.BACKEND_REPO ?? process.env.BACKEND_REPO ?? 'backend';
 const backendPath  = path.resolve(rootDir, '..', backendRepo);
-const modulesPath  = path.join(rootDir, 'modules');
-const cacheDir     = path.join(rootDir, '.openapi-cache');
+const modulesPath  = path.join(rootDir, '.generated', 'modules');
+const cacheDir     = path.join(rootDir, '.generated', 'openapi');
 const manifestPath = path.join(cacheDir, '.manifest.json');
 
 if (!fs.existsSync(backendPath)) {

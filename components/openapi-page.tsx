@@ -2,8 +2,8 @@
 import { createOpenAPIPage } from 'fumadocs-openapi/ui';
 import type { OpenAPIPageProps } from 'fumadocs-openapi/ui';
 import type { CreateOpenAPIPageOptions } from 'fumadocs-openapi/ui';
-import type { ResultDisplayProps } from 'fumadocs-openapi/playground/client';
-import { DefaultResultDisplay } from 'fumadocs-openapi/playground/client';
+import type { ResultDisplayProps } from 'fumadocs-openapi/ui/playground/client';
+import { DefaultResultDisplay } from 'fumadocs-openapi/ui/playground/client';
 import { useMemo } from 'react';
 
 const MAX_LINES = 200;

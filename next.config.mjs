@@ -13,8 +13,16 @@ const config = {
   experimental: {
     externalDir: true,
   },
+  // El MDX compilado con includeProcessedMarkdown importa fumadocs-core/server desde cada
+  // archivo del backend (fuera de este repo); el alias lo resuelve desde doclink.
+  turbopack: {
+    resolveAlias: {
+      'fumadocs-core/server': 'fumadocs-core/server',
+    },
+  },
   webpack: (config) => {
     config.resolve.symlinks = true;
+    config.resolve.alias['fumadocs-core/server'] = fileURLToPath(import.meta.resolve('fumadocs-core/server'));
     return config;
   },
 };
