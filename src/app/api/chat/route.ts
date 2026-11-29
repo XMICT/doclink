@@ -1,7 +1,7 @@
 import { createLLMGateway } from '@llmgateway/ai-sdk-provider';
 import { convertToModelMessages, stepCountIs, streamText, tool } from 'ai';
 import { z } from 'zod';
-import { source } from '@/lib/source';
+import { source } from '@/modules/docs/source';
 import { Document, type DocumentData } from 'flexsearch';
 import type { ChatUIMessage, SearchTool } from '../../../components/ai/search';
 
