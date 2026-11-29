@@ -1,4 +1,6 @@
-import { getPageImage, getPageMarkdownUrl, source } from '@/modules/docs/source';
+import { getPageImage } from '@/modules/docs/og/image';
+import { getPageMarkdownUrl } from '@/modules/docs/llms/markdown';
+import { source } from '@/modules/docs/source';
 import {
   DocsBody,
   DocsDescription,

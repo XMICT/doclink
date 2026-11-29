@@ -1,4 +1,5 @@
-import { getLLMText, source } from '@/modules/docs/source';
+import { getLLMText } from '@/modules/docs/llms/markdown';
+import { source } from '@/modules/docs/source';
 
 export const revalidate = false;
 

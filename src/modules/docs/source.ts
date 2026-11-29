@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { loader } from 'fumadocs-core/source';
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
-import { docsContentRoute, docsImageRoute, docsRoute } from '@/shared/config';
+import { docsRoute } from '@/shared/config';
 import { openapi } from '@/modules/openapi/config';
 import { apiFiles } from '@/modules/openapi/virtual-pages';
 
@@ -29,29 +29,3 @@ export const source = loader({
     }],
   },
 });
-
-export function getPageImage(page: (typeof source)['$inferPage']) {
-  const segments = [...page.slugs, 'image.png'];
-  return {
-    segments,
-    url: `${docsImageRoute}/${segments.join('/')}`,
-  };
-}
-
-export function getPageMarkdownUrl(page: (typeof source)['$inferPage']) {
-  const segments = [...page.slugs, 'content.md'];
-  return {
-    segments,
-    url: `${docsContentRoute}/${segments.join('/')}`,
-  };
-}
-
-export async function getLLMText(page: (typeof source)['$inferPage']) {
-  const data = page.data as any;
-  if (typeof data.getText === 'function') {
-    const processed = await data.getText('processed');
-    return `# ${page.data.title} (${page.url})\n\n${processed}`;
-  }
-  // OpenAPI virtual page: use description as content
-  return `# ${page.data.title} (${page.url})\n\n${page.data.description ?? ''}`;
-}

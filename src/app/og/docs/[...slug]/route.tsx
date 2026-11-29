@@ -1,4 +1,5 @@
-import { getPageImage, source } from '@/modules/docs/source';
+import { getPageImage } from '@/modules/docs/og/image';
+import { source } from '@/modules/docs/source';
 import { notFound } from 'next/navigation';
 import { ImageResponse } from 'next/og';
 import { generate as DefaultImage } from 'fumadocs-ui/og';
