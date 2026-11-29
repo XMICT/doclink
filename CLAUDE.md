@@ -69,9 +69,11 @@ Ver [`scripts/CLAUDE.md`](scripts/CLAUDE.md) para la documentación completa: á
 
 Plugin remark que valida los enlaces markdown a `.md`/`.mdx` en cada build. Modo **híbrido** mientras los repos hermanos migran: acepta la ruta **física** (relativa al archivo, con `docs/`, p.ej. `../../compra/docs/flujo.mdx`) y la reescribe a su ubicación en `.generated/modules/`, y sigue aceptando la ruta **lógica** heredada (sin `docs/`). Los enlaces que no se pueden resolver (destino inexistente o fuera del nav) **no rompen el build**: se dejan como están y emiten un aviso `⚠ [enlaces]` con archivo, línea y la corrección sugerida cuando se puede. Pruebas: `node --test src/modules/docs/links/remark-validate-links.test.mjs`.
 
-### Chat con IA (`src/app/api/chat/route.ts` + `src/modules/ai-chat/search.tsx`)
+### Chat con IA (`src/app/api/chat/route.ts` + `src/modules/ai-chat/`)
 
 El endpoint POST `/api/chat` busca páginas relevantes usando `getLLMText` de `src/modules/docs/llms/markdown.ts` y hace streaming de la respuesta via `@llmgateway/ai-sdk-provider`. Requiere `LLM_GATEWAY_API_KEY` en `.env.local`.
+
+El panel de chat vive en `src/modules/ai-chat/`: `context.tsx` (proveedor y hooks), `panel.tsx`, `input.tsx`, `message-list.tsx`, `trigger.tsx`, `hotkey.ts`, `markdown.tsx` y los tipos compartidos con la ruta en `types.ts`. Hoy ningún layout monta `AISearch`, `AISearchTrigger` ni `AISearchPanel`: el endpoint existe, pero la interfaz no está conectada a ninguna página.
 
 ## Environment
 
