@@ -32,3 +32,5 @@ package-lock.json
 # docker
 Dockerfile
 docker-compose.yml
+# actividades (registro privado, no se versiona)
+.activities/
