@@ -3,8 +3,7 @@
 
 # generated content
 .source
-/modules/
-/.openapi-cache/
+/.generated/
 /.understand-anything
 
 # test & build

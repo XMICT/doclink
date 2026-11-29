@@ -10,7 +10,7 @@ const docsSource = docs.toFumadocsSource();
 
 type SourceFile = (typeof docsSource.files)[number];
 
-const navCachePath = path.join(process.cwd(), '.openapi-cache', 'nav.json');
+const navCachePath = path.join(process.cwd(), '.generated', 'openapi', 'nav.json');
 const pageTitles: Record<string, string> = fs.existsSync(navCachePath)
   ? (JSON.parse(fs.readFileSync(navCachePath, 'utf-8')).pageTitles ?? {})
   : {};

@@ -134,8 +134,8 @@ function loadEnvLocal(): Record<string, string> {
 let defaultContext: LinkContext | undefined;
 function getDefaultContext(): LinkContext {
   return (defaultContext ??= buildLinkContext(
-    path.join(process.cwd(), 'modules'),
-    path.join(process.cwd(), '.openapi-cache', 'nav.json'),
+    path.join(process.cwd(), '.generated', 'modules'),
+    path.join(process.cwd(), '.generated', 'openapi', 'nav.json'),
   ));
 }
 

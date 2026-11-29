@@ -1,6 +1,6 @@
 # scripts/
 
-Pipeline de build de doclink. Se ejecuta antes de que Next.js compile: lee el contenido del backend hermano, construye symlinks en `modules/` y expande los specs OpenAPI. Sin este pipeline, `modules/` está vacío y la app no tiene nada que mostrar.
+Pipeline de build de doclink. Se ejecuta antes de que Next.js compile: lee el contenido del backend hermano, construye symlinks en `.generated/modules/` y expande los specs OpenAPI. Sin este pipeline, `.generated/modules/` está vacío y la app no tiene nada que mostrar.
 
 ## Punto de entrada
 
@@ -55,7 +55,7 @@ Todas las rutas (`file`, `spec`) son **absolutas** al backend. El llamador no ne
 
 ## Fase 2 — Sincronización de archivos (`sync/modules.js`)
 
-Recorre el árbol de nav y materializa `modules/` con symlinks y metadatos.
+Recorre el árbol de nav y materializa `.generated/modules/` con symlinks y metadatos.
 
 ### `symlinkPage(absFile, backendPath, modulesPath)`
 
@@ -63,7 +63,7 @@ Divide la ruta en `prefix` (módulo) + `rest` (path dentro de `docs/`):
 
 ```
 backend/compra/docs/introduccion.mdx
-  → modules/compra/introduccion.mdx  (symlink)
+  → .generated/modules/compra/introduccion.mdx  (symlink)
   → devuelve { folderRel: 'compra', name: 'introduccion' }
 ```
 
@@ -71,7 +71,7 @@ backend/compra/docs/introduccion.mdx
 
 Devuelve `{ layoutNode }`. Llamar `layoutNode(node)` por cada nodo del árbol:
 
-- `page` → crea symlink en su ubicación natural (`modules/<módulo>/<nombre>.mdx`), devuelve path relativo para `meta.json`
+- `page` → crea symlink en su ubicación natural (`.generated/modules/<módulo>/<nombre>.mdx`), devuelve path relativo para `meta.json`
 - `group` → crea `meta.json` en su carpeta; gestiona subgrupos recursivamente
 - `api` → registra el spec en el array `apis[]` (se procesa en fase 3), devuelve `'<id>/api'`
 
@@ -80,9 +80,9 @@ Devuelve `{ layoutNode }`. Llamar `layoutNode(node)` por cada nodo del árbol:
 Cuando un nodo `group` anidado se procesa, se activa `forceDir = '<módulo>/<slug-subgrupo>'`. En este contexto las páginas **no se mueven**: siguen en su ubicación natural. El `meta.json` del subgrupo las referencia con `../`:
 
 ```
-backend/cxp/docs/listar.mdx  →  modules/cxp/listar.mdx  (symlink, no se mueve)
+backend/cxp/docs/listar.mdx  →  .generated/modules/cxp/listar.mdx  (symlink, no se mueve)
 
-modules/cxp/consultas/meta.json:
+.generated/modules/cxp/consultas/meta.json:
   { "title": "Consultas", "pages": ["../listar", "../obtener"] }
 ```
 
@@ -98,7 +98,7 @@ pages.push(path.relative(forceDir, `${id}/api`));
 
 ### `meta.json` raíz
 
-Al terminar, `index.js` escribe `modules/meta.json` con todas las secciones como separadores de Fumadocs:
+Al terminar, `index.js` escribe `.generated/modules/meta.json` con todas las secciones como separadores de Fumadocs:
 
 ```json
 { "pages": ["---Compra---", "compra/introduccion", "compra/api", ...] }
@@ -119,9 +119,9 @@ Antes de expandir, se calcula un fingerprint SHA-256 que incluye:
 3. Hash de las dependencias externas (`$ref` a archivos y `schema: "<ruta>"`)
 4. `OPENAPI_CACHE_VERSION` (en `cache.js`): se incrementa cuando cambia la lógica de expansión, para que las expansiones cacheadas con la lógica anterior se regeneren aunque los specs no hayan cambiado
 
-Si el fingerprint coincide con `.openapi-cache/.manifest.json` y el `.yaml` expandido existe → se salta. Esto hace que `npm run setup` sea casi instantáneo en runs sin cambios.
+Si el fingerprint coincide con `.generated/openapi/.manifest.json` y el `.yaml` expandido existe → se salta. Esto hace que `npm run setup` sea casi instantáneo en runs sin cambios.
 
-Al final se poda `.openapi-cache/` eliminando YAMLs huérfanos (specs que ya no están en el árbol de nav).
+Al final se poda `.generated/openapi/` eliminando YAMLs huérfanos (specs que ya no están en el árbol de nav).
 
 ### `openapi/expander.js` — Marcadores custom
 
@@ -205,12 +205,12 @@ Los resultados se cachean en memoria (Map de Promises) en ambos lados: en `intro
 ## Output del pipeline
 
 ```
-.openapi-cache/
+.generated/openapi/
   nav.json          ← lista de specs { id, title, spec, mode, baseDir, content }
   <id>.yaml         ← spec expandido por módulo (ej: compra.yaml)
   .manifest.json    ← fingerprints para caché incremental
 
-modules/
+.generated/modules/
   meta.json         ← separadores de sección para Fumadocs
   <modulo>/
     meta.json       ← { title, pages: [...] } para Fumadocs
@@ -218,7 +218,7 @@ modules/
     api/            ← generado por fumadocs-openapi en tiempo de build
 ```
 
-`lib/openapi.ts` lee `.openapi-cache/nav.json` para saber qué módulos tienen API y con qué spec (expandido si había marcadores, original si no).
+`lib/openapi.ts` lee `.generated/openapi/nav.json` para saber qué módulos tienen API y con qué spec (expandido si había marcadores, original si no).
 
 ---
 

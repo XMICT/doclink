@@ -4,7 +4,7 @@ import { remarkMdxMermaid } from 'fumadocs-core/mdx-plugins';
 import { remarkValidateLinks } from './lib/remark-validate-links';
 
 export const docs = defineDocs({
-  dir: 'modules',
+  dir: '.generated/modules',
   docs: {
     schema: pageSchema,
     postprocess: {
