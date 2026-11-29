@@ -218,7 +218,7 @@ Los resultados se cachean en memoria (Map de Promises) en ambos lados: en `intro
     api/            ← generado por fumadocs-openapi en tiempo de build
 ```
 
-`lib/openapi.ts` lee `.generated/openapi/nav.json` para saber qué módulos tienen API y con qué spec (expandido si había marcadores, original si no).
+`src/lib/openapi.ts` lee `.generated/openapi/nav.json` para saber qué módulos tienen API y con qué spec (expandido si había marcadores, original si no).
 
 ---
 
