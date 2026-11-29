@@ -15,20 +15,10 @@ import { Loader2, MessageCircleIcon, RefreshCw, SearchIcon, Send, X } from 'luci
 import { cn } from '@/shared/cn';
 import { buttonVariants } from '@/shared/ui/button';
 import { useChat, type UseChatHelpers } from '@ai-sdk/react';
-import { DefaultChatTransport, type Tool, type UIMessage, type UIToolInvocation } from 'ai';
-import { Markdown } from '../markdown';
+import { DefaultChatTransport, type Tool, type UIToolInvocation } from 'ai';
+import { Markdown } from './markdown';
+import type { ChatUIMessage, SearchTool } from './types';
 import { Presence } from '@radix-ui/react-presence';
-
-export type ChatUIMessage = UIMessage<
-  never,
-  {
-    client: {
-      location: string;
-    };
-  }
->;
-
-export type SearchTool = Tool<{ query: string; limit: number }>;
 
 const Context = createContext<{
   open: boolean;

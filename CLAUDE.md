@@ -57,7 +57,7 @@ Ver [`scripts/CLAUDE.md`](scripts/CLAUDE.md) para la documentación completa: á
 |---|---|
 | **UI** | `src/app/(home)/`, `src/app/docs/layout.tsx`, `src/app/layout.tsx`, `src/app/global.css`, `src/app/not-found.tsx` |
 | **API / Rutas** | `src/app/api/`, `src/app/og/`, `src/app/llms*/`, `src/app/docs/[[...slug]]/page.tsx` |
-| **Componentes** | `src/components/` y `src/modules/openapi/page.tsx` — AI search panel, MDX registry, Mermaid, OpenAPI playground |
+| **Componentes** | `src/modules/ai-chat/`, `src/modules/docs/mdx/` y `src/modules/openapi/page.tsx` — panel de chat con IA, registro MDX, Mermaid, playground OpenAPI |
 | **Servicios** | `src/lib/` y `src/modules/openapi/` — fuente Fumadocs, config y páginas virtuales OpenAPI, layout options; `src/shared/` — constantes y utilidades |
 | **Build** | `scripts/`, `next.config.mjs`, `source.config.ts`, `postcss.config.mjs` |
 
@@ -69,7 +69,7 @@ Ver [`scripts/CLAUDE.md`](scripts/CLAUDE.md) para la documentación completa: á
 
 Plugin remark que valida los enlaces markdown a `.md`/`.mdx` en cada build. Modo **híbrido** mientras los repos hermanos migran: acepta la ruta **física** (relativa al archivo, con `docs/`, p.ej. `../../compra/docs/flujo.mdx`) y la reescribe a su ubicación en `.generated/modules/`, y sigue aceptando la ruta **lógica** heredada (sin `docs/`). Los enlaces que no se pueden resolver (destino inexistente o fuera del nav) **no rompen el build**: se dejan como están y emiten un aviso `⚠ [enlaces]` con archivo, línea y la corrección sugerida cuando se puede. Pruebas: `node --test src/modules/docs/links/remark-validate-links.test.mjs`.
 
-### Chat con IA (`src/app/api/chat/route.ts` + `src/components/ai/search.tsx`)
+### Chat con IA (`src/app/api/chat/route.ts` + `src/modules/ai-chat/search.tsx`)
 
 El endpoint POST `/api/chat` busca páginas relevantes usando `getLLMText` de `src/modules/docs/llms/markdown.ts` y hace streaming de la respuesta via `@llmgateway/ai-sdk-provider`. Requiere `LLM_GATEWAY_API_KEY` en `.env.local`.
 

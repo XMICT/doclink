@@ -3,7 +3,7 @@ import { convertToModelMessages, stepCountIs, streamText, tool } from 'ai';
 import { z } from 'zod';
 import { source } from '@/modules/docs/source';
 import { Document, type DocumentData } from 'flexsearch';
-import type { ChatUIMessage, SearchTool } from '../../../components/ai/search';
+import type { ChatUIMessage, SearchTool } from '@/modules/ai-chat/types';
 
 interface CustomDocument extends DocumentData {
   url: string;
