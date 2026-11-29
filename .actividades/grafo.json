@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "proyecto": "doclink",
-  "actualizado": "2026-11-10",
+  "actualizado": "2026-11-28",
   "nodos": [
     {
       "id": "EP-01",
@@ -453,6 +453,16 @@
       "version": "v0.3.0",
       "inicio": "2026-11-03",
       "cierre": "2026-11-10"
+    },
+    {
+      "id": "DL-027",
+      "tipo": "chore",
+      "titulo": "Las dependencias del proyecto están al día y solo se instala lo que se usa",
+      "descripcion": "Se actualizan todas las dependencias (incluidas AI SDK 7, fumadocs-openapi 12, mermaid 12 y TypeScript 7), se declaran las que el código importaba sin listar (js-yaml, vfile, @types/mdast) y se quita postcss.",
+      "estado": "en-curso",
+      "rama": "DL-027",
+      "inicio": "2026-11-28",
+      "nota": "fumadocs-core/server se alias en next.config.mjs porque el MDX compilado lo importa desde ../revisiones. El build completo falla en el prerender por {fecha} en tarjeta_almacen/docs/flujo.mdx del backend, igual que antes de actualizar."
     }
   ],
   "aristas": [
@@ -655,6 +665,11 @@
     {
       "de": "DL-026",
       "a": "EP-02",
+      "tipo": "parte-de"
+    },
+    {
+      "de": "DL-027",
+      "a": "EP-03",
       "tipo": "parte-de"
     }
   ]
