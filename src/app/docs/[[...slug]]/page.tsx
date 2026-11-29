@@ -12,7 +12,7 @@ import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { gitConfig } from '@/shared/config';
-import { OpenAPIPageClient } from '@/components/openapi-page';
+import { OpenAPIPageClient } from '@/modules/openapi/page';
 import type { OpenAPIPageData } from 'fumadocs-openapi/server';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {

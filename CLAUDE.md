@@ -41,7 +41,7 @@ Todo trabajo en este repo (fix, feat, refact…) queda registrado como un nodo e
 2. `.generated/` (`modules/` y `openapi/`) está en `.gitignore` y se regenera en cada `dev`/`build`.
 3. `source.config.ts` define la colección Fumadocs MDX apuntando a `.generated/modules/`.
 4. `src/lib/source.ts` es el hub central: inicializa el `loader` de Fumadocs combinando las páginas MDX con páginas virtuales OpenAPI, y exporta `getPageImage`, `getPageMarkdownUrl` y `getLLMText`.
-5. `src/lib/openapi.ts` lee `.generated/openapi/nav.json` (generado por el pipeline) y crea instancias OpenAPI por módulo usando `fumadocs-openapi`.
+5. `src/modules/openapi/config.ts` lee `.generated/openapi/nav.json` (generado por el pipeline) y crea instancias OpenAPI por módulo usando `fumadocs-openapi`.
 
 ### Symlinks y webpack
 
@@ -57,8 +57,8 @@ Ver [`scripts/CLAUDE.md`](scripts/CLAUDE.md) para la documentación completa: á
 |---|---|
 | **UI** | `src/app/(home)/`, `src/app/docs/layout.tsx`, `src/app/layout.tsx`, `src/app/global.css`, `src/app/not-found.tsx` |
 | **API / Rutas** | `src/app/api/`, `src/app/og/`, `src/app/llms*/`, `src/app/docs/[[...slug]]/page.tsx` |
-| **Componentes** | `src/components/` — AI search panel, MDX registry, Mermaid, OpenAPI playground |
-| **Servicios** | `src/lib/` — fuente Fumadocs, config OpenAPI, constantes, layout options, proxy |
+| **Componentes** | `src/components/` y `src/modules/openapi/page.tsx` — AI search panel, MDX registry, Mermaid, OpenAPI playground |
+| **Servicios** | `src/lib/` y `src/modules/openapi/` — fuente Fumadocs, config y páginas virtuales OpenAPI, layout options; `src/shared/` — constantes y utilidades |
 | **Build** | `scripts/`, `next.config.mjs`, `source.config.ts`, `postcss.config.mjs` |
 
 ### Proxy y negociación de contenido (`src/proxy.ts`)
