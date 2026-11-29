@@ -11,7 +11,7 @@ import { notFound, redirect } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { gitConfig } from '@/lib/shared';
+import { gitConfig } from '@/shared/config';
 import { OpenAPIPageClient } from '@/components/openapi-page';
 import type { OpenAPIPageData } from 'fumadocs-openapi/server';
 

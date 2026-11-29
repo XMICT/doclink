@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { loader } from 'fumadocs-core/source';
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
-import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
+import { docsContentRoute, docsImageRoute, docsRoute } from '@/shared/config';
 import { openapi, openapiByModule, apiNodes, type ApiNode } from './openapi';
 
 const docsSource = docs.toFumadocsSource();
