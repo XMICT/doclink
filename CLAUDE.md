@@ -15,6 +15,11 @@ npm run actividades  # Valida .activities/grafo.json y muestra el resumen (--tod
 
 No hay un script `npm test`: las pruebas son archivos `*.test.*` junto al código que prueban y se corren con `node --test <archivo>` (hoy: `src/modules/docs/plugins/`, `scripts/nav/` y `scripts/openapi/`).
 
+## Convenciones de commits y de código (`.claude/`)
+
+- **Commits:** la regla [`.claude/rules/commit-style.md`](.claude/rules/commit-style.md) se carga sola en cada sesión. Define el formato del título (`DL-xxx Escenario…`) y las líneas `- type(scope) descripción`.
+- **Estilo de código:** la skill `coding-style` ([`.claude/skills/coding-style/`](.claude/skills/coding-style/SKILL.md)) se activa al escribir, revisar o refactorizar código. Su `SKILL.md` es un índice y el detalle está en `references/` por tema (principios, arquitectura, nomenclatura, errores, asincronía…).
+
 ## Registro de actividades (`.activities/`)
 
 Carpeta **local y privada**: está en `.gitignore`, no se versiona ni se publica. Si no existe en tu copia, omite esta sección.
@@ -22,7 +27,7 @@ Carpeta **local y privada**: está en `.gitignore`, no se versiona ni se publica
 Todo trabajo en este repo (fix, feat, refact…) queda registrado como un nodo en `.activities/grafo.json`. Convenciones completas en [`.activities/README.md`](.activities/README.md); el formato lo define `.activities/schema.json`.
 
 **Al empezar una actividad:**
-1. Busca en `grafo.json` si ya existe un nodo para ese trabajo. Si no, crea uno con el siguiente `DL-xxx` libre (nunca reutilices un ID). Incluye `titulo` (escenario desde la perspectiva del usuario, como en `COMMIT_STYLE.md`), `descripcion` de una o dos oraciones, `tipo`, `estado: en-curso` e `inicio`.
+1. Busca en `grafo.json` si ya existe un nodo para ese trabajo. Si no, crea uno con el siguiente `DL-xxx` libre (nunca reutilices un ID). Incluye `titulo` (escenario desde la perspectiva del usuario, como en la regla `.claude/rules/commit-style.md`), `descripcion` de una o dos oraciones, `tipo`, `estado: en-curso` e `inicio`.
 2. Agrega su arista `parte-de` hacia la épica que corresponda. Si ninguna encaja, propón una nueva `EP-xx` al usuario antes de crearla.
 3. Agrega las aristas `depende-de`, `corrige`, `reemplaza` o `relacionada` solo cuando la relación sea real y verificable. No inventes relaciones.
 4. La rama se llama solo con el folio (`DL-023`), sin prefijo de tipo ni slug, y parte de `origin/release`. El mismo ID va en el título del commit (`DL-023 Escenario…`).
