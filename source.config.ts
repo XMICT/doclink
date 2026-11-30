@@ -1,7 +1,7 @@
 import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 import { remarkMdxMermaid } from 'fumadocs-core/mdx-plugins';
-import { remarkValidateLinks } from './src/modules/docs/links/remark-validate-links';
+import { remarkValidateLinks } from './src/modules/docs/remark-validate-links';
 
 export const docs = defineDocs({
   dir: '.generated/modules',

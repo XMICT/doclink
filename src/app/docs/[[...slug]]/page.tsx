@@ -1,5 +1,5 @@
-import { getPageImage } from '@/modules/docs/og/image';
-import { getPageMarkdownUrl } from '@/modules/docs/llms/markdown';
+import { getPageImage } from '@/modules/docs/og';
+import { getPageMarkdownUrl } from '@/modules/docs/llms';
 import { source } from '@/modules/docs/source';
 import {
   DocsBody,

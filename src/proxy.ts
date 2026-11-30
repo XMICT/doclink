@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { rewriteToMarkdown } from '@/modules/docs/llms/negotiation';
+import { rewriteToMarkdown } from '@/modules/docs/llms';
 
 export default function proxy(request: NextRequest) {
   const markdownUrl = rewriteToMarkdown(request);

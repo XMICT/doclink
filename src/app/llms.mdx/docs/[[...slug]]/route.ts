@@ -1,4 +1,4 @@
-import { getLLMText, getPageMarkdownUrl } from '@/modules/docs/llms/markdown';
+import { getLLMText, getPageMarkdownUrl } from '@/modules/docs/llms';
 import { source } from '@/modules/docs/source';
 import { notFound } from 'next/navigation';
 

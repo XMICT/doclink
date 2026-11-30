@@ -1,4 +1,4 @@
-import { getPageImage } from '@/modules/docs/og/image';
+import { getPageImage } from '@/modules/docs/og';
 import { source } from '@/modules/docs/source';
 import { notFound } from 'next/navigation';
 import { ImageResponse } from 'next/og';
