@@ -44,7 +44,7 @@ const env = loadEnvLocal();
 export const apiUrl = env.API_URL ?? process.env.API_URL;
 const cacheDir = path.join(process.cwd(), '.generated', 'openapi');
 
-// Lista de nodos api resuelta por scripts/setup.js (corre antes de dev/build).
+// Lista de nodos api resuelta por scripts/index.js (corre antes de dev/build).
 const navPath = path.join(cacheDir, 'nav.json');
 export const apiNodes: ApiNode[] = fs.existsSync(navPath)
   ? (JSON.parse(fs.readFileSync(navPath, 'utf-8')).apis as ApiNode[])
