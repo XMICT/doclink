@@ -1,4 +1,4 @@
-import { openapi, apiUrl } from '@/modules/openapi/config';
+import { openapi, apiUrl } from '@/modules/openapi/services/openapi';
 
 const proxy = openapi.createProxy({
   allowedOrigins: apiUrl ? [new URL(apiUrl).origin] : undefined,

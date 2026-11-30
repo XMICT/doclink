@@ -1,5 +1,5 @@
-import { getLLMText } from '@/modules/docs/llms';
-import { source } from '@/modules/docs/source';
+import { getLLMText } from '@/modules/docs/services/llms';
+import { source } from '@/modules/docs/services/source';
 
 export const revalidate = false;
 

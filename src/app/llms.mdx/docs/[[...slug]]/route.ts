@@ -1,5 +1,5 @@
-import { getLLMText, getPageMarkdownUrl } from '@/modules/docs/llms';
-import { source } from '@/modules/docs/source';
+import { getLLMText, getPageMarkdownUrl } from '@/modules/docs/services/llms';
+import { source } from '@/modules/docs/services/source';
 import { notFound } from 'next/navigation';
 
 export const revalidate = false;

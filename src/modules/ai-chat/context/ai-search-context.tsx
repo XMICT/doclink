@@ -2,7 +2,7 @@
 import { createContext, type ReactNode, use, useMemo, useState } from 'react';
 import { useChat, type UseChatHelpers } from '@ai-sdk/react';
 import { DefaultChatTransport } from 'ai';
-import type { ChatUIMessage } from './types';
+import type { ChatUIMessage } from '@/modules/ai-chat/types/chat';
 
 const Context = createContext<{
   open: boolean;

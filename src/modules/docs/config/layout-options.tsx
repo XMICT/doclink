@@ -1,5 +1,5 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { appName, gitConfig } from '@/shared/config';
+import { appName, gitConfig } from '@/shared/config/app';
 
 export function baseOptions(): BaseLayoutProps {
   return {

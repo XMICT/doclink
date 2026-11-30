@@ -1,9 +1,9 @@
 'use client';
 import { type ComponentProps, type SyntheticEvent, useEffect, useRef, useState } from 'react';
 import { Loader2, RefreshCw, Send } from 'lucide-react';
-import { cn } from '@/shared/cn';
-import { buttonVariants } from '@/shared/ui/button';
-import { useChatContext } from './context';
+import { cn } from '@/shared/utils/cn';
+import { buttonVariants } from '@/shared/components/button';
+import { useChatContext } from '@/modules/ai-chat/context/ai-search-context';
 
 export function AISearchInputActions() {
   const { messages, status, setMessages, regenerate } = useChatContext();

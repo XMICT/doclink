@@ -1,6 +1,6 @@
-import { getPageImage } from '@/modules/docs/og';
-import { getPageMarkdownUrl } from '@/modules/docs/llms';
-import { source } from '@/modules/docs/source';
+import { getPageImage } from '@/modules/docs/services/og';
+import { getPageMarkdownUrl } from '@/modules/docs/services/llms';
+import { source } from '@/modules/docs/services/source';
 import {
   DocsBody,
   DocsDescription,
@@ -10,11 +10,11 @@ import {
   ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/docs/page';
 import { notFound, redirect } from 'next/navigation';
-import { getMDXComponents } from '@/modules/docs/mdx';
+import { getMDXComponents } from '@/modules/docs/components/mdx-components';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { gitConfig } from '@/shared/config';
-import { OpenAPIPageClient } from '@/modules/openapi/page';
+import { gitConfig } from '@/shared/config/app';
+import { OpenAPIPageClient } from '@/modules/openapi/components/openapi-page';
 import type { OpenAPIPageData } from 'fumadocs-openapi/server';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {

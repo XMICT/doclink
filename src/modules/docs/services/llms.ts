@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
-import { docsContentRoute, docsRoute } from '@/shared/config';
+import { docsContentRoute, docsRoute } from '@/shared/config/app';
 import type { source } from './source';
 
 export function getPageMarkdownUrl(page: (typeof source)['$inferPage']) {

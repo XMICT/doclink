@@ -1,4 +1,4 @@
-import { docsImageRoute } from '@/shared/config';
+import { docsImageRoute } from '@/shared/config/app';
 import type { source } from './source';
 
 export function getPageImage(page: (typeof source)['$inferPage']) {

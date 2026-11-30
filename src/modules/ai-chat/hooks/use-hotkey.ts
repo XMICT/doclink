@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useEffectEvent } from 'react';
-import { useAISearchContext } from './context';
+import { useAISearchContext } from '@/modules/ai-chat/context/ai-search-context';
 
 export function useHotKey() {
   const { open, setOpen } = useAISearchContext();

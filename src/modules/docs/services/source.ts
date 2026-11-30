@@ -3,9 +3,9 @@ import fs from 'fs';
 import path from 'path';
 import { loader } from 'fumadocs-core/source';
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
-import { docsRoute } from '@/shared/config';
-import { openapi } from '@/modules/openapi/config';
-import { apiFiles } from '@/modules/openapi/virtual-pages';
+import { docsRoute } from '@/shared/config/app';
+import { openapi } from '@/modules/openapi/services/openapi';
+import { apiFiles } from '@/modules/openapi/services/virtual-pages';
 
 const docsSource = docs.toFumadocsSource();
 

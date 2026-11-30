@@ -1,6 +1,6 @@
 import path from 'path';
 import type { docs } from 'collections/server';
-import { openapiByModule, apiNodes, type ApiNode } from './config';
+import { openapiByModule, apiNodes, type ApiNode } from './openapi';
 
 type SourceFile = ReturnType<(typeof docs)['toFumadocsSource']>['files'][number];
 

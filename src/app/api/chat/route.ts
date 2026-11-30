@@ -1,9 +1,9 @@
 import { createLLMGateway } from '@llmgateway/ai-sdk-provider';
 import { convertToModelMessages, stepCountIs, streamText, tool } from 'ai';
 import { z } from 'zod';
-import { source } from '@/modules/docs/source';
+import { source } from '@/modules/docs/services/source';
 import { Document, type DocumentData } from 'flexsearch';
-import type { ChatUIMessage, SearchTool } from '@/modules/ai-chat/types';
+import type { ChatUIMessage, SearchTool } from '@/modules/ai-chat/types/chat';
 
 interface CustomDocument extends DocumentData {
   url: string;

@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps } from 'react';
-import { cn } from '@/shared/cn';
-import { useAISearchContext } from './context';
+import { cn } from '@/shared/utils/cn';
+import { useAISearchContext } from '@/modules/ai-chat/context/ai-search-context';
 
 export function AISearchTrigger({
   position = 'default',

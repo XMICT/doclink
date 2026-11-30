@@ -40,8 +40,8 @@ Todo trabajo en este repo (fix, feat, refact…) queda registrado como un nodo e
 1. `scripts/index.js` resuelve el árbol de navegación desde `../[BACKEND_REPO]/docs/index.json`, crea symlinks en `.generated/modules/` y expande los specs OpenAPI. Ver [`scripts/CLAUDE.md`](scripts/CLAUDE.md) para la documentación completa del pipeline.
 2. `.generated/` (`modules/` y `openapi/`) está en `.gitignore` y se regenera en cada `dev`/`build`.
 3. `source.config.ts` define la colección Fumadocs MDX apuntando a `.generated/modules/`.
-4. `src/modules/docs/source.ts` es el hub central: inicializa el `loader` de Fumadocs combinando las páginas MDX con páginas virtuales OpenAPI, y exporta el `source`; `getPageImage` vive en `src/modules/docs/og.ts` y `getPageMarkdownUrl` y `getLLMText` en `src/modules/docs/llms.ts`.
-5. `src/modules/openapi/config.ts` lee `.generated/openapi/nav.json` (generado por el pipeline) y crea instancias OpenAPI por módulo usando `fumadocs-openapi`.
+4. `src/modules/docs/services/source.ts` es el hub central: inicializa el `loader` de Fumadocs combinando las páginas MDX con páginas virtuales OpenAPI, y exporta el `source`; `getPageImage` vive en `src/modules/docs/services/og.ts` y `getPageMarkdownUrl` y `getLLMText` en `src/modules/docs/services/llms.ts`.
+5. `src/modules/openapi/services/openapi.ts` lee `.generated/openapi/nav.json` (generado por el pipeline) y crea instancias OpenAPI por módulo usando `fumadocs-openapi`.
 
 ### Symlinks y webpack
 
@@ -53,45 +53,51 @@ Ver [`scripts/CLAUDE.md`](scripts/CLAUDE.md) para la documentación completa: á
 
 ### Estructura del código (`src/`)
 
-El código sigue la estrategia «archivos fuera de `app`» de Next.js: `src/app/` solo define rutas (cada archivo importa de un módulo) y la lógica se agrupa por funcionalidad en `src/modules/`.
+El código sigue la estrategia «archivos fuera de `app`» de Next.js: `src/app/` solo define rutas (cada archivo importa de un módulo) y la lógica se agrupa por funcionalidad en `src/modules/`. Dentro de cada módulo (y de `shared/`) los archivos se separan por tipo, como pide `CODING_STYLE.md`.
 
 ```
 src/
-├── app/                      rutas (páginas, route handlers, layouts); sin lógica propia salvo api/chat
-├── proxy.ts                  middleware de Next; delega en modules/docs/llms.ts
+├── app/                          rutas (páginas, route handlers, layouts); sin lógica propia salvo api/chat
+├── proxy.ts                      middleware de Next; delega en modules/docs/services/llms.ts
 ├── modules/
-│   ├── docs/                 render de la documentación
-│   │   ├── source.ts         loader de Fumadocs (MDX + páginas virtuales OpenAPI)
-│   │   ├── layout.tsx        opciones del navbar (baseOptions)
-│   │   ├── mdx.tsx, mermaid.tsx, card-with-icon.tsx
-│   │   ├── llms.ts           versión Markdown para IA y su negociación
-│   │   ├── og.ts             URL de la imagen de vista previa
-│   │   └── remark-validate-links.ts (+ test)
-│   ├── openapi/              referencia de APIs y playground
-│   │   ├── config.ts         instancias createOpenAPI y nodos de nav.json
-│   │   ├── virtual-pages.ts  archivos virtuales que se suman al loader
-│   │   └── page.tsx          página de operación (cliente)
-│   └── ai-chat/              asistente de IA (types, context, panel, input, message-list, trigger, hotkey, markdown)
-└── shared/                   config.ts (constantes), cn.ts, ui/button.tsx
+│   ├── docs/                     render de la documentación
+│   │   ├── components/           mdx-components, mermaid, card-with-icon
+│   │   ├── services/             source (loader de Fumadocs), llms (Markdown para IA y su negociación), og (imagen de vista previa)
+│   │   ├── config/               layout-options (navbar: baseOptions)
+│   │   └── plugins/              remark-validate-links (+ test)
+│   ├── openapi/                  referencia de APIs y playground
+│   │   ├── components/           openapi-page (página de operación, cliente)
+│   │   └── services/             openapi (instancias createOpenAPI y nodos de nav.json), virtual-pages
+│   └── ai-chat/                  asistente de IA
+│       ├── components/           panel, input, message-list, trigger, markdown
+│       ├── context/              ai-search-context (proveedor y hooks de contexto)
+│       ├── hooks/                use-hotkey
+│       └── types/                chat (ChatUIMessage, SearchTool)
+└── shared/
+    ├── components/               button
+    ├── config/                   app (constantes: appName, rutas, gitConfig)
+    └── utils/                    cn
 ```
 
-Dirección de las dependencias, sin ciclos: `app` importa de cualquier módulo; `modules/docs` importa de `modules/openapi` y de `shared`; `modules/openapi` no importa de otros módulos; `modules/ai-chat` solo importa de `shared` (la ruta `api/chat` usa el `source` de `docs`). Entre módulos se importa con el alias `@/…` (apunta a `src/`); las rutas relativas (`./`) se usan solo dentro de un mismo módulo.
+Significado de cada carpeta de tipo: `components/` es UI de React; `services/` es lógica y acceso a datos del servidor (sin UI); `config/` son opciones y constantes; `plugins/` son extensiones del build (remark); `context/` y `hooks/` son estado y lógica de UI del cliente; `types/` son tipos compartidos.
+
+Dirección de las dependencias, sin ciclos: `app` importa de cualquier módulo; `modules/docs` importa de `modules/openapi` y de `shared`; `modules/openapi` no importa de otros módulos; `modules/ai-chat` solo importa de `shared` (la ruta `api/chat` usa el `source` de `docs`). Se importa siempre con el alias `@/…` (apunta a `src/`), salvo entre archivos de la misma carpeta, donde se usa `./`.
 
 `scripts/` (pipeline de setup), `next.config.mjs`, `source.config.ts` y `postcss.config.mjs` se quedan en la raíz: corren fuera de la aplicación o son configuración.
 
 ### Proxy y negociación de contenido (`src/proxy.ts`)
 
-`src/proxy.ts` exporta una función (no un `middleware.ts` estándar) que se usa como middleware de Next.js. Redirige rutas con sufijo `.md` al endpoint `/llms.mdx/docs/...` y, si el cliente prefiere Markdown (`Accept: text/markdown`), reescribe la ruta a su equivalente MDX. La lógica de reescritura vive en `src/modules/docs/llms.ts`; `proxy.ts` solo la invoca.
+`src/proxy.ts` exporta una función (no un `middleware.ts` estándar) que se usa como middleware de Next.js. Redirige rutas con sufijo `.md` al endpoint `/llms.mdx/docs/...` y, si el cliente prefiere Markdown (`Accept: text/markdown`), reescribe la ruta a su equivalente MDX. La lógica de reescritura vive en `src/modules/docs/services/llms.ts`; `proxy.ts` solo la invoca.
 
-### Validación de enlaces (`src/modules/docs/remark-validate-links.ts`)
+### Validación de enlaces (`src/modules/docs/plugins/remark-validate-links.ts`)
 
-Plugin remark que valida los enlaces markdown a `.md`/`.mdx` en cada build. Modo **híbrido** mientras los repos hermanos migran: acepta la ruta **física** (relativa al archivo, con `docs/`, p.ej. `../../compra/docs/flujo.mdx`) y la reescribe a su ubicación en `.generated/modules/`, y sigue aceptando la ruta **lógica** heredada (sin `docs/`). Los enlaces que no se pueden resolver (destino inexistente o fuera del nav) **no rompen el build**: se dejan como están y emiten un aviso `⚠ [enlaces]` con archivo, línea y la corrección sugerida cuando se puede. Pruebas: `node --test src/modules/docs/remark-validate-links.test.mjs`.
+Plugin remark que valida los enlaces markdown a `.md`/`.mdx` en cada build. Modo **híbrido** mientras los repos hermanos migran: acepta la ruta **física** (relativa al archivo, con `docs/`, p.ej. `../../compra/docs/flujo.mdx`) y la reescribe a su ubicación en `.generated/modules/`, y sigue aceptando la ruta **lógica** heredada (sin `docs/`). Los enlaces que no se pueden resolver (destino inexistente o fuera del nav) **no rompen el build**: se dejan como están y emiten un aviso `⚠ [enlaces]` con archivo, línea y la corrección sugerida cuando se puede. Pruebas: `node --test src/modules/docs/plugins/remark-validate-links.test.mjs`.
 
 ### Chat con IA (`src/app/api/chat/route.ts` + `src/modules/ai-chat/`)
 
-El endpoint POST `/api/chat` busca páginas relevantes usando `getLLMText` de `src/modules/docs/llms.ts` y hace streaming de la respuesta via `@llmgateway/ai-sdk-provider`. Requiere `LLM_GATEWAY_API_KEY` en `.env.local`.
+El endpoint POST `/api/chat` busca páginas relevantes usando `getLLMText` de `src/modules/docs/services/llms.ts` y hace streaming de la respuesta via `@llmgateway/ai-sdk-provider`. Requiere `LLM_GATEWAY_API_KEY` en `.env.local`.
 
-El panel de chat vive en `src/modules/ai-chat/`: `context.tsx` (proveedor y hooks), `panel.tsx`, `input.tsx`, `message-list.tsx`, `trigger.tsx`, `hotkey.ts`, `markdown.tsx` y los tipos compartidos con la ruta en `types.ts`. Hoy ningún layout monta `AISearch`, `AISearchTrigger` ni `AISearchPanel`: el endpoint existe, pero la interfaz no está conectada a ninguna página.
+El panel de chat vive en `src/modules/ai-chat/`: `context/ai-search-context.tsx` (proveedor y hooks), `components/` (panel, input, message-list, trigger, markdown), `hooks/use-hotkey.ts` y los tipos compartidos con la ruta en `types/chat.ts`. Hoy ningún layout monta `AISearch`, `AISearchTrigger` ni `AISearchPanel`: el endpoint existe, pero la interfaz no está conectada a ninguna página.
 
 ## Environment
 

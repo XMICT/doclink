@@ -2,10 +2,10 @@
 import type { ComponentProps } from 'react';
 import { X } from 'lucide-react';
 import { Presence } from '@radix-ui/react-presence';
-import { cn } from '@/shared/cn';
-import { buttonVariants } from '@/shared/ui/button';
-import { useAISearchContext } from './context';
-import { useHotKey } from './hotkey';
+import { cn } from '@/shared/utils/cn';
+import { buttonVariants } from '@/shared/components/button';
+import { useAISearchContext } from '@/modules/ai-chat/context/ai-search-context';
+import { useHotKey } from '@/modules/ai-chat/hooks/use-hotkey';
 import { AISearchInput, AISearchInputActions } from './input';
 import { AISearchPanelList } from './message-list';
 

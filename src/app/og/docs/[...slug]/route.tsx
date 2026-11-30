@@ -1,9 +1,9 @@
-import { getPageImage } from '@/modules/docs/og';
-import { source } from '@/modules/docs/source';
+import { getPageImage } from '@/modules/docs/services/og';
+import { source } from '@/modules/docs/services/source';
 import { notFound } from 'next/navigation';
 import { ImageResponse } from 'next/og';
 import { generate as DefaultImage } from 'fumadocs-ui/og';
-import { appName } from '@/shared/config';
+import { appName } from '@/shared/config/app';
 
 export const revalidate = false;
 

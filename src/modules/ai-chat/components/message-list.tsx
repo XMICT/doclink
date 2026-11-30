@@ -2,10 +2,10 @@
 import { type ComponentProps, useEffect, useRef } from 'react';
 import { MessageCircleIcon, SearchIcon } from 'lucide-react';
 import { type Tool, type UIToolInvocation } from 'ai';
-import { cn } from '@/shared/cn';
-import { useChatContext } from './context';
+import { cn } from '@/shared/utils/cn';
+import { useChatContext } from '@/modules/ai-chat/context/ai-search-context';
 import { Markdown } from './markdown';
-import type { ChatUIMessage, SearchTool } from './types';
+import type { ChatUIMessage, SearchTool } from '@/modules/ai-chat/types/chat';
 
 function List(props: Omit<ComponentProps<'div'>, 'dir'>) {
   const containerRef = useRef<HTMLDivElement>(null);
