@@ -37,7 +37,7 @@ Todo trabajo en este repo (fix, feat, refact…) queda registrado como un nodo e
 
 ### Flujo de arranque
 
-1. `scripts/setup/index.js` resuelve el árbol de navegación desde `../[BACKEND_REPO]/docs/index.json`, crea symlinks en `.generated/modules/` y expande los specs OpenAPI. Ver [`scripts/CLAUDE.md`](scripts/CLAUDE.md) para la documentación completa del pipeline.
+1. `scripts/index.js` resuelve el árbol de navegación desde `../[BACKEND_REPO]/docs/index.json`, crea symlinks en `.generated/modules/` y expande los specs OpenAPI. Ver [`scripts/CLAUDE.md`](scripts/CLAUDE.md) para la documentación completa del pipeline.
 2. `.generated/` (`modules/` y `openapi/`) está en `.gitignore` y se regenera en cada `dev`/`build`.
 3. `source.config.ts` define la colección Fumadocs MDX apuntando a `.generated/modules/`.
 4. `src/modules/docs/source.ts` es el hub central: inicializa el `loader` de Fumadocs combinando las páginas MDX con páginas virtuales OpenAPI, y exporta el `source`; `getPageImage` vive en `src/modules/docs/og.ts` y `getPageMarkdownUrl` y `getLLMText` en `src/modules/docs/llms.ts`.
@@ -51,15 +51,33 @@ Todo trabajo en este repo (fix, feat, refact…) queda registrado como un nodo e
 
 Ver [`scripts/CLAUDE.md`](scripts/CLAUDE.md) para la documentación completa: árbol de navegación, creación de symlinks, expansión OpenAPI con caché incremental y marcadores custom (`type: model`, `parameters` con modelo Sequelize, `requestBody` con payload Joi/AJV, `type: catalog`).
 
-### Capas arquitectónicas
+### Estructura del código (`src/`)
 
-| Capa | Archivos |
-|---|---|
-| **UI** | `src/app/(home)/`, `src/app/docs/layout.tsx`, `src/app/layout.tsx`, `src/app/global.css`, `src/app/not-found.tsx` |
-| **API / Rutas** | `src/app/api/`, `src/app/og/`, `src/app/llms*/`, `src/app/docs/[[...slug]]/page.tsx` |
-| **Componentes** | `src/modules/ai-chat/`, `src/modules/docs/mdx.tsx` y `src/modules/openapi/page.tsx` — panel de chat con IA, registro MDX, Mermaid, playground OpenAPI |
-| **Servicios** | `src/lib/` y `src/modules/openapi/` — fuente Fumadocs, config y páginas virtuales OpenAPI, layout options; `src/shared/` — constantes y utilidades |
-| **Build** | `scripts/`, `next.config.mjs`, `source.config.ts`, `postcss.config.mjs` |
+El código sigue la estrategia «archivos fuera de `app`» de Next.js: `src/app/` solo define rutas (cada archivo importa de un módulo) y la lógica se agrupa por funcionalidad en `src/modules/`.
+
+```
+src/
+├── app/                      rutas (páginas, route handlers, layouts); sin lógica propia salvo api/chat
+├── proxy.ts                  middleware de Next; delega en modules/docs/llms.ts
+├── modules/
+│   ├── docs/                 render de la documentación
+│   │   ├── source.ts         loader de Fumadocs (MDX + páginas virtuales OpenAPI)
+│   │   ├── layout.tsx        opciones del navbar (baseOptions)
+│   │   ├── mdx.tsx, mermaid.tsx, card-with-icon.tsx
+│   │   ├── llms.ts           versión Markdown para IA y su negociación
+│   │   ├── og.ts             URL de la imagen de vista previa
+│   │   └── remark-validate-links.ts (+ test)
+│   ├── openapi/              referencia de APIs y playground
+│   │   ├── config.ts         instancias createOpenAPI y nodos de nav.json
+│   │   ├── virtual-pages.ts  archivos virtuales que se suman al loader
+│   │   └── page.tsx          página de operación (cliente)
+│   └── ai-chat/              asistente de IA (types, context, panel, input, message-list, trigger, hotkey, markdown)
+└── shared/                   config.ts (constantes), cn.ts, ui/button.tsx
+```
+
+Dirección de las dependencias, sin ciclos: `app` importa de cualquier módulo; `modules/docs` importa de `modules/openapi` y de `shared`; `modules/openapi` no importa de otros módulos; `modules/ai-chat` solo importa de `shared` (la ruta `api/chat` usa el `source` de `docs`). Entre módulos se importa con el alias `@/…` (apunta a `src/`); las rutas relativas (`./`) se usan solo dentro de un mismo módulo.
+
+`scripts/` (pipeline de setup), `next.config.mjs`, `source.config.ts` y `postcss.config.mjs` se quedan en la raíz: corren fuera de la aplicación o son configuración.
 
 ### Proxy y negociación de contenido (`src/proxy.ts`)
 
