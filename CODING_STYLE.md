@@ -141,6 +141,34 @@ import { formatearFecha } from '@/utils/fecha/formatters/date'
 import { diferenciaEnDias } from '@/utils/fecha/calculators/diff'
 ```
 
+### Organización por módulo y por tipo
+
+El código se agrupa primero por **funcionalidad** (módulo) y, dentro de cada módulo, por **tipo de archivo**. Quien abre una carpeta sabe qué hay en ella por su nombre, sin abrir los archivos.
+
+```
+modules/
+    facturas/
+        components/   ← UI
+        hooks/        ← lógica de UI del cliente
+        context/      ← estado compartido de UI
+        services/     ← lógica y acceso a datos
+        config/       ← opciones y constantes
+        types/        ← tipos compartidos
+    pagos/
+        ...
+shared/               ← lo que usan dos o más módulos (mismas carpetas de tipo)
+```
+
+- La carpeta de tipo se crea cuando hay un archivo de ese tipo. No se dejan carpetas vacías ni se crean "por si acaso".
+- Un archivo vive en el tipo que describe su responsabilidad, no en el que le queda cómodo: una función que pide datos va en `services/`, nunca en `components/`.
+- Lo que usa un solo módulo se queda en ese módulo. Solo se sube a `shared/` cuando lo necesita un segundo módulo.
+- Las dependencias van en un solo sentido y sin ciclos: la capa de rutas importa de los módulos, un módulo puede importar de otro mientras no se forme un ciclo, y todos pueden importar de `shared/`. `shared/` no importa de ningún módulo.
+- Se importa con el alias de la raíz (`@/modules/...`). Las rutas relativas (`./`) se usan solo entre archivos de la misma carpeta.
+- Los tests viven junto al archivo que prueban.
+- La mayúscula de los nombres de archivo la define el proyecto (en doclink: kebab-case, p. ej. `use-hotkey.ts`).
+
+**Excepción al punto de entrada único:** en proyectos con código de servidor y de cliente mezclado (Next.js) no se crean `index.ts` que reexporten una carpeta. Un `index` arrastra componentes de cliente hacia quien solo necesita un servicio, así que se importa el archivo concreto.
+
 ### Clases base para comportamiento compartido
 
 Cuando varios módulos o modelos comparten el mismo comportamiento, se extrae a una clase base. Los hijos solo sobreescriben lo que difiere.
