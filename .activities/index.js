@@ -12,9 +12,9 @@ import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import {
   NIVEL, ESTADO, cargarRegistro, validarRegistro, calcularEstado, construirGrafo, estaTerminado,
-} from './registro.js';
+} from '../.claude/hooks/registro.js';
 
-const ROOT          = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
+const ROOT          = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ACTIVIDADES   = path.join(ROOT, '.activities');
 const RAMAS_PRODUCCION = ['origin/main', 'main'];
 const GH_LIMITE_PRS = 500;

@@ -1,14 +1,21 @@
 // Carga y valida el registro de actividades de .activities/.
 //
-// El registro es un árbol de carpetas: épica → objetivo → actividad. Cada carpeta se
-// llama como su folio y trae su nodo (epica.md, objetivo.md o actividad.md) con los
-// metadatos en un bloque YAML al inicio y el texto del requerimiento debajo. El resto
-// de los archivos de la carpeta son documentos numerados (01-analisis.md, 02-alcance.md…).
+// El registro es un árbol de carpetas: épica → objetivo → actividad. La épica se llama con
+// un nombre en kebab-case y el objetivo y la actividad con su folio; cada carpeta trae su
+// nodo (epica.md, objetivo.md o actividad.md) con los metadatos en un bloque YAML al inicio
+// y el texto del requerimiento debajo. El resto de los archivos de la carpeta son documentos
+// numerados (01-analisis.md, 02-alcance.md…).
 //
-// Este módulo no toca git ni GitHub: solo lee el árbol y devuelve datos, para poder probarlo.
+// Este archivo cumple dos funciones:
+//   · Librería: .activities/index.js (npm run actividades) importa de aquí la carga, la
+//     validación y el grafo. No toca git ni GitHub.
+//   · Hook de Claude Code (PostToolUse sobre Edit y Write, ver .claude/settings.json): al
+//     editar un archivo de .activities/ valida el registro y, si hay errores, termina con
+//     código 2 para que Claude los reciba y los corrija antes de seguir.
 
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import yaml from 'js-yaml';
 
 export const NIVEL = {
@@ -30,13 +37,16 @@ export const TIPOS_ACTIVIDAD = ['feat', 'fix', 'refact', 'hotfix', 'chore', 'rec
 export const TIPOS_RELACION  = ['depende-de', 'corrige', 'reemplaza', 'relacionada'];
 export const ARISTA_PARTE_DE = 'parte-de';
 
+// Único archivo suelto permitido en la raíz de .activities/: el script que valida y resume el registro.
+const ARCHIVO_INDEX = 'index.js';
+
 const CAMPOS_COMUNES = ['id', 'titulo', 'nota', 'relaciones'];
 
 const DEFINICION = {
   [NIVEL.EPICA]: {
     archivo:        'epica.md',
-    patronFolio:    /^EP-\d{2}$/,
-    descripcionDe:  'un folio EP-xx',
+    patronFolio:    /^[a-z0-9]+(-[a-z0-9]+)*$/,
+    descripcionDe:  'un nombre en kebab-case (ej. mejoras-proyecto)',
     obligatorios:   ['id', 'titulo'],
     permitidos:     [...CAMPOS_COMUNES, 'inicio', 'cierre'],
     nivelHijo:      NIVEL.OBJETIVO,
@@ -59,7 +69,7 @@ const DEFINICION = {
   },
 };
 
-const PATRON_FOLIO_HIJO    = /^(EP|DL)-/;
+const PATRON_FOLIO_HIJO    = /^DL-/;
 const PATRON_DOCUMENTO     = /^\d{2}-/;
 const PATRON_FECHA         = /^\d{4}-\d{2}-\d{2}$/;
 const PATRON_VERSION       = /^v\d+\.\d+\.\d+$/;
@@ -102,11 +112,12 @@ export function cargarRegistro(raiz) {
   }
 
   for (const entrada of listarEntradas(raiz)) {
+    if (entrada.name === ARCHIVO_INDEX) continue;
     const ruta = path.join(raiz, entrada.name);
     if (entrada.isDirectory()) {
       cargarCarpeta(registro, ruta, NIVEL.EPICA, null);
     } else {
-      registro.avisos.push(`${entrada.name}: archivo suelto en la raíz del registro; cada épica va en su carpeta EP-xx`);
+      registro.avisos.push(`${entrada.name}: archivo suelto en la raíz del registro; cada épica va en su carpeta (ej. mejoras-proyecto)`);
     }
   }
 
@@ -323,3 +334,36 @@ export function construirGrafo(registro) {
 
   return { nodos, aristas };
 }
+
+// ── Hook de Claude Code ───────────────────────────────────────────────────────
+
+const RAIZ_PROYECTO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const CODIGO_BLOQUEO = 2;
+
+function estaDentro(carpeta, ruta) {
+  const relativa = path.relative(carpeta, ruta);
+  return relativa !== '' && !relativa.startsWith('..') && !path.isAbsolute(relativa);
+}
+
+// Recibe por stdin el JSON del evento; devuelve el código de salida del hook.
+function ejecutarHook() {
+  let evento;
+  try {
+    evento = JSON.parse(fs.readFileSync(0, 'utf8'));
+  } catch {
+    return 0;
+  }
+
+  const raiz    = path.join(RAIZ_PROYECTO, '.activities');
+  const archivo = evento?.tool_input?.file_path;
+  if (typeof archivo !== 'string' || !estaDentro(raiz, path.resolve(archivo))) return 0;
+
+  const { errores } = validarRegistro(cargarRegistro(raiz));
+  if (errores.length === 0) return 0;
+
+  console.error(`El registro de actividades quedó con errores; corrígelos antes de continuar:\n${errores.map(error => `- ${error}`).join('\n')}`);
+  return CODIGO_BLOQUEO;
+}
+
+const seEjecutaComoHook = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (seEjecutaComoHook) process.exit(ejecutarHook());

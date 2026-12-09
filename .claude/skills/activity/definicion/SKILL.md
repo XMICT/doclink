@@ -1,34 +1,34 @@
 # Registro de actividades
 
-Formato y herramientas del registro que vive en `.activities/`. El registro **solo contiene nodos y documentos de trabajo**; el script que lo valida, su prueba y esta explicación viven aquí, en la skill, y no en `.activities/`. Lo leen el dispatcher `activity` y todas sus fases cuando hay que crear o actualizar un nodo.
+Formato del registro que vive en `.activities/`. El registro contiene los nodos y documentos de trabajo y, en su raíz, solo `index.js` (el comando `npm run actividades`); la carga y la validación son un hook en `.claude/hooks/registro.js`. Esta explicación del formato vive aquí, en la skill. Lo leen el dispatcher `activity` y todas sus fases cuando hay que crear o actualizar un nodo.
 
 `.activities/` **se versiona**: cada actividad va en su rama y toca solo su carpeta, por lo que dos ramas no chocan al registrar su trabajo.
 
 ## Estructura
 
-Épica → objetivo → actividad. Cada nivel es una carpeta que se llama **solo con su folio**:
+Épica → objetivo → actividad. Cada nivel es una carpeta: la **épica** se nombra en kebab-case (`mejoras-proyecto`) y el **objetivo** y la **actividad**, solo con su folio:
 
 ```
 .activities/
-└── EP-06/                          épica (categoría): agrupa objetivos
+└── mejora-continua/           épica (categoría): agrupa objetivos
     ├── epica.md
-    └── DL-030/                     objetivo: lo que se quiere lograr
+    └── DL-029/                     objetivo: lo que se quiere lograr
         ├── objetivo.md
-        └── DL-030-01/              actividad: un trabajo con su rama, su PR y sus commits
+        └── DL-029-02/              actividad: un trabajo con su rama, su PR y sus commits
             ├── actividad.md
             ├── 01-alcance.md       documentos de la actividad, numerados por orden de creación
             └── 02-casos-uso.md
 ```
 
-| Nivel | Folio | Ejemplo | Cómo se asigna |
+| Nivel | Nombre de la carpeta | Ejemplo | Cómo se asigna |
 |---|---|---|---|
-| Épica | `EP-xx` | `EP-06` | El siguiente libre. Si ninguna épica encaja, se propone una nueva al usuario antes de crearla |
-| Objetivo | `DL-xxx` | `DL-030` | El siguiente libre en **todo** el registro (el número no se reinicia por épica) |
-| Actividad | `DL-xxx-xx` | `DL-030-01` | El siguiente libre **dentro de su objetivo** |
+| Épica | kebab-case, sin folio | `mejora-continua` | Un nombre corto de lo que agrupa. Si ninguna épica encaja, se propone una nueva al usuario antes de crearla |
+| Objetivo | folio `DL-xxx` | `DL-029` | El siguiente libre en **todo** el registro (el número no se reinicia por épica) |
+| Actividad | folio `DL-xxx-xx` | `DL-029-02` | El siguiente libre **dentro de su objetivo** |
 
-Un folio nunca se reutiliza, aunque su actividad se descarte. Para calcular el siguiente: `ls .activities/*/ | grep -E '^DL-[0-9]{3}$' | sort | tail -1`.
+La épica no tiene folio: su nombre de carpeta es su identificador y el `id` de su `epica.md` es ese mismo nombre. Un folio nunca se reutiliza, aunque su actividad se descarte. Para calcular el siguiente: `ls .activities/*/ | grep -E '^DL-[0-9]{3}$' | sort | tail -1`.
 
-El folio de la **actividad** es el que nombra la rama (`DL-030-01`) y abre el título del commit (`DL-030-01 Escenario…`). El objetivo y la épica no tienen rama propia.
+El folio de la **actividad** es el que nombra la rama (`DL-029-02`) y abre el título del commit (`DL-029-02 Escenario…`). El objetivo y la épica no tienen rama propia.
 
 ## Nodos
 
@@ -38,11 +38,11 @@ Cada nodo es un `.md` con los metadatos en un bloque YAML al inicio y, debajo, e
 
 ```markdown
 ---
-id: DL-030-01
+id: DL-029-02
 tipo: refact
 titulo: El equipo registra sus actividades en carpetas…
 estado: en-curso
-rama: DL-030-01
+rama: DL-029-02
 pr: 28
 commits:
   - 1a2b3c4
@@ -107,7 +107,7 @@ npm run actividades -- --github  # compara el estado de cada PR con GitHub (requ
 npm run actividades -- --json    # imprime el grafo consolidado (nodos y aristas) en lugar del resumen
 ```
 
-El script (`index.js`, con la lógica en `registro.js` y sus pruebas en `registro.test.mjs`) recorre las carpetas, arma el grafo en memoria y revisa:
+El script (`.activities/index.js`) y el hook (`.claude/hooks/registro.js`, donde está la lógica) recorren las carpetas, arman el grafo en memoria y revisan:
 
 - **Errores** (código 1): carpeta que no es un folio, `id` distinto del nombre de la carpeta, folios duplicados, actividad fuera de su objetivo, nodo sin archivo, campos obligatorios, desconocidos o con formato inválido, relaciones a nodos inexistentes y commits que no existen.
 - **Avisos:** documentos sin número, objetivos sin actividades, actividades en revisión sin PR, en release o liberadas sin fecha de cierre, liberadas con commits que no están en `main` o en release cuyos commits ya llegaron a `main`.
@@ -119,4 +119,5 @@ El grafo consolidado no se guarda en ningún archivo: se arma cada vez que se ne
 
 1. Edita solo los archivos de tu actividad.
 2. Ejecuta `npm run actividades` y no des la edición por terminada mientras reporte **errores**. Menciónale los avisos al usuario; no los corrijas sin preguntar.
+   El hook `.claude/hooks/registro.js` (configurado en `.claude/settings.json`) hace la parte estructural por ti: tras cada `Edit` o `Write` sobre un archivo de `.activities/` valida el registro y, si hay errores, termina con código 2 y te los devuelve. Corrígelos antes de seguir; los avisos y las comprobaciones de git y GitHub solo salen con `npm run actividades`.
 3. Los hashes de `commits` se registran después de hacer el commit; ese cambio al nodo va en un commit de seguimiento (`chore(actividades)`).
