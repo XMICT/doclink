@@ -12,6 +12,8 @@ commits:
   - f34fed7
   - a651c29
   - bdfcbc5
+  - e503b7a
+  - d56ceea
 inicio: 2026-12-01
 relaciones:
   - tipo: depende-de
