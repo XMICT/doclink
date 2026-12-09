@@ -2,8 +2,9 @@
 id: DL-028-01
 tipo: refact
 titulo: El equipo encuentra cada funcionalidad del proyecto en una sola carpeta dentro de src/
-estado: en-curso
+estado: en-release
 rama: DL-028
+pr: 27
 commits:
   - 538aabf
   - 60701f2
@@ -17,6 +18,7 @@ commits:
   - aea4505
   - 68f7279
 inicio: 2026-11-29
+cierre: 2026-11-29
 relaciones:
   - tipo: depende-de
     a: DL-027-01

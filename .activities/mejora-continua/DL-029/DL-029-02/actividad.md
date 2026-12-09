@@ -2,11 +2,14 @@
 id: DL-029-02
 tipo: refact
 titulo: El equipo registra sus actividades en carpetas por épica, objetivo y actividad, sin conflictos en un grafo global
-estado: en-curso
+estado: en-revision
 rama: DL-029-02
 commits:
   - 51a3b3a
   - 99c5d4a
+  - 49e22e4
+  - f34fed7
+  - a651c29
 inicio: 2026-12-01
 relaciones:
   - tipo: depende-de
