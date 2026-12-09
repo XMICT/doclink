@@ -1,5 +1,5 @@
 ---
-name: convenciones/documentacion/nav
+name: conventions/documentation/nav
 description: Formato del `nav.json` de un módulo (manual o automático) y de su registro en `docs/index.json`.
 ---
 

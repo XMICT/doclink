@@ -1,11 +1,11 @@
 ---
-name: convenciones/codigo/archivos
-description: Nombres de archivos y carpetas de doclink con notación de punto `nombre-en-kebab.tipo.ext` (`card-with-icon.component.tsx`), un archivo por responsabilidad, sin index.ts que reexporte, tests junto al código. Los nombres de variables, funciones y clases están en la sección Nomenclatura de convenciones/codigo. Obligatoria.
+name: conventions/code/files
+description: Nombres de archivos y carpetas de doclink con notación de punto `nombre-en-kebab.tipo.ext` (`card-with-icon.component.tsx`), un archivo por responsabilidad, sin index.ts que reexporte, tests junto al código. Los nombres de variables, funciones y clases están en la sección Nomenclatura de conventions/code. Obligatoria.
 ---
 
 # Nombres de archivos
 
-Los archivos de `src/modules/` y `src/shared/` usan **notación de punto**: `<nombre-en-kebab>.<tipo>.<ext>`. El nombre (kebab-case) dice qué contiene y el **tipo** repite la carpeta en singular, así el archivo se reconoce fuera de su carpeta (en una pestaña del editor, en un import, en un stack trace). Cada archivo tiene una única responsabilidad: si hace dos cosas distintas, se parte en dos. Sin `index.ts` que reexporte: se importa el archivo concreto (ver [arquitectura](../../arquitectura/SKILL.md)).
+Los archivos de `src/modules/` y `src/shared/` usan **notación de punto**: `<nombre-en-kebab>.<tipo>.<ext>`. El nombre (kebab-case) dice qué contiene y el **tipo** repite la carpeta en singular, así el archivo se reconoce fuera de su carpeta (en una pestaña del editor, en un import, en un stack trace). Cada archivo tiene una única responsabilidad: si hace dos cosas distintas, se parte en dos. Sin `index.ts` que reexporte: se importa el archivo concreto (ver [arquitectura](../../architecture/SKILL.md)).
 
 | Carpeta de tipo | Sufijo | Ejemplo |
 |---|---|---|
@@ -35,4 +35,4 @@ llms.service.ts                ← un servicio
 llms.service.test.ts           ← la prueba de llms.service.ts
 ```
 
-**Código existente:** los archivos que ya están en el repo con el nombre anterior (`card-with-icon.tsx`, `use-hotkey.ts`, `llms.ts`…) no se renombran de paso. Se renombran solo en una actividad que lo pida, con `git mv` y actualizando todos los imports en el mismo commit; el código nuevo ya usa esta notación.
+**Código existente:** los archivos que ya están en el repo con el nombre anterior (`card-with-icon.tsx`, `use-hotkey.ts`, `llms.ts`…) no se renombran de paso. Se renombran solo en una tarea que lo pida, con `git mv` y actualizando todos los imports en el mismo commit; el código nuevo ya usa esta notación.

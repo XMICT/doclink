@@ -1,9 +1,9 @@
 ---
-name: convenciones/documentacion/page
+name: conventions/documentation/page
 description: Estructura de la carpeta `docs/` de un módulo y plantillas de sus páginas `.mdx` (introducción, flujo, permisos, configuración, entidad secundaria).
 ---
 
-Las páginas son MDX renderizado por Fumadocs. Además del Markdown, solo están disponibles los componentes que registra `src/modules/docs/components/mdx-components.tsx`: `Callout`, `Card`, `Cards`, `Mermaid`, `Accordion`, `Accordions`, `Steps`, `Step`, `Tabs`, `Tab` (más los de Fumadocs por defecto). Los diagramas van en bloques ```` ```mermaid ````. Cada página debe estar listada en un `nav.json` para publicarse; los enlaces entre páginas siguen las reglas de [`documentacion`](../SKILL.md#enlaces).
+Las páginas son MDX renderizado por Fumadocs. Además del Markdown, solo están disponibles los componentes que registra `src/modules/docs/components/mdx-components.tsx`: `Callout`, `Card`, `Cards`, `Mermaid`, `Accordion`, `Accordions`, `Steps`, `Step`, `Tabs`, `Tab` (más los de Fumadocs por defecto). Los diagramas van en bloques ```` ```mermaid ````. Cada página debe estar listada en un `nav.json` para publicarse; los enlaces entre páginas siguen las reglas de [`documentation`](../SKILL.md#enlaces).
 
 ## Estructura de la carpeta
 

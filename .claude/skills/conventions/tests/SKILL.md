@@ -1,5 +1,5 @@
 ---
-name: convenciones/tests
+name: conventions/tests
 description: Cómo se prueba y verifica doclink: pruebas con `node --test` junto al código (`*.test.mjs` / `*.test.js`), cuándo una prueba nueva se justifica, qué debe afirmar, qué es código de terceros, y las verificaciones `npm run types:check` y `npm run build` contra un `BACKEND_REPO` de pruebas. No es una plantilla; la forma de cada prueba la decide quien la escribe.
 ---
 
@@ -74,6 +74,6 @@ Los archivos de apoyo se crean en un directorio temporal (`fs.mkdtempSync(path.j
 
 `npm run build` y `npm run setup` leen `../<BACKEND_REPO>`. Para verificar sin tocar el repositorio real, apunta `BACKEND_REPO` a un backend de pruebas: una carpeta hermana de doclink con `docs/index.json`, un `[modulo]/docs/nav.json`, algunas páginas `.mdx` y un `openapi.yaml` con los marcadores que quieras ejercitar. Se indica en `.env.local` (copia de `.env.template`) o por variable de entorno, y al terminar se restaura el valor original. `.env.local` no se versiona.
 
-Un cambio de formato que consumen los repositorios hermanos (marcadores, nodos de navegación, enlaces) se verifica con el backend de pruebas, no solo con las pruebas unitarias; ver [`documentacion`](../documentacion/SKILL.md).
+Un cambio de formato que consumen los repositorios hermanos (marcadores, nodos de navegación, enlaces) se verifica con el backend de pruebas, no solo con las pruebas unitarias; ver [`documentation`](../documentation/SKILL.md).
 
 Si una verificación no se puede correr, se dice cuál y por qué; nunca se da por buena sin correrla.

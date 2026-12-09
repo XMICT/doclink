@@ -1,5 +1,5 @@
 ---
-name: convenciones/arquitectura
+name: conventions/architecture
 description: Arquitectura de doclink para código nuevo: estructura `src/app` + `src/modules` + `src/shared`, significado de cada carpeta de tipo, dirección de las dependencias, tabla «dónde va el código nuevo», reglas de importación y relación con el pipeline de `scripts/`. Leer antes de diseñar o ubicar código nuevo o de crear un archivo o carpeta.
 ---
 
@@ -66,7 +66,7 @@ useEffect(() => { fetch('/api/chat', { ... }) }, []);
 
 ## Dónde va el código nuevo
 
-Esta estructura es la vigente: las actividades futuras la respetan en lugar de crear carpetas nuevas.
+Esta estructura es la vigente: las tareas futuras la respetan en lugar de crear carpetas nuevas.
 
 | Si agregas… | Va en… |
 |---|---|
@@ -88,7 +88,7 @@ Esta estructura es la vigente: las actividades futuras la respetan en lugar de c
 3. La carpeta de tipo se crea solo si hay un archivo de ese tipo, y cada archivo va en el tipo que describe su responsabilidad.
 4. Las dependencias entre módulos van en un solo sentido, sin ciclos, y `shared/` no importa de ningún módulo.
 5. Se importa con el alias `@/…` (apunta a `src/`); `./` solo entre archivos de la misma carpeta. **No se usan `index.ts` que reexporten**: se importa el archivo concreto, para no arrastrar componentes de cliente al servidor.
-6. Los nombres de archivo usan notación de punto, `<nombre-en-kebab>.<tipo>.<ext>`, y dicen qué contienen (`ai-search.context.tsx`, `hotkey.hook.ts`). Detalle y sufijos por carpeta en [`archivos`](../codigo/archivos/SKILL.md).
+6. Los nombres de archivo usan notación de punto, `<nombre-en-kebab>.<tipo>.<ext>`, y dicen qué contienen (`ai-search.context.tsx`, `hotkey.hook.ts`). Detalle y sufijos por carpeta en [`archivos`](../code/files/SKILL.md).
 7. Los tests van junto al archivo que prueban (`*.test.mjs`, `*.test.js`). Ver [`tests`](../tests/SKILL.md).
 
 ---
@@ -97,8 +97,8 @@ Esta estructura es la vigente: las actividades futuras la respetan en lugar de c
 
 - **Un archivo, una responsabilidad.** Si un archivo hace dos cosas distintas, se parte en dos; el nombre refleja exactamente lo que contiene (`remark-validate-links.ts`, `use-hotkey.ts`, `og.ts`).
 - **Estructura consistente.** Cada tipo de archivo tiene su lugar y su forma: quien abre un archivo ya sabe dónde buscar cada cosa.
-- **Código compartido en una clase base o función común solo con uso real.** Cuando varias piezas comparten el mismo comportamiento, se extrae a un solo lugar y las demás lo importan; no se anticipa una abstracción que nadie usa (ver [`Refactorización`](../codigo/SKILL.md#refactorización)).
+- **Código compartido en una clase base o función común solo con uso real.** Cuando varias piezas comparten el mismo comportamiento, se extrae a un solo lugar y las demás lo importan; no se anticipa una abstracción que nadie usa (ver [`Refactorización`](../code/SKILL.md#refactorización)).
 - **Reutilizar antes de crear.** Antes de un archivo nuevo, busca si algo existente (un servicio, un hook, un helper de `shared/`) resuelve el problema, total o parcialmente.
 - **Servidor y cliente separados.** Un archivo de `services/` no importa componentes de cliente; un componente de cliente declara `'use client'` y no importa lógica de servidor.
 
-Lo que se escribe dentro de cada archivo (nombres, estilo, errores) está en [`codigo`](../codigo/SKILL.md).
+Lo que se escribe dentro de cada archivo (nombres, estilo, errores) está en [`code`](../code/SKILL.md).

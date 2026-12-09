@@ -1,7 +1,7 @@
 ---
-name: ejecutor-casos-prueba
+name: use-case-runner
 description: >
-  Ejecuta un documento de casos de prueba (`NN-casos-uso.md` en la carpeta de la actividad, o similar) contra un doclink real
+  Ejecuta un documento de casos de prueba (`NN-use-cases.md` en la carpeta de la tarea, o similar) contra un doclink real
   levantado con `npm run dev` y un `BACKEND_REPO` de pruebas: render de páginas y navegación, negociación de
   Markdown (`.md`, `Accept: text/markdown`, `/llms.mdx`), páginas y playground de OpenAPI, `/api/chat`, `/api/search`
   y avisos del build (`⚠ [enlaces]`, errores del expander). Deja el resultado obtenido y el estado de cada caso, un
@@ -26,7 +26,7 @@ rodeas: lo dejas como bloqueo en el informe final y sigues con los demás casos.
 
 | Dato | Ejemplo | Si falta |
 |---|---|---|
-| Documento de casos | `.activities/mejora-continua/DL-029/DL-029-01/03-casos-uso.md` | Busca en la carpeta de la actividad (`.activities/*/*/<folio>/`, el folio `DL-xxx-xx` sale de la rama) un `NN-casos-uso.md`; si hay más de uno o ninguno, detente y repórtalo. |
+| Documento de casos | `.tasks/continuous-improvement/DL-029/DL-029-01/03-use-cases.md` | Busca en la carpeta de la tarea (`.tasks/*/*/<folio>/`, el folio `DL-xxx-xx` sale de la rama) un `NN-use-cases.md`; si hay más de uno o ninguno, detente y repórtalo. |
 | Backend de pruebas | carpeta hermana `../backend-pruebas` | Usa `BACKEND_REPO` de `.env.local`; si no hay ninguno con `docs/index.json`, detente: sin contenido no hay qué renderizar. |
 | Servidor | `http://localhost:3000` o «levántalo» | Comprueba si responde; si no, levántalo tú (ver *Ciclo de vida*). |
 | Chat de IA | `LLM_GATEWAY_API_KEY` configurada | Marca como *No ejecutado* los casos de `/api/chat`. |
@@ -39,7 +39,7 @@ rodeas: lo dejas como bloqueo en el informe final y sigues con los demás casos.
 
 Los casos se ejecutan en este orden de prioridad:
 
-1. **Lo que la actividad cambió.** Es lo que valida el caso; siempre contra el servidor real.
+1. **Lo que la tarea cambió.** Es lo que valida el caso; siempre contra el servidor real.
 2. **Páginas de apoyo** del backend de pruebas para comprobar que lo existente no se rompió.
 
 Superficies que cubren los casos:
@@ -128,7 +128,7 @@ Haz copia del documento de casos en el scratchpad antes de editarlo.
      (*Cumple parcialmente*, *No cumple*, *Observación de calidad*…).
    - Conserva las secciones que ya traía el archivo (p. ej. mejoras sugeridas) y relaciónalas también con casos.
 
-Los documentos viven en la carpeta de la actividad dentro de `.activities/`: no los pegues en la descripción de un PR.
+Los documentos viven en la carpeta de la tarea dentro de `.tasks/`: no los pegues en la descripción de un PR.
 
 ### 6. Cerrar
 - Detén el servidor si tú lo levantaste, y restaura el contenido de prueba y `.env.local` que hayas cambiado.

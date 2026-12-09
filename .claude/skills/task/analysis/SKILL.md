@@ -1,19 +1,19 @@
-# Fase `analisis` (opcional)
+# Fase `analysis` (opcional)
 
-Lee el requerimiento de la actividad (su `actividad.md`), aterriza qué es lo que realmente se quiere, lo contrasta con doclink y con los formatos que consume del backend, y produce el documento de análisis (`NN-analisis.md` en la carpeta de la actividad): qué se va a hacer, qué incoherencias y huecos se encontraron y qué se decidió sobre cada uno. Es la fuente de verdad conceptual — cualquier decisión de comportamiento observable pasa por aquí antes que por `alcance`.
+Lee el requerimiento de la tarea (su `task.md`), aterriza qué es lo que realmente se quiere, lo contrasta con doclink y con los formatos que consume del backend, y produce el documento de análisis (`NN-analysis.md` en la carpeta de la tarea): qué se va a hacer, qué incoherencias y huecos se encontraron y qué se decidió sobre cada uno. Es la fuente de verdad conceptual — cualquier decisión de comportamiento observable pasa por aquí antes que por `scope`.
 
-Este documento suele ser el **punto de partida** de quien retoma la actividad. Debe poder leerse rápido y entenderse sin abrir el código. El *cómo* técnico (módulos, archivos, funciones, cambios en el pipeline de `scripts/`) vive en el documento de alcance (`NN-alcance.md`), no aquí.
+Este documento suele ser el **punto de partida** de quien retoma la tarea. Debe poder leerse rápido y entenderse sin abrir el código. El *cómo* técnico (módulos, archivos, funciones, cambios en el pipeline de `scripts/`) vive en el documento de alcance (`NN-scope.md`), no aquí.
 
 ## Precondición
 
-El requerimiento es el `actividad.md` de la actividad en `.activities/` (`titulo` y la descripción debajo de los metadatos), que el dispatcher `activity` ya dio de alta.
+El requerimiento es el `task.md` de la tarea en `.tasks/` (`titulo` y la descripción debajo de los metadatos), que el dispatcher `task` ya dio de alta.
 
-- Si la actividad no existe, vuelve al dispatcher: se crea antes de analizar.
-- Si la descripción es una frase que no alcanza para entender la necesidad, pide al usuario que la amplíe en la conversación; si cambia, actualiza `actividad.md`.
+- Si la tarea no existe, vuelve al dispatcher: se crea antes de analizar.
+- Si la descripción es una frase que no alcanza para entender la necesidad, pide al usuario que la amplíe en la conversación; si cambia, actualiza `task.md`.
 - No avances sin un requerimiento con contenido real.
-- Si `.activities/` no existe en esta copia, el requerimiento es el texto que da el usuario y el documento se entrega en la conversación.
+- Si `.tasks/` no existe en esta copia, el requerimiento es el texto que da el usuario y el documento se entrega en la conversación.
 
-Si el `NN-analisis.md` de la carpeta de la actividad ya existe, no repitas la Etapa 1 completa: léelo y continúa en la **Etapa 2, paso 2** (iteraciones). Repite la Etapa 1 solo si el requerimiento cambió desde la última versión (`actividad.md` se editó después que el documento, o el usuario lo indica).
+Si el `NN-analysis.md` de la carpeta de la tarea ya existe, no repitas la Etapa 1 completa: léelo y continúa en la **Etapa 2, paso 2** (iteraciones). Repite la Etapa 1 solo si el requerimiento cambió desde la última versión (`task.md` se editó después que el documento, o el usuario lo indica).
 
 ---
 
@@ -41,7 +41,7 @@ Objetivo: entender qué se quiere realmente y encontrar, **antes de escribir**, 
 
 **Pasos**
 
-1. **Aterriza lo que realmente se quiere.** Lee `actividad.md` (`titulo`, descripción, `nota` y `relaciones`) y su ubicación en `.activities/` (el objetivo y la épica a los que pertenece y las actividades relacionadas) y responde, en lenguaje de negocio:
+1. **Aterriza lo que realmente se quiere.** Lee `task.md` (`titulo`, descripción, `nota` y `relaciones`) y su ubicación en `.tasks/` (el objetivo y la épica a los que pertenece y las tareas relacionadas) y responde, en lenguaje de negocio:
    - **Quién** lo necesita y **qué no puede hacer hoy**.
    - **Para qué**: el resultado que busca, no la pantalla o el botón que pide.
    - **Cómo se sabrá que quedó**: los criterios de aceptación que lo comprueban.
@@ -49,7 +49,7 @@ Objetivo: entender qué se quiere realmente y encontrar, **antes de escribir**, 
 
    Si el requerimiento describe una solución ("agregar un campo", "un botón que recalcule") en lugar de una necesidad, reconstruye la necesidad que hay detrás y comprueba que esa solución la resuelve.
 2. **Revisa la coherencia del requerimiento, sin abrir código.** Con solo el texto ya se detectan los huecos del grupo *En el requerimiento* (tabla de abajo). Anótalos antes de explorar: son los que más rápido cambian lo que se va a construir.
-3. **Explora la implementación actual.** Revisa los módulos de `src/modules/`, el pipeline de `scripts/` y los formatos del backend (`../<BACKEND_REPO>/docs/`) que el requerimiento toca o de los que depende, incluidas las actividades de las que depende y las que dependen de esta (relaciones `depende-de` y `relacionada` en `actividad.md`). Anota el `estado` de cada una (en su `actividad.md`): alimenta el diagrama de dependencias. Si el recorrido es amplio, apóyate en el agente `explorador-sistema`. Cada afirmación sobre el sistema ("ya existe", "no existe", "solo se hace desde…") debe venir de algo que viste en el código. Explora lo suficiente para confirmar o descartar cada afirmación y cada hueco; no diseñes la solución — eso es de `alcance`.
+3. **Explora la implementación actual.** Revisa los módulos de `src/modules/`, el pipeline de `scripts/` y los formatos del backend (`../<BACKEND_REPO>/docs/`) que el requerimiento toca o de los que depende, incluidas las tareas de las que depende y las que dependen de esta (relaciones `depende-de` y `relacionada` en `task.md`). Anota el `estado` de cada una (en su `task.md`): alimenta el diagrama de dependencias. Si el recorrido es amplio, apóyate en el agente `system-explorer`. Cada afirmación sobre el sistema ("ya existe", "no existe", "solo se hace desde…") debe venir de algo que viste en el código. Explora lo suficiente para confirmar o descartar cada afirmación y cada hueco; no diseñes la solución — eso es de `scope`.
 4. **Escanea los huecos contra el sistema** con el grupo *Contra el sistema* de la tabla.
 
    Un hueco es un punto que **necesita una decisión**: un camino por el que la implementación podría fallar o quedar incompleta aunque se haga exactamente lo que dice el requerimiento. Revisa al menos estas fuentes:
@@ -67,7 +67,7 @@ Objetivo: entender qué se quiere realmente y encontrar, **antes de escribir**, 
    | | **Rendimiento del build** | ¿El cambio afecta el tiempo de construcción, la caché incremental de OpenAPI o el número de páginas generadas? | Expandir todos los specs en cada arranque en lugar de usar la caché. |
    | | **Efecto en otros consumidores** | ¿El cambio altera algo que otro módulo de doclink, el equipo del backend o un cliente de las rutas de IA ya usa? | Cambiar el formato de `llms.txt` que consumen agentes externos. |
 
-   Un hueco puede ser de **comportamiento** (una regla o un flujo que falta, lo que el lector del sitio o el autor del backend ve y puede hacer) o **técnico** (algo que hoy doclink no permite o que choca con lo que ya existe). No es un hueco un detalle de implementación que se resuelve al programar sin cambiar lo que el requerimiento promete (nombres de archivos, cómo se estructura una función): eso se decide en `alcance` o `implementacion`.
+   Un hueco puede ser de **comportamiento** (una regla o un flujo que falta, lo que el lector del sitio o el autor del backend ve y puede hacer) o **técnico** (algo que hoy doclink no permite o que choca con lo que ya existe). No es un hueco un detalle de implementación que se resuelve al programar sin cambiar lo que el requerimiento promete (nombres de archivos, cómo se estructura una función): eso se decide en `scope` o `implementation`.
 
 **Salida — en la conversación, no en archivo**
 
@@ -82,7 +82,7 @@ Si no encontraste huecos, dilo explícitamente y explica qué revisaste. Espera 
 
 **Pasos**
 
-1. **Escribe el documento** `NN-analisis.md` en la carpeta de la actividad (el siguiente número libre, ej. `01-analisis.md`) con la plantilla [`plantilla.md`](plantilla.md), el criterio de *Qué va en cada sección* y el estilo de redacción. Todo hueco de la Etapa 1 se documenta en *Huecos encontrados* con su **Resolución**:
+1. **Escribe el documento** `NN-analysis.md` en la carpeta de la tarea (el siguiente número libre, ej. `01-analysis.md`) con la plantilla [`template.md`](template.md), el criterio de *Qué va en cada sección* y el estilo de redacción. Todo hueco de la Etapa 1 se documenta en *Huecos encontrados* con su **Resolución**:
    - **Resuelto con el usuario** → una `#### Decisión N` en *Decisiones*, y la resolución del hueco remite a ella.
    - **Requiere decisión de alguien más** (negocio, otro equipo) → `**Pendiente** — decide: <quién>`.
    - **Descartado** (no era un hueco real) → se conserva con "No aplica — por qué", para que nadie lo vuelva a abrir.
@@ -96,7 +96,7 @@ Si no encontraste huecos, dilo explícitamente y explica qué revisaste. Espera 
    - **Duplicados:** busca cada regla importante en el documento; si aparece explicada en más de un lugar, deja el detalle en su decisión y reduce las demás menciones a una línea con `(Decisión N)`.
    - **Relevancia:** si una decisión tiene impacto mínimo, no cambia comportamiento observable o es un detalle de implementación, decide con el usuario si se mantiene, se fusiona con otra o se descarta.
    - **Agrupación:** los grupos de funcionalidad de *Lo que el sistema ya resuelve* y de *Qué se entrega* usan los mismos nombres; ningún entregable queda suelto fuera de un grupo.
-   - **Diagramas:** el de dependencias existe y refleja el estado actual de cada actividad; los demás se mantienen solo si siguen aclarando algo.
+   - **Diagramas:** el de dependencias existe y refleja el estado actual de cada tarea; los demás se mantienen solo si siguen aclarando algo.
    - **Orden y numeración:** las decisiones van de mayor a menor desviación (Alta, Media, Baja). Al quitar, fusionar o reordenar, renumera sin dejar huecos y corrige todas las referencias (`Decisión N`, `Hueco N`).
    - **Cierre de huecos:** todo hueco termina en una decisión, un **Pendiente** con quién decide o un "No aplica" con razón; toda decisión nombra el hueco que resuelve (o dice que no tuvo).
 
@@ -111,10 +111,10 @@ La plantilla agrupa el documento en cinco bloques (`##`); cada uno reúne subsec
 | **Contexto** (bajo el título) | — | Sí | Un párrafo. Más la línea *Documentos relacionados* si existe el alcance. |
 | **Planteamiento** | El problema que resolvemos | Sí | 1-3 frases desde el punto de vista del usuario: la necesidad real del paso 1, no la solución que pide el requerimiento. |
 | | El objetivo | Sí | 1-2 frases verificables. |
-| **Punto de partida** | De qué depende esta actividad | Si hay dependencias o sucesoras | **Diagrama Mermaid obligatorio** (`flowchart LR`) que ubica esta actividad en su cadena: predecesoras a la izquierda, sucesoras a la derecha, cada nodo coloreado por estado (entregada · en desarrollo · esta actividad · pendiente) y una línea de leyenda. Debajo, una fila por actividad con "¿Se modifica?": **No**, o **Sí** con el cambio en una línea y su `(Decisión N)`. |
+| **Punto de partida** | De qué depende esta tarea | Si hay dependencias o sucesoras | **Diagrama Mermaid obligatorio** (`flowchart LR`) que ubica esta tarea en su cadena: predecesoras a la izquierda, sucesoras a la derecha, cada nodo coloreado por estado (entregada · en desarrollo · esta tarea · pendiente) y una línea de leyenda. Debajo, una fila por tarea con "¿Se modifica?": **No**, o **Sí** con el cambio en una línea y su `(Decisión N)`. |
 | | Lo que el sistema ya resuelve | Si hay algo que reutilizar | Lo que **no** se construye, **agrupado por funcionalidad** (un `####` por grupo). Cada viñeta: la capacidad existente y, si lo hay, el matiz que obliga a extenderla. Usa los mismos nombres de grupo que *Qué se entrega*. Diagrama dentro del grupo solo si aclara cómo funciona hoy. |
 | **Qué se entrega** | Un `###` por funcionalidad | Sí | **Agrupa los entregables por funcionalidad** (no una lista plana), con los mismos nombres que *Lo que el sistema ya resuelve*. Cada entregable, **una frase**; no explica reglas ni razones: remite a su decisión. Al final del grupo va, si hace falta, **un diagrama que explica la funcionalidad**: el tipo lo dicta lo que haya que aclarar (estados y transiciones → `stateDiagram-v2`; orden entre participantes → `sequenceDiagram`; decisiones y caminos → `flowchart`; relación entre datos → `erDiagram`). Si el diagrama muestra un ciclo de vida, la decisión correspondiente solo lo reconoce y remite aquí. Una funcionalidad con pocos entregables y sin nada difícil de explicar no necesita más que su lista. |
-| | Fuera de esta actividad | Si hay algo que el lector podría suponer incluido | Qué queda fuera y dónde vive (otro repositorio, otra actividad, o se pospone). |
+| | Fuera de esta tarea | Si hay algo que el lector podría suponer incluido | Qué queda fuera y dónde vive (otro repositorio, otra tarea, o se pospone). |
 | **Decisiones sobre el requerimiento** | Huecos encontrados | Sí | Lo que el análisis detectó en el requerimiento o contra el sistema actual (los tipos de la Etapa 1). Un `####` por hueco con **Tipo**, **Aborda** (comportamiento o técnico), **Qué encontramos** (con evidencia), **Por qué importa** y **Resolución** (Decisión N · Pendiente con quién decide · No aplica con razón). Si no hubo huecos, dilo y di qué se revisó. |
 | | Decisiones | Sí | Lo que se decidió sobre los huecos, ordenado de mayor a menor desviación. Un `####` por decisión, catalogada con **Desviación** (Alta · Media · Baja) y **Aborda** (Comportamiento · Técnico), más el hueco que **Resuelve**. Es el único lugar con el detalle de cada regla y su porqué; también recoge lo que se pospone (en *Se descartó*) y lo que otro equipo debe saber o hacer. |
 
@@ -131,12 +131,12 @@ La plantilla agrupa el documento en cinco bloques (`##`); cada uno reúne subsec
 | **Comportamiento** | Reglas, flujos o lo que el lector del sitio o el autor del backend ve y puede hacer. |
 | **Técnico** | Cómo se resuelve algo que doclink hoy no permite o que choca con lo existente (pipeline, formatos del backend, módulos compartidos, rendimiento), sin cambiar lo que el usuario ve. Se describe qué se decidió y por qué, no los pasos de implementación. |
 
-**Lo que no va en este documento:** los pasos de implementación (archivos, funciones, cambios en `scripts/`; solo se registran como decisión *Técnica* cuando cambian lo que se promete), fases de implementación ni estimaciones. Si al analizar aparece una, anótala para `alcance`, no aquí.
+**Lo que no va en este documento:** los pasos de implementación (archivos, funciones, cambios en `scripts/`; solo se registran como decisión *Técnica* cuando cambian lo que se promete), fases de implementación ni estimaciones. Si al analizar aparece una, anótala para `scope`, no aquí.
 
 ---
 
 ## Regla de salida
 
-Este documento es opcional y no condiciona a las demás fases: en actividades cortas puede no hacerse, y `alcance` o `implementacion` no dependen de su formato. Al terminarlo, ejecuta `npm run actividades`.
+Este documento es opcional y no condiciona a las demás fases: en tareas cortas puede no hacerse, y `scope` o `implementation` no dependen de su formato. Al terminarlo, ejecuta `npm run tasks`.
 
 Al terminar, dile explícitamente al usuario qué huecos quedaron **Pendientes** y quién debe decidirlos, y que avanzar sin resolverlos es decisión suya.

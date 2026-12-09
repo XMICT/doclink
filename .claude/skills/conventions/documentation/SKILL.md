@@ -1,9 +1,9 @@
 ---
-name: convenciones/documentacion
-description: Contrato de los formatos que doclink renderiza: `docs/index.json`, `[modulo]/docs/nav.json`, `api/openapi.yaml` con sus marcadores, páginas `.mdx` y enlaces entre páginas. Los escribe el repositorio hermano (`../<BACKEND_REPO>`) y los consume doclink. Identifica qué sub-skill aplicar según el archivo. Lo siguen el agente `documentador` (al documentar un cambio de doclink o al actualizar este contrato) y quien cambie el pipeline de `scripts/` o el plugin de enlaces. Usar SIEMPRE antes de crear o editar este contrato o de cambiar un formato que doclink acepta.
+name: conventions/documentation
+description: Contrato de los formatos que doclink renderiza: `docs/index.json`, `[modulo]/docs/nav.json`, `api/openapi.yaml` con sus marcadores, páginas `.mdx` y enlaces entre páginas. Los escribe el repositorio hermano (`../<BACKEND_REPO>`) y los consume doclink. Identifica qué sub-skill aplicar según el archivo. Lo siguen el agente `documenter` (al documentar un cambio de doclink o al actualizar este contrato) y quien cambie el pipeline de `scripts/` o el plugin de enlaces. Usar SIEMPRE antes de crear o editar este contrato o de cambiar un formato que doclink acepta.
 ---
 
-# convenciones/documentacion — Contrato de los formatos que doclink renderiza
+# conventions/documentation — Contrato de los formatos que doclink renderiza
 
 doclink no tiene contenido propio: lo escriben los repositorios hermanos y doclink solo lo lee, enlaza y presenta. Esta skill es el **contrato** entre ambos lados: qué formato de archivo espera el pipeline (`scripts/`) y el render (`src/`), y qué convenciones de redacción tiene el manual que se publica.
 
@@ -29,11 +29,11 @@ El manual lo lee gente que no tiene el código a la vista: frontend, QA, soporte
 
 | Archivo | Sub-skill |
 |---|---|
-| `api/openapi.yaml`, `api/schemas.yaml` | `convenciones/documentacion/openapi` |
-| `nav.json`, `docs/index.json` | `convenciones/documentacion/nav` |
-| Páginas `.mdx` y estructura de la carpeta `docs/` | `convenciones/documentacion/page` |
+| `api/openapi.yaml`, `api/schemas.yaml` | `conventions/documentation/openapi` |
+| `nav.json`, `docs/index.json` | `conventions/documentation/nav` |
+| Páginas `.mdx` y estructura de la carpeta `docs/` | `conventions/documentation/page` |
 
-Los sub-skills **no son skills independientes**: se leen con Read en `.claude/skills/convenciones/documentacion/<sub-skill>/SKILL.md`.
+Los sub-skills **no son skills independientes**: se leen con Read en `.claude/skills/conventions/documentation/<sub-skill>/SKILL.md`.
 
 ---
 

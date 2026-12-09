@@ -1,5 +1,5 @@
 ---
-name: convenciones/documentacion/openapi
+name: conventions/documentation/openapi
 description: Formato del `api/openapi.yaml` y `api/schemas.yaml` de un módulo — estructura base, markers del expander de doclink, respuestas y códigos HTTP reales.
 ---
 

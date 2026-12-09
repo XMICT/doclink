@@ -1,4 +1,4 @@
-# Plantilla — `NN-alcance.md`
+# Plantilla — `NN-scope.md`
 
 Estructura fija del documento de alcance. Reglas de uso:
 
@@ -7,7 +7,7 @@ Estructura fija del documento de alcance. Reglas de uso:
 - **Nunca** código de implementación (clases, funciones, pseudocódigo). Sí los formatos de contrato completos (fragmentos de `nav.json`, OpenAPI o MDX; JSON de petición y respuesta de una ruta).
 - Todas las fases usan **exactamente el mismo esqueleto**, en el mismo orden: **Resultado esperado** (qué se debe poder verificar) separado de **Implementación** (cómo se construye, por funcionalidad y por capas).
 - Solo se documentan las **capas que la funcionalidad toca**: una capa sin cambios se omite.
-- **Seguimiento:** `Estado` y `Commit` arrancan como `Pendiente` y `—`. Los llena `implementacion` conforme construye la fase, y es esa fase la que agrega al final, solo si hubo alguna, una sección `### Desviaciones`. Al redactar el alcance no se escribe nada de esto.
+- **Seguimiento:** `Estado` y `Commit` arrancan como `Pendiente` y `—`. Los llena `implementation` conforme construye la fase, y es esa fase la que agrega al final, solo si hubo alguna, una sección `### Desviaciones`. Al redactar el alcance no se escribe nada de esto.
 
 ---
 
@@ -15,7 +15,7 @@ Estructura fija del documento de alcance. Reglas de uso:
 # <ID> — Alcance
 
 ## Introducción
-[2-3 párrafos: qué va a cambiar y cómo. Referencia a la actividad `DL-xxx-xx` y, si existe, a su `NN-analisis.md` para el contexto conceptual, sin repetirlo. Indica que este documento es la fuente para implementar.]
+[2-3 párrafos: qué va a cambiar y cómo. Referencia a la tarea `DL-xxx-xx` y, si existe, a su `NN-analysis.md` para el contexto conceptual, sin repetirlo. Indica que este documento es la fuente para implementar.]
 
 | Fase | Qué entrega | Depende de |
 |------|-------------|------------|
@@ -25,15 +25,15 @@ Estructura fija del documento de alcance. Reglas de uso:
 [Solo si el orden de construcción no coincide con el numérico o hay dependencias cruzadas: un `mermaid flowchart` con las fases y una viñeta por dependencia explicando por qué.]
 
 ## Glosario *(si aplica)*
-[Solo términos del dominio que el documento usa con un significado específico en esta actividad.]
+[Solo términos del dominio que el documento usa con un significado específico en esta tarea.]
 
-| Término | Significado en esta actividad |
+| Término | Significado en esta tarea |
 |---------|-------------------------------|
 
 ## Punto de partida: lo que el código hace hoy
 [Fecha y rama sobre las que se verificó. Rutas relativas a la raíz de doclink.]
 
-| Pieza | Comportamiento actual | Consecuencia para esta actividad |
+| Pieza | Comportamiento actual | Consecuencia para esta tarea |
 |-------|----------------------|----------------------------------|
 | ... | ... | [Qué fase lo toca y cómo; si contradice al análisis, aquí se refleja el dato del código] |
 
@@ -46,7 +46,7 @@ Estructura fija del documento de alcance. Reglas de uso:
 
 ### Estructura de alto nivel
 ```
-[Árbol de carpetas de `scripts/` y `src/` que toda la actividad toca, sin contenido de archivos. Marca (nuevo) / (modificado) / (se retira) y, al lado, el número de fase que lo toca.]
+[Árbol de carpetas de `scripts/` y `src/` que toda la tarea toca, sin contenido de archivos. Marca (nuevo) / (modificado) / (se retira) y, al lado, el número de fase que lo toca.]
 ```
 
 ### Mapa de rutas *(si aplica)*
@@ -56,10 +56,10 @@ Estructura fija del documento de alcance. Reglas de uso:
 |---|------|--------------------------------------|------------------------|------|
 
 ### Convenciones transversales *(si aplica)*
-[Reglas que valen para todas las fases: avisos que no rompen el build frente a errores que sí, caché incremental de OpenAPI, alias `@/`, negociación de contenido. Cierra con la nota: los nombres de archivos y clases del documento son propuestos y los ajusta `implementacion` según `convenciones/codigo`.]
+[Reglas que valen para todas las fases: avisos que no rompen el build frente a errores que sí, caché incremental de OpenAPI, alias `@/`, negociación de contenido. Cierra con la nota: los nombres de archivos y clases del documento son propuestos y los ajusta `implementation` según `conventions/code`.]
 
 ### Contenido del backend, formatos y entorno afectados
-[Vista consolidada de todas las fases: el contenido o fixtures del backend (`../<BACKEND_REPO>/docs/`) que cambian o se necesitan para probar, el marcador u opción de `nav.json`/OpenAPI/MDX que cambia (y, si cambia, el ajuste a `convenciones/documentacion` y a `scripts/CLAUDE.md`), y las variables de entorno nuevas. Si no hay cambios: "No cambia ningún formato del backend ni el entorno."]
+[Vista consolidada de todas las fases: el contenido o fixtures del backend (`../<BACKEND_REPO>/docs/`) que cambian o se necesitan para probar, el marcador u opción de `nav.json`/OpenAPI/MDX que cambia (y, si cambia, el ajuste a `conventions/documentation` y a `scripts/CLAUDE.md`), y las variables de entorno nuevas. Si no hay cambios: "No cambia ningún formato del backend ni el entorno."]
 
 | Formato, contenido o variable | Cambio | Fase |
 |-------------------------------|--------|------|
@@ -116,5 +116,5 @@ Estructura fija del documento de alcance. Reglas de uso:
 
 ## Entregables transversales
 - [Lo que aplica a todas las fases y no vive en una sola: dependencias nuevas en `package.json`, variables nuevas en `.env.template`, avisos al equipo del backend si cambia un formato que escriben.]
-- La documentación de doclink que cambie (`CLAUDE.md`, `scripts/CLAUDE.md`, `convenciones/documentacion`) la genera `implementacion` al terminar todas las fases con el agente `documentador`, y los casos de prueba, `casos-uso`.
+- La documentación de doclink que cambie (`CLAUDE.md`, `scripts/CLAUDE.md`, `conventions/documentation`) la genera `implementation` al terminar todas las fases con el agente `documenter`, y los casos de prueba, `use-cases`.
 ```

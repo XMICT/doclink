@@ -1,8 +1,8 @@
 # <ID> — Análisis
 
-<Contexto en un párrafo de 3-5 líneas: qué existe hoy en el sistema, qué le falta para cumplir el requerimiento y qué entrega esta actividad.>
+<Contexto en un párrafo de 3-5 líneas: qué existe hoy en el sistema, qué le falta para cumplir el requerimiento y qué entrega esta tarea.>
 
-**Documentos relacionados:** <`NN-alcance.md` (plan por fases) — solo si existe. Omitir la línea si no hay ninguno.>
+**Documentos relacionados:** <`NN-scope.md` (plan por fases) — solo si existe. Omitir la línea si no hay ninguno.>
 
 ---
 
@@ -14,19 +14,19 @@
 
 ### El objetivo
 
-<1-2 frases verificables: qué podrá hacer el usuario al cerrar la actividad.>
+<1-2 frases verificables: qué podrá hacer el usuario al cerrar la tarea.>
 
 ---
 
 ## Punto de partida
 
-### De qué depende esta actividad
+### De qué depende esta tarea
 
-<Diagrama obligatorio si hay dependencias o actividades sucesoras (relaciones `depende-de` de `actividad.md`): muestra en qué punto de la cadena está esta actividad y cómo está cada una de las demás. Colorea por `estado` de la actividad con las clases de abajo; omite las que no uses.>
+<Diagrama obligatorio si hay dependencias o tareas sucesoras (relaciones `depende-de` de `task.md`): muestra en qué punto de la cadena está esta tarea y cómo está cada una de las demás. Colorea por `estado` de la tarea con las clases de abajo; omite las que no uses.>
 
 ```mermaid
 flowchart LR
-    dl020["DL-020 · <nombre corto>"]:::hecha --> actual["<ID> · esta actividad"]:::actual
+    dl020["DL-020 · <nombre corto>"]:::hecha --> actual["<ID> · esta tarea"]:::actual
     dl022["DL-022 · <nombre corto>"]:::enDesarrollo --> actual
     actual --> dlxxx["DL-xxx-xx · <nombre corto>"]:::pendiente
 
@@ -36,9 +36,9 @@ flowchart LR
     classDef pendiente fill:#f3f4f6,stroke:#9ca3af,stroke-dasharray:4 3,color:#374151
 ```
 
-<Leyenda en una línea: verde = liberada o en release · ámbar = en curso o en revisión · azul = esta actividad · gris punteado = pendiente.>
+<Leyenda en una línea: verde = liberada o en release · ámbar = en curso o en revisión · azul = esta tarea · gris punteado = pendiente.>
 
-| Actividad | Qué aporta | ¿Se modifica? |
+| Tarea | Qué aporta | ¿Se modifica? |
 |-----------|------------|---------------|
 | DL-xxx-xx | <qué se reutiliza de ella, en una línea> | No |
 | DL-xxx-xx | <…> | Sí — <qué cambia, en una línea> (Decisión N) |
@@ -76,9 +76,9 @@ flowchart TD
 
 - **<Entregable>** — <…>
 
-### Fuera de esta actividad
+### Fuera de esta tarea
 
-- **<Lo que el lector podría suponer incluido>** — <dónde vive: otro repositorio, otra actividad del objetivo, o se pospone (ver la decisión que lo descarta).>
+- **<Lo que el lector podría suponer incluido>** — <dónde vive: otro repositorio, otra tarea del objetivo, o se pospone (ver la decisión que lo descarta).>
 
 ---
 

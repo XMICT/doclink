@@ -1,5 +1,5 @@
 ---
-name: convenciones/codigo/errores
+name: conventions/code/errors
 description: Manejo de errores en doclink: mensajes en español con contexto, relanzar añadiendo contexto, el punto de entrada captura y no relanza, y qué errores del pipeline abortan el setup y cuáles solo avisan. Obligatoria.
 ---
 

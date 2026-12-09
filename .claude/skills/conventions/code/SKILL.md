@@ -1,22 +1,22 @@
 ---
-name: convenciones/codigo
-description: Reglas de código de doclink (TypeScript, React y scripts Node del pipeline), listadas con enlace a su detalle. Obligatorias: nombres de archivos, nomenclatura y manejo de errores. Recomendadas: estilo, asincronía, comentarios y refactorización. La arquitectura (estructura, tipos de archivo, dependencias) está en convenciones/arquitectura. Lo siguen el agente `desarrollador` al escribir y el `tester` al revisar.
+name: conventions/code
+description: Reglas de código de doclink (TypeScript, React y scripts Node del pipeline), listadas con enlace a su detalle. Obligatorias: nombres de archivos, nomenclatura y manejo de errores. Recomendadas: estilo, asincronía, comentarios y refactorización. La arquitectura (estructura, tipos de archivo, dependencias) está en conventions/architecture. Lo siguen el agente `developer` al escribir y el `tester` al revisar.
 ---
 
-# convenciones/codigo
+# conventions/code
 
 Esta skill es un **índice**: lista cada regla en una línea y enlaza a su detalle, que se lee solo cuando hace falta.
 Solo las tres primeras son obligatorias; el resto son recomendaciones y no se tratan como defecto al revisar.
 La estructura del código (carpetas, tipos de archivo, dependencias) está en
-[`convenciones/arquitectura`](../arquitectura/SKILL.md).
+[`conventions/architecture`](../architecture/SKILL.md).
 
 ## Obligatorias
 
 | Regla | Qué fija | Detalle |
 |---|---|---|
-| Archivos | Cómo se llama cada componente, hook, contexto, servicio, config, plugin, tipo, util, script del pipeline y prueba; notación de punto `nombre-en-kebab.tipo.ext` y sin `index.ts` que reexporte | [archivos](archivos/SKILL.md) |
+| Archivos | Cómo se llama cada componente, hook, contexto, servicio, config, plugin, tipo, util, script del pipeline y prueba; notación de punto `nombre-en-kebab.tipo.ext` y sin `index.ts` que reexporte | [archivos](files/SKILL.md) |
 | Nomenclatura | camelCase, PascalCase y SCREAMING_SNAKE_CASE según el elemento; idioma de los nombres; sin abreviaturas | [Nomenclatura](#nomenclatura) |
-| Manejo de errores | Mensajes en español con contexto; relanzar añadiendo contexto; el punto de entrada captura y no relanza; qué rompe el pipeline y qué solo avisa | [errores](errores/SKILL.md) |
+| Manejo de errores | Mensajes en español con contexto; relanzar añadiendo contexto; el punto de entrada captura y no relanza; qué rompe el pipeline y qué solo avisa | [errores](errors/SKILL.md) |
 
 ## Recomendadas
 
@@ -24,12 +24,12 @@ La estructura del código (carpetas, tipos de archivo, dependencias) está en
 |---|---|---|
 | Estilo | Simplicidad y legibilidad, desestructurar al inicio, early return, operadores modernos, estructuras de datos adecuadas, encadenar transformaciones, constantes en vez de literales, parámetros opcionales como objeto | [Estilo](#estilo-de-código) |
 | Asincronía | `async/await` en vez de `.then()`; `Promise.all` para operaciones independientes; caché lazy | [Asincronía](#operaciones-asíncronas) |
-| Comentarios | Solo el porqué, breves, sin folios de actividad ni referencias a otro código; lógica complicada con ejemplos | [comentarios](comentarios/SKILL.md) |
+| Comentarios | Solo el porqué, breves, sin folios de tarea ni referencias a otro código; lógica complicada con ejemplos | [comentarios](comments/SKILL.md) |
 | Refactorización | Extraer cuando crece o se repite, adaptar antes de crear, no abstraer por anticipado | [Refactorización](#refactorización) |
 
 ## Reglas de oro
 
-Viven en [arquitectura](../arquitectura/SKILL.md); aquí solo se listan:
+Viven en [arquitectura](../architecture/SKILL.md); aquí solo se listan:
 
 1. `src/app/` solo contiene rutas: cada archivo importa de un módulo y no lleva lógica propia.
 2. No se usan `index.ts` que reexporten: se importa el archivo concreto, con el alias `@/…`.
@@ -40,12 +40,12 @@ Viven en [arquitectura](../arquitectura/SKILL.md); aquí solo se listan:
 
 1. Escribe con estas convenciones, no copiando otro archivo: el código existente mezcla generaciones y estilos.
 2. Ubica antes de crear: un archivo nuevo es la excepción, no el punto de partida.
-3. Lee dónde va lo que vas a escribir en [arquitectura](../arquitectura/SKILL.md).
+3. Lee dónde va lo que vas a escribir en [arquitectura](../architecture/SKILL.md).
 4. Reutiliza código, no estilos: si ya existe una función, componente o constante que hace lo que necesitas, úsala.
 5. Respeta el contrato: si el encargo trae un formato o una firma, se respeta tal cual; los nombres propuestos son orientativos.
 6. Verifica que compila y que nada se rompió: `npm run types:check` y, si el cambio toca el pipeline, el build o el render, `npm run build` (ver [`tests`](../tests/SKILL.md)).
 7. Si falta una decisión de producto que cambia el comportamiento o un formato que consumen los repositorios hermanos, no la improvises: plantéala con un par de opciones.
-8. Si cambias un formato que el backend escribe (marcadores OpenAPI, nodos de navegación, enlaces), actualiza el contrato en [`documentacion`](../documentacion/SKILL.md) y `scripts/CLAUDE.md`.
+8. Si cambias un formato que el backend escribe (marcadores OpenAPI, nodos de navegación, enlaces), actualiza el contrato en [`documentation`](../documentation/SKILL.md) y `scripts/CLAUDE.md`.
 
 ---
 
@@ -65,7 +65,7 @@ Viven en [arquitectura](../arquitectura/SKILL.md); aquí solo se listan:
 **Idioma del nombre:**
 - Identificadores → inglés, como todo el código existente: `resolveNav`, `pagesOutsideNav`
 - Mensajes a consola o al usuario, comentarios y documentación → español siempre
-- Los nombres de los formatos que escribe el backend (`operationId`, `nav.json`, `type: model`) se respetan tal como los define el contrato (ver [documentacion](../documentacion/SKILL.md))
+- Los nombres de los formatos que escribe el backend (`operationId`, `nav.json`, `type: model`) se respetan tal como los define el contrato (ver [documentacion](../documentation/SKILL.md))
 
 Los nombres dicen qué es o qué hace, sin leer el cuerpo; no se abrevian ni se repiten el tipo y el contexto.
 
@@ -273,7 +273,7 @@ Si un caché depende de la lógica que lo produjo, cambiar esa lógica obliga a 
 
 ## Refactorización
 
-- **Extraer cuando crece o se repite**: si un bloque aparece en más de un lugar con el mismo propósito, se mueve a un solo lugar, en la carpeta de tipo que le toca (ver [arquitectura](../arquitectura/SKILL.md)); antes que un archivo nuevo, se prefiere la pieza que ya tiene esa responsabilidad. El original solo lo importa.
+- **Extraer cuando crece o se repite**: si un bloque aparece en más de un lugar con el mismo propósito, se mueve a un solo lugar, en la carpeta de tipo que le toca (ver [arquitectura](../architecture/SKILL.md)); antes que un archivo nuevo, se prefiere la pieza que ya tiene esa responsabilidad. El original solo lo importa.
 - **Adaptar en lugar de crear**: antes de escribir una función o componente nuevo, evalúa si el existente puede recibir una opción adicional (`renderPage(page, { withToc })`, no `renderPageWithoutToc`).
 - **Eliminar variables intermedias innecesarias**: si se pueden encadenar sin perder legibilidad, se encadenan.
 - **No abstracciones por anticipado**: si el nuevo código solo resuelve un caso simple, se escribe simple. No se propone clase base ni helper porque «podría reutilizarse»; se abstrae cuando hay dos usos reales.
