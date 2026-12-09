@@ -1,5 +1,5 @@
 ---
-id: EP-04
+id: experiencia-playground
 titulo: Experiencia en el playground y las páginas
 inicio: 2026-07-23
 ---

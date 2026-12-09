@@ -1,5 +1,5 @@
 ---
-id: EP-03
+id: pipeline-de-build
 titulo: Pipeline de build
 inicio: 2026-06-16
 ---

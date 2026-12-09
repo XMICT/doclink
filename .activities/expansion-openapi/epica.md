@@ -1,5 +1,5 @@
 ---
-id: EP-02
+id: expansion-openapi
 titulo: Expansión OpenAPI
 inicio: 2026-06-18
 ---

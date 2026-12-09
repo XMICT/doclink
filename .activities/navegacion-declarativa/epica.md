@@ -1,5 +1,5 @@
 ---
-id: EP-01
+id: navegacion-declarativa
 titulo: Navegación declarativa
 inicio: 2026-06-20
 ---
