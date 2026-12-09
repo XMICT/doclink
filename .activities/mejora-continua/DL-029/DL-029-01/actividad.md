@@ -4,6 +4,7 @@ tipo: refact
 titulo: Claude aplica las convenciones, los flujos y los agentes del proyecto sin que haya que pedírselo
 estado: en-revision
 rama: DL-029-02
+pr: 28
 commits:
   - 5651fdd
   - bd98f71
