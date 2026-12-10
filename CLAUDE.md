@@ -10,26 +10,39 @@ npm run build        # Genera symlinks y construye para producción
 npm run start        # Inicia el servidor de producción en el puerto 4000
 npm run setup        # Solo regenera los symlinks y meta.json (sin servidor)
 npm run types:check  # Verifica tipos TypeScript (fumadocs-mdx + next typegen + tsc)
-npm run actividades  # Valida .activities/grafo.json y muestra el resumen (--todas, --github)
+npm run tasks        # Valida el registro de .tasks/ y muestra el resumen (--todas, --github, --json)
 ```
 
 No hay un script `npm test`: las pruebas son archivos `*.test.*` junto al código que prueban y se corren con `node --test <archivo>` (hoy: `src/modules/docs/plugins/`, `scripts/nav/` y `scripts/openapi/`).
 
-## Registro de actividades (`.activities/`)
+## Flujo de trabajo (`.claude/`)
 
-Carpeta **local y privada**: está en `.gitignore`, no se versiona ni se publica. Si no existe en tu copia, omite esta sección.
+- **Skill `conventions`** ([`.claude/skills/conventions/`](.claude/skills/conventions/SKILL.md)): índice que dirige a `architecture` (dónde va cada archivo), `code` (principios, nomenclatura, estilo, errores, asincronía), `tests` (`node --test`, `types:check`, `build`), `git` (ramas, versiones y formato de commits) y `documentation` (contrato de los formatos que doclink renderiza). Se usa antes de escribir código, proponer una rama, generar un commit o editar ese contrato.
+- **Skill `task`** ([`.claude/skills/task/`](.claude/skills/task/SKILL.md)): lleva una tarea `DL-xxx-xx` por fases: `analysis` y `scope` (opcionales), `implementation` y `use-cases`.
+- **Skill `processes`** ([`.claude/skills/processes/`](.claude/skills/processes/SKILL.md)): rutinas con efectos fuera del código; hoy `submit-pr` (título, base, etiquetas, push y `gh pr create`).
+- **Agente `developer`** ([`.claude/agents/developer.md`](.claude/agents/developer.md)): escribe el código de producción de un incremento.
+- **Agente `tester`** ([`.claude/agents/tester.md`](.claude/agents/tester.md)): escribe y corre las pruebas, y emite un veredicto de aceptación.
+- **Agente `documenter`** ([`.claude/agents/documenter.md`](.claude/agents/documenter.md)): actualiza `CLAUDE.md`, `scripts/CLAUDE.md` y el contrato de formatos.
+- **Agente `use-case-runner`** ([`.claude/agents/use-case-runner.md`](.claude/agents/use-case-runner.md)): ejecuta los casos de uso contra un doclink levantado.
+- **Agente `system-explorer`** ([`.claude/agents/system-explorer.md`](.claude/agents/system-explorer.md)): explora el código en solo lectura y devuelve evidencia `ruta:línea`.
 
-Todo trabajo en este repo (fix, feat, refact…) queda registrado como un nodo en `.activities/grafo.json`. Convenciones completas en [`.activities/README.md`](.activities/README.md); el formato lo define `.activities/schema.json`.
+## Registro de tareas (`.tasks/`)
 
-**Al empezar una actividad:**
-1. Busca en `grafo.json` si ya existe un nodo para ese trabajo. Si no, crea uno con el siguiente `DL-xxx` libre (nunca reutilices un ID). Incluye `titulo` (escenario desde la perspectiva del usuario, como en `COMMIT_STYLE.md`), `descripcion` de una o dos oraciones, `tipo`, `estado: en-curso` e `inicio`.
-2. Agrega su arista `parte-de` hacia la épica que corresponda. Si ninguna encaja, propón una nueva `EP-xx` al usuario antes de crearla.
-3. Agrega las aristas `depende-de`, `corrige`, `reemplaza` o `relacionada` solo cuando la relación sea real y verificable. No inventes relaciones.
-4. La rama se llama solo con el folio (`DL-023`), sin prefijo de tipo ni slug, y parte de `origin/release`. El mismo ID va en el título del commit (`DL-023 Escenario…`).
+Carpeta **versionada**: cada tarea vive en su rama y toca solo su propia carpeta, por eso dos ramas no chocan al registrar su trabajo. Si no existe en tu copia, omite esta sección.
 
-**Al avanzar:** mantén actualizados `rama`, `pr`, `commits` (hashes tal como quedan en `dev`), `estado`, `cierre`, `version` y `docs`. Los análisis largos van en `.activities/docs/` y se enlazan desde `docs`; no se escriben dentro del JSON.
+Todo trabajo en este repo (fix, feat, refact…) queda registrado con la estructura **épica → objetivo → tarea**: una carpeta por nivel (`continuous-improvement/DL-029/DL-029-02/`): la épica con un nombre en kebab-case y el objetivo y la tarea solo con su folio, y un nodo `.md` en cada una (`epic.md`, `objective.md`, `task.md`). El formato, las validaciones y cómo editar el registro están en [`definicion/SKILL.md`](.claude/skills/task/definition/SKILL.md); el comando `npm run tasks` es `.tasks/index.js` y un hook (`.claude/hooks/registry.js`) valida el registro tras cada edición de Claude y la bloquea si deja errores.
 
-**Siempre:** actualiza `actualizado` con la fecha del día y ejecuta `npm run actividades` después de editar el grafo. No des por terminada la edición mientras reporte errores. Al usuario menciónale los avisos; no los corrijas sin preguntar.
+La skill `task` ([`.claude/skills/task/`](.claude/skills/task/SKILL.md)) aplica estos pasos en cada fase de la tarea.
+
+**Al empezar una tarea:**
+1. Busca si ya existe una tarea para ese trabajo. Si no, ubica su objetivo `DL-xxx` o crea uno con el siguiente folio libre de todo el registro (nunca reutilices un folio), y dentro de él crea la tarea `DL-xxx-xx` con su `task.md`: `titulo` (escenario desde la perspectiva del usuario, como en [`conventions/git/commits`](.claude/skills/conventions/git/commits/SKILL.md)), una o dos oraciones de descripción, `tipo`, `estado: en-curso` e `inicio`.
+2. El objetivo va dentro de la épica que corresponda (la carpeta con su nombre, ej. `continuous-improvement`). Si ninguna encaja, propón una nueva al usuario antes de crearla.
+3. Declara en `relaciones` (`depende-de`, `corrige`, `reemplaza` o `relacionada`) solo las que sean reales y verificables. No inventes relaciones.
+4. La rama se llama solo con el folio de la tarea (`DL-023-01`), sin prefijo de tipo ni slug, y parte de `origin/release`. El mismo folio va en el título del commit (`DL-023-01 Escenario…`).
+
+**Al avanzar:** mantén actualizados `rama`, `pr`, `commits` (hashes tal como quedan en `dev`), `estado`, `cierre` y `version` en `task.md`. Los análisis y notas largas son documentos numerados por orden de creación dentro de la carpeta de la tarea (`01-analysis.md`, `02-scope.md`…).
+
+**Siempre:** ejecuta `npm run tasks` después de editar el registro. No des por terminada la edición mientras reporte errores. Al usuario menciónale los avisos; no los corrijas sin preguntar.
 
 ## Architecture
 
@@ -49,11 +62,11 @@ Todo trabajo en este repo (fix, feat, refact…) queda registrado como un nodo e
 
 ### Pipeline de build (`scripts/`)
 
-Ver [`scripts/CLAUDE.md`](scripts/CLAUDE.md) para la documentación completa: árbol de navegación, creación de symlinks, expansión OpenAPI con caché incremental y marcadores custom (`type: model`, `parameters` con modelo Sequelize, `requestBody` con payload Joi/AJV, `type: catalog`).
+Ver [`scripts/CLAUDE.md`](scripts/CLAUDE.md) para la documentación completa: árbol de navegación, creación de symlinks, expansión OpenAPI con caché incremental y marcadores custom (`type: model`, `parameters` con modelo Sequelize y `requestBody` con payload Joi/AJV).
 
 ### Estructura del código (`src/`)
 
-El código sigue la estrategia «archivos fuera de `app`» de Next.js: `src/app/` solo define rutas (cada archivo importa de un módulo) y la lógica se agrupa por funcionalidad en `src/modules/`. Dentro de cada módulo (y de `shared/`) los archivos se separan por tipo, como pide `CODING_STYLE.md`.
+El código sigue la estrategia «archivos fuera de `app`» de Next.js: `src/app/` solo define rutas (cada archivo importa de un módulo) y la lógica se agrupa por funcionalidad en `src/modules/`. Dentro de cada módulo (y de `shared/`) los archivos se separan por tipo, como pide [`conventions/architecture`](.claude/skills/conventions/architecture/SKILL.md).
 
 ```
 src/
@@ -87,7 +100,7 @@ Dirección de las dependencias, sin ciclos: `app` importa de cualquier módulo; 
 
 ### Dónde va el código nuevo
 
-Esta estructura es la arquitectura vigente del proyecto: las actividades futuras la respetan en lugar de crear carpetas nuevas. La regla general está en `CODING_STYLE.md` (sección 2, «Organización por módulo y por tipo»).
+Esta estructura es la arquitectura vigente del proyecto: las tareas futuras la respetan en lugar de crear carpetas nuevas. La regla general está en [`conventions/architecture`](.claude/skills/conventions/architecture/SKILL.md).
 
 | Si agregas… | Va en… |
 |---|---|
@@ -108,7 +121,7 @@ Reglas:
 3. La carpeta de tipo se crea solo si hay un archivo de ese tipo, y cada archivo va en el tipo que describe su responsabilidad.
 4. Las dependencias entre módulos van en un solo sentido, sin ciclos, y `shared/` no importa de ningún módulo (ver la dirección de arriba).
 5. Se importa con el alias `@/…`; `./` solo entre archivos de la misma carpeta. No se usan `index.ts` que reexporten: se importa el archivo concreto, para no arrastrar componentes de cliente al servidor.
-6. Los nombres de archivo van en kebab-case y dicen qué contienen (`ai-search-context.tsx`, `use-hotkey.ts`).
+6. Los nombres de archivo usan notación de punto, `<nombre-en-kebab>.<tipo>.<ext>`, y dicen qué contienen (`ai-search.context.tsx`, `hotkey.hook.ts`). Los sufijos por carpeta están en [`conventions/code/files`](.claude/skills/conventions/code/files/SKILL.md); los archivos existentes no se renombran de paso.
 7. Los tests van junto al archivo que prueban (`*.test.mjs`, `*.test.js`).
 
 ### Proxy y negociación de contenido (`src/proxy.ts`)
