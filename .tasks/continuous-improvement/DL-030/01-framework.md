@@ -20,7 +20,7 @@ El contexto (qué cubren hoy las skills, los huecos, qué contenido de `.tasks/`
 
 | Tarea | Qué entrega | Fases del diseño (`1314a18`) |
 |-------|-------------|------------------------------|
-| DL-030-01 | Skill `planning`, estructura del backlog en Linear, siembra del backlog y los cambios a las skills de `task` que defina Carlos | Fase 2 |
+| DL-030-01 | Skill `planning`, estructura del backlog en Linear, siembra del backlog y el recorte de las skills de `task` a lo mínimo para definir una tarea, que define Carlos | Fase 2 |
 | DL-030-02 | Registro solo de trazabilidad, tarea enlazada al backlog, revisión, integración a `release` y versión | Fases 1, 3, 4, 5 y 6 |
 | DL-030-03 | Convenciones y `CLAUDE.md` describen el marco; retiro de `dev` | Fase 7 |
 
@@ -65,7 +65,7 @@ flowchart LR
 
 - Skill `planning` (`ideas`, `requirement`, `roadmap`) con destinos `linear` y `manual`; nunca escribe en `.tasks/` ni asigna folios.
 - Estructura del backlog en Linear y siembra con los pendientes de hoy. Alcance en `DL-030-01/02-scope.md`.
-- Cambios a las skills de `task`: los define Carlos.
+- Skills de `task`: Carlos las reduce a lo mínimo para definir una tarea. Esto condiciona la Fase 3 de DL-030-02 (arranque de la tarea desde el backlog).
 
 ### DL-030-02 — De la tarea a la versión
 

@@ -47,9 +47,11 @@ Se copian como ideas, cada una con la ruta y el commit de donde sale. **En esta 
 
 ## Cambios a las skills de `task`
 
-*Sección reservada: por definir por Carlos, que los hará dentro de esta tarea.*
+*Por definir por Carlos, que los hará dentro de esta tarea.*
 
-Lo que ya se sabe que **no** va aquí: el campo `origen` y las rutas rotas de `task/SKILL.md` quedan para DL-030-02 (Fase 3 del diseño).
+**Intención:** las skills de `task` quedan con lo mínimo para definir una tarea: crear su `task.md` (título, descripción, `tipo`, relaciones, rama) y validarlo con `npm run tasks`. Lo que hoy hacen de más (`analysis`, `scope`, `use-cases` y la creación de la tarea desde la conversación) se reubica; dónde y cómo lo decide Carlos.
+
+Lo que ya se sabe que **no** va aquí: el campo `origen` y las rutas rotas de `task/SKILL.md` quedan para DL-030-02 (Fase 3 del diseño), que se ajusta a lo que resulte de este recorte.
 
 ## Incrementos
 
@@ -59,4 +61,4 @@ Lo que ya se sabe que **no** va aquí: el campo `origen` y las rutas rotas de `t
 | 2 | Estructura de XMI | Los estados, labels de épica y la convención de proyectos existen en XMI, creados con autorización de Carlos, y `destinations/linear.md` los describe | Pendiente |
 | 3 | Destino `linear` | Con el MCP de Linear, cada fase muestra el elemento y solo lo crea o edita tras confirmación; `roadmap` respeta las dependencias "blocked by" | Pendiente |
 | 4 | Siembra | Cada fila de "Siembra del backlog" existe en XMI con su referencia; `.tasks/` sin cambios | Pendiente |
-| 5 | Cambios a las skills de `task` | Por definir por Carlos | Pendiente |
+| 5 | Skills de `task` reducidas a lo mínimo para definir una tarea | Por definir por Carlos | Pendiente |

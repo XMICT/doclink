@@ -1,7 +1,7 @@
 ---
 id: DL-030-01
 tipo: refact
-titulo: El equipo captura, define y prioriza sus ideas en un backlog fuera del repositorio
+titulo: El equipo prioriza sus ideas en un backlog externo
 estado: en-curso
 rama: DL-030-01
 inicio: 2026-12-14
@@ -14,4 +14,4 @@ relaciones:
     nota: Las épicas del backlog son las carpetas del registro que dejó DL-029-02.
 ---
 
-Se agrega la skill planning (ideas, requirement, roadmap) con destino Linear o manual, se define la estructura del backlog en el equipo XMI de Linear y se siembra con los pendientes que hoy viven en `.tasks/`. Incluye los cambios a las skills de task que defina Carlos; el marco completo está en `01-framework.md` del objetivo.
+Se agrega la skill planning (ideas, requirement, roadmap) con destino Linear o manual, se define la estructura del backlog en el equipo XMI de Linear y se siembra con los pendientes que hoy viven en `.tasks/`. Incluye el recorte de las skills de task a lo mínimo para definir una tarea, que define Carlos; el marco completo está en `01-framework.md` del objetivo.
