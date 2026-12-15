@@ -4,6 +4,7 @@ tipo: refact
 titulo: El equipo prioriza sus ideas en un backlog externo
 estado: en-curso
 rama: DL-030-01
+pr: 29
 inicio: 2026-12-14
 relaciones:
   - tipo: depende-de
