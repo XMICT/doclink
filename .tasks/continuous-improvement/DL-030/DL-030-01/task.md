@@ -1,17 +1,17 @@
 ---
 id: DL-030-01
 tipo: refact
-titulo: El equipo lleva cada idea de doclink hasta una versión publicada con un flujo de punta a punta
+titulo: El equipo captura, define y prioriza sus ideas en un backlog fuera del repositorio
 estado: en-curso
 rama: DL-030-01
 inicio: 2026-12-14
 relaciones:
   - tipo: depende-de
     a: DL-029-01
-    nota: Extiende las skills task y processes y los agentes que creó DL-029-01.
+    nota: Agrega la skill planning junto a task y processes, y los cambios a task parten de la skill que creó DL-029-01.
   - tipo: depende-de
     a: DL-029-02
-    nota: Parte del registro por carpetas y del hook registry.js que dejó DL-029-02.
+    nota: Las épicas del backlog son las carpetas del registro que dejó DL-029-02.
 ---
 
-Se define un marco híbrido de punta a punta para doclink: captura, definición y priorización en un backlog externo intercambiable; la tarea con la skill task; y revisión, integración a release y publicación de versión con procesos propios. El registro `.tasks/` queda solo como trazabilidad de commit a tarea y su contexto. Esta primera entrega es el análisis (01-analysis.md) y el alcance (02-scope.md); la implementación espera la aprobación de Carlos.
+Se agrega la skill planning (ideas, requirement, roadmap) con destino Linear o manual, se define la estructura del backlog en el equipo XMI de Linear y se siembra con los pendientes que hoy viven en `.tasks/`. Incluye los cambios a las skills de task que defina Carlos; el marco completo está en `01-framework.md` del objetivo.
