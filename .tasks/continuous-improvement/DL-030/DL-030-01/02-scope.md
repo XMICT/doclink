@@ -60,5 +60,5 @@ Lo que ya se sabe que **no** va aquí: el campo `origen` y las rutas rotas de `t
 | 1 | `planning` con destino `manual` | Desde Claude Code, una idea llega a tareas candidatas ordenadas en la conversación; `git status` queda limpio y no hay herramientas de Capy en `.claude/skills/planning/` | Hecho |
 | 2 | Estructura de XMI | Los estados, labels de épica y la convención de proyectos existen en XMI, creados con autorización de Carlos, y `destinations/linear.md` los describe | Hecho |
 | 3 | Destino `linear` | Con el MCP de Linear, cada fase muestra el elemento y solo lo crea o edita tras confirmación; `roadmap` respeta las dependencias "blocked by" | Hecho, sin probar con una issue real (decisión de Carlos) |
-| 4 | Siembra | Cada fila de "Siembra del backlog" existe en XMI con su referencia; `.tasks/` sin cambios | Pendiente |
+| 4 | Siembra | Cada fila de "Siembra del backlog" existe en XMI con su referencia; `.tasks/` sin cambios | Parcial: 6 de 9 elementos creados en Triage (XMI-2 a XMI-7); faltan los 3 de DL-029-03 y la idea de referencia, a la espera de su `01-idea.md` |
 | 5 | Skills de `task` reducidas a lo mínimo para definir una tarea | Por definir por Carlos | Pendiente |
