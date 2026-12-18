@@ -51,6 +51,22 @@ El grupo `épica` tiene una etiqueta por carpeta de `.tasks/`: `continuous-impro
 | **Liberar** | `save_issue` a `Done` y un comentario con la versión (`vX.Y.Z`) |
 | **Descartar** | `save_issue` a `Canceled` y un comentario con el motivo |
 
+## Qué hace cada fase con Linear
+
+Siempre se muestra el elemento completo antes de escribir y se espera el "sí" del usuario; los pasos de lectura corren sin preguntar.
+
+| Fase | Lee | Escribe (tras confirmar) |
+|---|---|---|
+| `ideas` | `list_issues` con `team: XMI` y `query` para buscar parecidas, incluidas `Canceled` y `Duplicate` | Crea la issue en `Triage` con la ficha de la idea en la descripción y la etiqueta de épica sugerida; si ya existe una parecida, edita esa en lugar de crear otra |
+| `requirement` | `get_issue` de la idea; `list_issues` con `parentId` para ver candidatas ya creadas | Pasa la issue a `Backlog` con la definición en la descripción y crea las candidatas como sub-issues (`parentId`), una por una y en orden, para poder poner `blockedBy` hacia las que ya existen |
+| `roadmap` | `list_issues` por `state` (`Backlog`, `Todo`) y `get_issue` con `includeRelations: true` para leer los "blocked by" de cada candidata | Mueve a `Todo` y fija `priority` solo a las candidatas **Listas**; escribe `**Grupo:**` en las de `Backlog`. Todos los cambios del orden se muestran juntos y se confirman en lote |
+
+**Dependencias en `roadmap`:**
+
+- Una candidata solo pasa a `Todo` si todas las issues que la bloquean (`blockedBy`) están en `Done` o `In Release`, o salen en el mismo lote y antes que ella. Si no, se queda en `Backlog` y se explica qué la bloquea.
+- Si el orden pedido contradice un "blocked by", se muestra el conflicto y se propone subir primero la bloqueante. No se quita la relación sin que el usuario lo pida (`removeBlockedBy`).
+- Una issue sin relaciones declaradas no se supone independiente: se pregunta si alguna dependencia falta antes de marcarla Lista.
+
 ## Reglas
 
 - **La clave de Linear (`XMI-n`) y el folio (`DL-xxx-xx`) son distintos.** El folio nace en `task` al arrancar la tarea; `planning` nunca lo asigna ni lo escribe en una issue antes de ese momento.
