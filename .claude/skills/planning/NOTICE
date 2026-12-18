@@ -1,0 +1,25 @@
+planning
+Skill del repositorio doclink.
+
+Las fases ideas/SKILL.md, requirement/SKILL.md (con template.md) y roadmap/SKILL.md,
+y el enfoque de destinations/ (hablar de "el tracker" y no de una herramienta), se
+adaptan de las siguientes skills del plugin "product-management" de Anthropic,
+versión 1.2.0, publicado bajo la licencia Apache-2.0 (ver LICENSE en esta carpeta):
+
+  - skills/product-brainstorming/SKILL.md y commands/brainstorm.md  → ideas/SKILL.md
+  - skills/write-spec/SKILL.md                                      → requirement/SKILL.md y requirement/template.md
+  - skills/roadmap-update/SKILL.md                                  → roadmap/SKILL.md
+  - CONNECTORS.md (categoría "project tracker")                     → destinations/
+
+Origen: https://github.com/anthropics/knowledge-work-plugins/tree/main/product-management
+
+Cambios realizados a los archivos originales (Apache-2.0, sección 4b):
+  - Traducidos al español y recortados: se dejan fuera estrategia, competencia,
+    OODA, SCAMPER, métricas de adopción y negocio, historias por persona,
+    cronogramas, capacidad 70/20/10, Gantt, OKR y RICE.
+  - Combinados con el flujo de doclink: tipos de tarea, título como escenario,
+    tareas candidatas con dependencias, búsqueda en .tasks/ y regla de no
+    escribir en .tasks/ ni asignar folios.
+  - Sustituidas las referencias a conectores por los archivos de destinations/.
+
+No se redistribuye ningún archivo original sin modificar.
