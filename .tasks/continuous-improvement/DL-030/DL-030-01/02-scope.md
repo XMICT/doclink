@@ -57,7 +57,7 @@ Lo que ya se sabe que **no** va aquí: el campo `origen` y las rutas rotas de `t
 
 | # | Entrega | Criterio de aceptación | Estado |
 |---|---------|------------------------|--------|
-| 1 | `planning` con destino `manual` | Desde Claude Code, una idea llega a tareas candidatas ordenadas en la conversación; `git status` queda limpio y no hay herramientas de Capy en `.claude/skills/planning/` | Pendiente |
+| 1 | `planning` con destino `manual` | Desde Claude Code, una idea llega a tareas candidatas ordenadas en la conversación; `git status` queda limpio y no hay herramientas de Capy en `.claude/skills/planning/` | Hecho |
 | 2 | Estructura de XMI | Los estados, labels de épica y la convención de proyectos existen en XMI, creados con autorización de Carlos, y `destinations/linear.md` los describe | Pendiente |
 | 3 | Destino `linear` | Con el MCP de Linear, cada fase muestra el elemento y solo lo crea o edita tras confirmación; `roadmap` respeta las dependencias "blocked by" | Pendiente |
 | 4 | Siembra | Cada fila de "Siembra del backlog" existe en XMI con su referencia; `.tasks/` sin cambios | Pendiente |
