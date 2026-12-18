@@ -26,7 +26,7 @@ Skill registrada en `.claude/skills/planning/`: `SKILL.md` orquesta (todas las f
 | Requerimiento | La misma issue, en **Backlog**, con la definición en su descripción |
 | Tarea candidata | Sub-issue del requerimiento, con relaciones "blocked by" para las dependencias |
 | Lista para empezar | **Todo**, con prioridad de Linear |
-| Tarea en curso, en revisión, en release, liberada | **In Progress**, **In Review**, **En release** (estado nuevo, tipo *started*), **Done** |
+| Tarea en curso, en revisión, en release, liberada | **In Progress**, **In Review**, **In Release** (estado nuevo, tipo *started*, creado), **Done** |
 | Descartada | **Canceled** |
 | Épica | Label del grupo `épica`, una por carpeta de `.tasks/` (`continuous-improvement`, `declarative-navigation`, `build-pipeline`, `openapi-expansion`, `playground-experience`) |
 | Objetivo | Proyecto de Linear; al nacer el folio se nombra `DL-xxx · título` |
@@ -58,7 +58,7 @@ Lo que ya se sabe que **no** va aquí: el campo `origen` y las rutas rotas de `t
 | # | Entrega | Criterio de aceptación | Estado |
 |---|---------|------------------------|--------|
 | 1 | `planning` con destino `manual` | Desde Claude Code, una idea llega a tareas candidatas ordenadas en la conversación; `git status` queda limpio y no hay herramientas de Capy en `.claude/skills/planning/` | Hecho |
-| 2 | Estructura de XMI | Los estados, labels de épica y la convención de proyectos existen en XMI, creados con autorización de Carlos, y `destinations/linear.md` los describe | Pendiente |
+| 2 | Estructura de XMI | Los estados, labels de épica y la convención de proyectos existen en XMI, creados con autorización de Carlos, y `destinations/linear.md` los describe | Hecho |
 | 3 | Destino `linear` | Con el MCP de Linear, cada fase muestra el elemento y solo lo crea o edita tras confirmación; `roadmap` respeta las dependencias "blocked by" | Pendiente |
 | 4 | Siembra | Cada fila de "Siembra del backlog" existe en XMI con su referencia; `.tasks/` sin cambios | Pendiente |
 | 5 | Skills de `task` reducidas a lo mínimo para definir una tarea | Por definir por Carlos | Pendiente |

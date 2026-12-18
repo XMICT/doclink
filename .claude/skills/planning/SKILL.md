@@ -30,8 +30,9 @@ Dónde vive el backlog lo describe un archivo de `destinations/`; las fases habl
 | Destino | Archivo | Cuándo |
 |---|---|---|
 | `manual` | `destinations/manual.md` | Siempre disponible: el elemento se entrega en la conversación para copiarlo donde el usuario quiera |
+| `linear` | `destinations/linear.md` | Equipo XMICT de Linear, con el MCP de Linear conectado; el usuario lo pide o ya hay elementos ahí |
 
-Si el usuario no indica otro, el destino activo es `manual`. Nómbralo al empezar ("Destino activo: manual"). Un destino nuevo es un archivo nuevo en `destinations/`; las fases no se tocan.
+Si el usuario no indica otro, el destino activo es `manual`; si pide Linear y el MCP no responde, se vuelve a `manual` y se avisa. Nómbralo al empezar ("Destino activo: manual"). Un destino nuevo es un archivo nuevo en `destinations/`; las fases no se tocan.
 
 ---
 

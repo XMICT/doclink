@@ -1,0 +1,59 @@
+# Destino `linear`
+
+El backlog vive en el equipo **XMICT** de Linear (clave `XMI`), a través del MCP de Linear. Las fases no cambian: este archivo dice cómo se hace cada operación en Linear. Si el MCP no responde, el respaldo es el destino [`manual`](manual.md).
+
+**Confirmación:** crear o editar una issue, un proyecto o un comentario (`save_issue`, `save_project`, `save_comment`) requiere mostrar antes el elemento completo y recibir un "sí" explícito. Leer (`list_issues`, `get_issue`, `list_issue_statuses`, `list_issue_labels`) no pide confirmación. Antes de crear, busca con `list_issues` (parámetro `query`, equipo `XMI`) si ya existe un elemento parecido, para no duplicar, incluidos los `Canceled` (una idea rechazada antes se cita, no se recrea).
+
+## Estructura
+
+| Concepto del marco | En Linear | Cómo |
+|---|---|---|
+| Idea | Issue en **Triage** | `save_issue` con `state: Triage`; la descripción lleva los campos de `ideas` (paso 5) |
+| Requerimiento | La misma issue, en **Backlog** | `save_issue` con `id` y `state: Backlog`; la definición (plantilla de `requirement`) va en la descripción |
+| Tarea candidata | **Sub-issue** del requerimiento | `save_issue` con `parentId: XMI-n`; título de escenario, descripción de una o dos oraciones, criterios en la descripción |
+| Dependencia entre candidatas | Relación **blocked by** | `blockedBy: [XMI-n]` en `save_issue` (solo agrega; para quitar, `removeBlockedBy`) |
+| Lista para empezar | **Todo** con prioridad | `state: Todo`, `priority` (1 Urgent · 2 High · 3 Medium · 4 Low) |
+| Grupo Ahora / Siguiente / Después | **Todo** = Ahora; **Backlog** = Siguiente o Después | Una línea `**Grupo:** Siguiente` o `**Grupo:** Después` al inicio de la descripción de las que están en Backlog |
+| Épica | Etiqueta del grupo **`épica`** | `labels` o `addLabels` con una de las cinco (abajo); el grupo es de selección única: una por issue |
+| Objetivo (`DL-xxx`) | **Proyecto** | `save_project` con `addTeams: [XMI]`; se crea cuando nace el folio y se nombra `DL-xxx · título` |
+| Tipo de la tarea | Etiqueta `Feature`, `Bug` o `Improvement` (opcional) | `feat` → Feature · `fix` y `hotfix` → Bug · `refact`, `chore` y `recovery` → Improvement. El `tipo` exacto va en la descripción |
+| Versión | No se modela | Sale de los tags `vX.Y.Z` de git |
+
+### Estados
+
+| Etapa del marco | Estado en Linear | Tipo |
+|---|---|---|
+| Idea | `Triage` | triage |
+| Requerimiento | `Backlog` | backlog |
+| Lista (Ahora) | `Todo` | unstarted |
+| Tarea en curso | `In Progress` | started |
+| Tarea en revisión | `In Review` | started |
+| Integrada a `release` | `In Release` | started |
+| Liberada en `main` | `Done` | completed |
+| Descartada | `Canceled` (con un comentario del motivo) | canceled |
+
+`Duplicate` se usa para ideas repetidas, con `duplicateOf`.
+
+### Etiquetas de épica
+
+El grupo `épica` tiene una etiqueta por carpeta de `.tasks/`: `continuous-improvement`, `declarative-navigation`, `build-pipeline`, `openapi-expansion` y `playground-experience`. Si ninguna encaja, se propone una épica nueva al usuario antes de crear la etiqueta (y la carpeta `.tasks/<epica>/`).
+
+## Operaciones
+
+| Operación | Cómo se hace |
+|---|---|
+| **Crear** | `save_issue` (sin `id`) con `team: XMI`, `title`, `description`, `state` y `labels`; mostrar el resultado con su clave `XMI-n` |
+| **Leer** | `list_issues` con `team: XMI` y `state`, `label` o `query`; `get_issue` para una concreta. Las ideas pendientes están en `state: Triage`; las listas, en `Todo` |
+| **Mover** | `save_issue` con `id` y el `state` nuevo; mostrar el antes y el después |
+| **Repriorizar** | `save_issue` con `id` y `priority`; los cambios por lote se confirman juntos |
+| **Enlazar entre elementos** | `parentId` para candidatas y `blockedBy` para dependencias; `relatedTo` para referencias sueltas |
+| **Enlazar con una tarea** | La clave `XMI-n` es la referencia hacia `origen` de `task.md` (cuando exista el campo, DL-030-02). Al arrancar la tarea: `save_issue` a `In Progress` y un comentario (`save_comment`) con el folio `DL-xxx-xx` y la rama. Después, con el PR: `links` con la URL |
+| **Liberar** | `save_issue` a `Done` y un comentario con la versión (`vX.Y.Z`) |
+| **Descartar** | `save_issue` a `Canceled` y un comentario con el motivo |
+
+## Reglas
+
+- **La clave de Linear (`XMI-n`) y el folio (`DL-xxx-xx`) son distintos.** El folio nace en `task` al arrancar la tarea; `planning` nunca lo asigna ni lo escribe en una issue antes de ese momento.
+- **Una sola fuente de estado.** Para una tarea en curso o posterior, el registro del repositorio y git mandan; la issue se mueve para reflejarlos, no al revés.
+- **Descripciones para personas.** Frases cortas, el mismo término para lo mismo; el detalle técnico para agentes va en una sección plegable `>>> Notas para agentes` al final.
+- **Nada de `.tasks/`.** Este destino solo escribe en Linear.
