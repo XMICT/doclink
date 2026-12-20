@@ -1,7 +1,7 @@
 # <Título: escenario desde la perspectiva del usuario>
 
 **Origen:** <idea, aviso o tarea de donde sale, con su referencia>
-**Épica:** <carpeta de `.tasks/` o "nueva: …">
+**Tipo y módulos:** <un tipo · uno o varios módulos>
 
 ## El problema
 

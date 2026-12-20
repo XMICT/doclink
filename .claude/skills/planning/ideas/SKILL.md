@@ -54,7 +54,7 @@ Arma el elemento **Idea** con estos campos:
 | **A quién** | Quién lo sufre: lector de la documentación, autor del backend o mantenedor |
 | **Evidencia** | Lo que se vio: archivo, aviso del build, `DL-xxx-xx`, commit o ruta. Si es opinión, dilo |
 | **Supuestos** | Lo que debe ser cierto, con el más riesgoso marcado |
-| **Épica sugerida** | Una carpeta de `.tasks/` (`ls .tasks/`) o "nueva: <nombre>" |
+| **Tipo y módulos sugeridos** | Un tipo (`feature`, `bug`, `improvement`, `refactor`) y uno o varios módulos (`navigation`, `openapi`, `playground`, `pipeline`, `ai-chat`, `workflow`) |
 | **Origen** | De dónde salió: conversación, aviso, tarea, documento (con ruta y commit) |
 | **Qué quedó fuera** | Ideas interesantes que se dejaron para otro momento, y por qué |
 

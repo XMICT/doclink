@@ -10,7 +10,7 @@ Skill registrada en `.claude/skills/planning/`: `SKILL.md` orquesta (todas las f
 
 | Fase | Entrada | Salida |
 |------|---------|--------|
-| `ideas` | Una idea, un dolor o un pendiente | Idea: qué duele, a quién, evidencia, épica sugerida |
+| `ideas` | Una idea, un dolor o un pendiente | Idea: qué duele, a quién, evidencia, tipo y módulos sugeridos |
 | `requirement` | Una idea | Requerimiento: necesidad, criterio de "listo", qué no incluye, tareas candidatas con `tipo` y dependencias |
 | `roadmap` | Requerimientos | Orden y prioridad; tareas candidatas listas para empezar |
 
@@ -28,7 +28,7 @@ Skill registrada en `.claude/skills/planning/`: `SKILL.md` orquesta (todas las f
 | Lista para empezar | **Todo**, con prioridad de Linear |
 | Tarea en curso, en revisión, en release, liberada | **In Progress**, **In Review**, **In Release** (estado nuevo, tipo *started*, creado), **Done** |
 | Descartada | **Canceled** |
-| Épica | Label del grupo `épica`, una por carpeta de `.tasks/` (`continuous-improvement`, `declarative-navigation`, `build-pipeline`, `openapi-expansion`, `playground-experience`) |
+| Tipo y módulos | Grupo `type` (selección única: `feature`, `bug`, `improvement`, `refactor`) y grupo `module` (selección múltiple: `navigation`, `openapi`, `playground`, `pipeline`, `ai-chat`, `workflow`); en GitHub son `kind/*` y `module/*` |
 | Objetivo | Proyecto de Linear; al nacer el folio se nombra `DL-xxx · título` |
 | Versión | No se modela: sale de los tags `vX.Y.Z` de git |
 
@@ -58,7 +58,7 @@ Lo que ya se sabe que **no** va aquí: el campo `origen` y las rutas rotas de `t
 | # | Entrega | Criterio de aceptación | Estado |
 |---|---------|------------------------|--------|
 | 1 | `planning` con destino `manual` | Desde Claude Code, una idea llega a tareas candidatas ordenadas en la conversación; `git status` queda limpio y no hay herramientas de Capy en `.claude/skills/planning/` | Hecho |
-| 2 | Estructura de XMI | Los estados, labels de épica y la convención de proyectos existen en XMI, creados con autorización de Carlos, y `destinations/linear.md` los describe | Hecho |
+| 2 | Estructura de XMI | Los estados, grupos de etiquetas `type` y `module` y la convención de proyectos existen en XMI, creados con autorización de Carlos, y `destinations/linear.md` los describe | Hecho |
 | 3 | Destino `linear` | Con el MCP de Linear, cada fase muestra el elemento y solo lo crea o edita tras confirmación; `roadmap` respeta las dependencias "blocked by" | Hecho, sin probar con una issue real (decisión de Carlos) |
 | 4 | Siembra | Cada fila de "Siembra del backlog" existe en XMI con su referencia; `.tasks/` sin cambios | Parcial: 6 de 9 elementos creados en Triage (XMI-2 a XMI-7); faltan los 3 de DL-029-03 y la idea de referencia, a la espera de su `01-idea.md` |
 | 5 | Skills de `task` reducidas a lo mínimo para definir una tarea | Por definir por Carlos | Pendiente |

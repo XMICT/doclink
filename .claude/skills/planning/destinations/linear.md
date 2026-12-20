@@ -14,9 +14,9 @@ El backlog vive en el equipo **XMICT** de Linear (clave `XMI`), a través del MC
 | Dependencia entre candidatas | Relación **blocked by** | `blockedBy: [XMI-n]` en `save_issue` (solo agrega; para quitar, `removeBlockedBy`) |
 | Lista para empezar | **Todo** con prioridad | `state: Todo`, `priority` (1 Urgent · 2 High · 3 Medium · 4 Low) |
 | Grupo Ahora / Siguiente / Después | **Todo** = Ahora; **Backlog** = Siguiente o Después | Una línea `**Grupo:** Siguiente` o `**Grupo:** Después` al inicio de la descripción de las que están en Backlog |
-| Épica | Etiqueta del grupo **`épica`** | `labels` o `addLabels` con una de las cinco (abajo); el grupo es de selección única: una por issue |
+| Módulos que toca | Etiquetas del grupo **`module`** | `labels` o `addLabels` con una o varias de las seis (abajo); el grupo es de selección múltiple |
 | Objetivo (`DL-xxx`) | **Proyecto** | `save_project` con `addTeams: [XMI]`; se crea cuando nace el folio y se nombra `DL-xxx · título` |
-| Tipo de la tarea | Etiqueta `Feature`, `Bug` o `Improvement` (opcional) | `feat` → Feature · `fix` y `hotfix` → Bug · `refact`, `chore` y `recovery` → Improvement. El `tipo` exacto va en la descripción |
+| Tipo | Etiqueta del grupo **`type`** | `labels` con una sola: `feature`, `bug`, `improvement` o `refactor`. `feat` → feature · `fix` y `hotfix` → bug · `refact` → refactor · `chore` y `recovery` → sin etiqueta. `improvement` es la mejora puntual a algo que ya existe |
 | Versión | No se modela | Sale de los tags `vX.Y.Z` de git |
 
 ### Estados
@@ -34,9 +34,25 @@ El backlog vive en el equipo **XMICT** de Linear (clave `XMI`), a través del MC
 
 `Duplicate` se usa para ideas repetidas, con `duplicateOf`.
 
-### Etiquetas de épica
+### Etiquetas
 
-El grupo `épica` tiene una etiqueta por carpeta de `.tasks/`: `continuous-improvement`, `declarative-navigation`, `build-pipeline`, `openapi-expansion` y `playground-experience`. Si ninguna encaja, se propone una épica nueva al usuario antes de crear la etiqueta (y la carpeta `.tasks/<epica>/`).
+Las mismas que en GitHub y en `task.md`, con otra escritura: en GitHub llevan prefijo (`kind/`, `module/`) porque allí las etiquetas son planas; en Linear se separan en grupos.
+
+| Grupo | Selección | Etiquetas | En GitHub |
+|---|---|---|---|
+| `type` | Única | `feature`, `bug`, `improvement`, `refactor` | `kind/feature`, `kind/bug`, `kind/improvement`, `kind/refactor` |
+| `module` | Múltiple | `navigation`, `openapi`, `playground`, `pipeline`, `ai-chat`, `workflow` | `module/…` (por crear) |
+
+| Etiqueta de módulo | Qué cubre |
+|---|---|
+| `navigation` | `nav.json`, sidebar y enlaces entre páginas |
+| `openapi` | Lectura, expansión y páginas de specs OpenAPI |
+| `playground` | Playground interactivo de la referencia de APIs |
+| `pipeline` | `scripts/` y el build |
+| `ai-chat` | `/api/chat` y su panel |
+| `workflow` | `.claude/`, `.tasks/` y convenciones del proyecto |
+
+Un cambio lleva **un** tipo y **uno o varios** módulos. Si ningún módulo encaja, se propone uno nuevo al usuario antes de crear la etiqueta.
 
 ## Operaciones
 
@@ -57,7 +73,7 @@ Siempre se muestra el elemento completo antes de escribir y se espera el "sí" d
 
 | Fase | Lee | Escribe (tras confirmar) |
 |---|---|---|
-| `ideas` | `list_issues` con `team: XMI` y `query` para buscar parecidas, incluidas `Canceled` y `Duplicate` | Crea la issue en `Triage` con la ficha de la idea en la descripción y la etiqueta de épica sugerida; si ya existe una parecida, edita esa en lugar de crear otra |
+| `ideas` | `list_issues` con `team: XMI` y `query` para buscar parecidas, incluidas `Canceled` y `Duplicate` | Crea la issue en `Triage` con la ficha de la idea en la descripción y el tipo y los módulos sugeridos como etiquetas; si ya existe una parecida, edita esa en lugar de crear otra |
 | `requirement` | `get_issue` de la idea; `list_issues` con `parentId` para ver candidatas ya creadas | Pasa la issue a `Backlog` con la definición en la descripción y crea las candidatas como sub-issues (`parentId`), una por una y en orden, para poder poner `blockedBy` hacia las que ya existen |
 | `roadmap` | `list_issues` por `state` (`Backlog`, `Todo`) y `get_issue` con `includeRelations: true` para leer los "blocked by" de cada candidata | Mueve a `Todo` y fija `priority` solo a las candidatas **Listas**; escribe `**Grupo:**` en las de `Backlog`. Todos los cambios del orden se muestran juntos y se confirman en lote |
 
