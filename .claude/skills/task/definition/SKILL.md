@@ -2,7 +2,7 @@
 
 Formato de lo que vive en `.tasks/`: **un entregable por tarea**, para que cualquiera que vea un cambio entienda qué se hizo y con qué intención. No guarda estado, commits ni PR (eso vive en Linear y en git) y no hay comandos que lo validen. Lo leen el dispatcher `task` y sus fases antes de crear o editar un archivo.
 
-`.tasks/` **se versiona**. Los documentos de trabajo (análisis, alcance, casos de uso, informes) **no** van aquí: van en `.work/` (ver *Documentos de trabajo*).
+`.tasks/` **se versiona**. Los documentos de trabajo (análisis, alcance, informes) **no** van aquí: van en `.work/` (ver *Documentos de trabajo*).
 
 ## Estructura
 
@@ -44,7 +44,7 @@ Solo `titulo` y, opcionalmente, `relaciones`; debajo, qué se quiere lograr y pa
 
 ## Documentos de trabajo (`.work/`)
 
-`.work/DL-xxx-xx/` guarda lo que se genera mientras se trabaja: `NN-analysis.md`, `NN-scope.md`, `NN-use-cases.md` e informes, numerados por orden de creación. Está en `.gitignore`: es temporal y el usuario lo sube a Drive. **Lo que deba perdurar se escribe en el entregable**, no solo en `.work/`. En una sesión en la nube, `.work/` se pierde al cerrarse el contenedor: avísalo al usuario y entrégale los documentos antes.
+`.work/DL-xxx-xx/` guarda lo que se genera mientras se trabaja: `NN-analysis.md`, `NN-scope.md` e informes, numerados por orden de creación. Está en `.gitignore`: es temporal y el usuario lo sube a Drive. **Lo que deba perdurar se escribe en el entregable**, no solo en `.work/`. En una sesión en la nube, `.work/` se pierde al cerrarse el contenedor: avísalo al usuario y entrégale los documentos antes.
 
 ## Tareas anteriores
 

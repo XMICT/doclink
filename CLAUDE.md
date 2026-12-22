@@ -17,12 +17,9 @@ No hay un script `npm test`: las pruebas son archivos `*.test.*` junto al códig
 ## Flujo de trabajo (`.claude/`)
 
 - **Skill `conventions`** ([`.claude/skills/conventions/`](.claude/skills/conventions/SKILL.md)): índice que dirige a `architecture` (dónde va cada archivo), `code` (principios, nomenclatura, estilo, errores, asincronía), `tests` (`node --test`, `types:check`, `build`), `git` (ramas, versiones y formato de commits) y `documentation` (contrato de los formatos que doclink renderiza). Se usa antes de escribir código, proponer una rama, generar un commit o editar ese contrato.
-- **Skill `task`** ([`.claude/skills/task/`](.claude/skills/task/SKILL.md)): lleva una tarea `DL-xxx-xx` por fases: `analysis` y `scope` (opcionales), `implementation` y `use-cases`.
+- **Skill `task`** ([`.claude/skills/task/`](.claude/skills/task/SKILL.md)): lleva una tarea `DL-xxx-xx` por fases: `analysis` y `scope` (opcionales) e `implementation`.
 - **Skill `processes`** ([`.claude/skills/processes/`](.claude/skills/processes/SKILL.md)): rutinas con efectos fuera del código; hoy `submit-pr` (título, base, etiquetas, push y `gh pr create`).
-- **Agente `developer`** ([`.claude/agents/developer.md`](.claude/agents/developer.md)): escribe el código de producción de un incremento.
-- **Agente `tester`** ([`.claude/agents/tester.md`](.claude/agents/tester.md)): escribe y corre las pruebas, y emite un veredicto de aceptación.
-- **Agente `documenter`** ([`.claude/agents/documenter.md`](.claude/agents/documenter.md)): actualiza `CLAUDE.md`, `scripts/CLAUDE.md` y el contrato de formatos.
-- **Agente `use-case-runner`** ([`.claude/agents/use-case-runner.md`](.claude/agents/use-case-runner.md)): ejecuta los casos de uso contra un doclink levantado.
+- **Agente `developer`** ([`.claude/agents/developer.md`](.claude/agents/developer.md)): escribe el código y las pruebas de un incremento.
 - **Agente `system-explorer`** ([`.claude/agents/system-explorer.md`](.claude/agents/system-explorer.md)): explora el código en solo lectura y devuelve evidencia `ruta:línea`.
 
 ## Registro de tareas (`.tasks/`)
@@ -31,7 +28,7 @@ Carpeta **versionada** con **un entregable por tarea**, para entender qué se hi
 
 `.tasks/DL-xxx/` es la carpeta del objetivo, con su `DL-xxx.md` y un `DL-xxx-xx.md` por tarea (título, `tipo`, `modules`, relaciones y contenido). No guarda estado, commits ni PR: eso vive en Linear y en git. No hay comandos que lo validen. El formato está en [`task/definition`](.claude/skills/task/definition/SKILL.md). Las tareas anteriores conservan el formato viejo (épica → objetivo → tarea) hasta que DL-031-01 las migre.
 
-Los documentos de trabajo (análisis, alcance, casos de uso, informes) van en `.work/<folio>/`, ignorado por git; el usuario los sube a Drive.
+Los documentos de trabajo (análisis, alcance, informes) van en `.work/<folio>/`, ignorado por git; el usuario los sube a Drive.
 
 **Al empezar una tarea:** busca si ya existe; si no, crea su entregable con el siguiente folio libre (nunca reutilices uno) y la rama con el mismo folio (`DL-023-01`, sin prefijo ni slug) desde `origin/release`. El folio abre el título del commit (`DL-023-01 Escenario…`).
 

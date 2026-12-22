@@ -1,6 +1,6 @@
 ---
 name: conventions/code
-description: Reglas de código de doclink (TypeScript, React y scripts Node del pipeline), listadas con enlace a su detalle. Obligatorias: nombres de archivos, nomenclatura y manejo de errores. Recomendadas: estilo, asincronía, comentarios y refactorización. La arquitectura (estructura, tipos de archivo, dependencias) está en conventions/architecture. Lo siguen el agente `developer` al escribir y el `tester` al revisar.
+description: Reglas de código de doclink (TypeScript, React y scripts Node del pipeline), listadas con enlace a su detalle. Obligatorias: nombres de archivos, nomenclatura y manejo de errores. Recomendadas: estilo, asincronía, comentarios y refactorización. La arquitectura (estructura, tipos de archivo, dependencias) está en conventions/architecture. Lo sigue el agente `developer` al escribir.
 ---
 
 # conventions/code

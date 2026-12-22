@@ -1,6 +1,6 @@
 ---
 name: conventions/documentation
-description: Contrato de los formatos que doclink renderiza: `docs/index.json`, `[modulo]/docs/nav.json`, `api/openapi.yaml` con sus marcadores, páginas `.mdx` y enlaces entre páginas. Los escribe el repositorio hermano (`../<BACKEND_REPO>`) y los consume doclink. Identifica qué sub-skill aplicar según el archivo. Lo siguen el agente `documenter` (al documentar un cambio de doclink o al actualizar este contrato) y quien cambie el pipeline de `scripts/` o el plugin de enlaces. Usar SIEMPRE antes de crear o editar este contrato o de cambiar un formato que doclink acepta.
+description: Contrato de los formatos que doclink renderiza: `docs/index.json`, `[modulo]/docs/nav.json`, `api/openapi.yaml` con sus marcadores, páginas `.mdx` y enlaces entre páginas. Los escribe el repositorio hermano (`../<BACKEND_REPO>`) y los consume doclink. Identifica qué sub-skill aplicar según el archivo. Lo sigue quien documenta un cambio de doclink, actualiza este contrato o cambie el pipeline de `scripts/` o el plugin de enlaces. Usar SIEMPRE antes de crear o editar este contrato o de cambiar un formato que doclink acepta.
 ---
 
 # conventions/documentation — Contrato de los formatos que doclink renderiza

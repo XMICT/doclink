@@ -51,7 +51,7 @@ Qué logra la tarea para el usuario, en una o dos oraciones.
 
 Si algún cambio altera un formato que los autores del backend ya escriben (`nav.json`, OpenAPI, MDX), dilo en el punto correspondiente. No agregues más secciones ni detalle técnico: eso vive en los commits.
 
-**Documentos de la tarea.** Si el análisis, el alcance o los casos de uso de la tarea (`.work/`) aportan al revisor, resume en una línea lo que importa dentro de Objetivo o Cambios; si no, omítelo. No pegues su contenido ni agregues una sección de enlaces.
+**Documentos de la tarea.** Si el análisis o el alcance de la tarea (`.work/`) aportan al revisor, resume en una línea lo que importa dentro de Objetivo o Cambios; si no, omítelo. No pegues su contenido ni agregues una sección de enlaces.
 
 El PR no es draft salvo que el usuario lo pida.
 

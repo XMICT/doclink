@@ -1,6 +1,6 @@
 ---
 name: conventions
-description: Convenciones obligatorias de doclink para escribir código (arquitectura por módulo y tipo de archivo, principios, nomenclatura, estilo, errores, asincronía), pruebas, ramas y versiones, mensajes de commit y el contrato de formatos del manual que doclink renderiza (`nav.json`, `openapi.yaml`, páginas `.mdx`). Usar SIEMPRE antes de escribir o editar código o sus pruebas, antes de proponer una rama, antes de generar el mensaje de cualquier commit (incluso cuando el usuario pida "haz commit") y antes de crear o editar el contrato de documentación. Identifica cuál aplica y a qué archivo dirigirse. Lo siguen los agentes `developer`, `tester` y `documenter`.
+description: Convenciones obligatorias de doclink para escribir código (arquitectura por módulo y tipo de archivo, principios, nomenclatura, estilo, errores, asincronía), pruebas, ramas y versiones, mensajes de commit y el contrato de formatos del manual que doclink renderiza (`nav.json`, `openapi.yaml`, páginas `.mdx`). Usar SIEMPRE antes de escribir o editar código o sus pruebas, antes de proponer una rama, antes de generar el mensaje de cualquier commit (incluso cuando el usuario pida "haz commit") y antes de crear o editar el contrato de documentación. Identifica cuál aplica y a qué archivo dirigirse. Lo sigue el agente `developer`.
 ---
 
 # conventions — Cómo se hace cada cosa en doclink

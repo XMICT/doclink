@@ -116,5 +116,5 @@ Estructura fija del documento de alcance. Reglas de uso:
 
 ## Entregables transversales
 - [Lo que aplica a todas las fases y no vive en una sola: dependencias nuevas en `package.json`, variables nuevas en `.env.template`, avisos al equipo del backend si cambia un formato que escriben.]
-- La documentación de doclink que cambie (`CLAUDE.md`, `scripts/CLAUDE.md`, `conventions/documentation`) la genera `implementation` al terminar todas las fases con el agente `documenter`, y los casos de prueba, `use-cases`.
+- La documentación de doclink que cambie (`CLAUDE.md`, `scripts/CLAUDE.md`, `conventions/documentation`) se actualiza en el mismo commit que el cambio.
 ```
