@@ -59,13 +59,14 @@ El título responde **qué logra el commit para quien usa o mantiene doclink**, 
 - **Escribe el escenario** en lenguaje natural, desde la perspectiva del usuario: qué puede hacer ahora, qué deja de fallar o qué queda resuelto. El usuario de doclink es quien lee la documentación, quien escribe contenido en el backend o quien mantiene el proyecto.
 - **Sin términos técnicos:** nada de nombres de archivos, funciones ni verbos de código (`refactor`, `fix en…`, `se agrega el campo…`). Eso va en las viñetas.
 - **Una sola frase, sin punto final**, y concreta: `Arreglos varios` no dice nada.
+- **Menos de 50 caracteres**, sin contar el folio. Una sola idea por título y sin encadenar preposiciones ni artículos (`de … de … en el …`): lo que no cabe va en las viñetas y, en una tarea, en la descripción de su `task.md`. La misma regla vale para el `titulo` de un objetivo y de una tarea y para el título del PR, que repiten el del commit.
 
 | ✗ Técnico | ✓ De escenario |
 |---|---|
-| `Fix en resolve.js línea 82` | `Los grupos de la navegación pueden anidarse dentro de otros grupos` |
-| `Se agrega aviso en remark-validate-links` | `Un enlace roto entre páginas avisa en el build en lugar de detenerlo` |
-| `Refactor de src/lib a src/shared` | `Las piezas compartidas tienen un lugar propio y con nombre claro` |
-| `Se corrige expander para $ref externos` | `Las referencias a esquemas externos de la API ya se muestran completas en el playground` |
+| `Fix en resolve.js línea 82` | `Los grupos de la navegación se anidan` |
+| `Se agrega aviso en remark-validate-links` | `Un enlace roto avisa en el build sin detenerlo` |
+| `Refactor de src/lib a src/shared` | `Las piezas compartidas tienen lugar propio` |
+| `Se corrige expander para $ref externos` | `El playground muestra los esquemas externos` |
 
 ---
 

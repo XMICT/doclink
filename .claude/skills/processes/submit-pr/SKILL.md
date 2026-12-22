@@ -15,7 +15,7 @@ Cierra una tarea: toma la rama de trabajo, la publica y abre su PR. Tiene dos pa
 
 ## Formato del PR
 
-**Título.** `[DL-xxx-xx] Título`, con el folio **entre corchetes** (a diferencia del commit, que lleva `DL-xxx-xx` sin corchetes) y el título en lenguaje natural, igual que el del commit (`conventions/git/commits`). Con un solo commit, usa su título. Con varios, redacta el objetivo de toda la tarea, no el del último commit. Es el mismo texto del `titulo` de su `task.md`, salvo que lo haya dejado desactualizado.
+**Título.** `[DL-xxx-xx] Título`, con el folio **entre corchetes** (a diferencia del commit, que lleva `DL-xxx-xx` sin corchetes) y el título en lenguaje natural, igual que el del commit (`conventions/git/commits`), de menos de 50 caracteres sin contar el folio. Con un solo commit, usa su título. Con varios, redacta el objetivo de toda la tarea, no el del último commit. Es el mismo texto del `titulo` de su `task.md`, salvo que lo haya dejado desactualizado.
 
 ```
 [DL-028] Reorganización del código por módulos y tipo de archivo

@@ -63,7 +63,7 @@ Qué problema se resolvió o qué se agregó.
 |---|---|---|
 | `id` | sí | El folio, igual al nombre de la carpeta |
 | `tipo` | sí | `feat`, `fix`, `refact`, `hotfix`, `chore`, `recovery` (los de la skill `conventions/git/commits`) |
-| `titulo` | sí | Escenario desde la perspectiva del usuario, como el título de un commit |
+| `titulo` | sí | Escenario desde la perspectiva del usuario, como el título de un commit: **menos de 50 caracteres** y sin abusar de preposiciones ni artículos (ver `conventions/git/commits`, "El título"). Aplica también al `titulo` de objetivos y épicas |
 | `estado` | sí | `pendiente` → `en-curso` → `en-revision` → `en-release` → `liberada`; o `descartada` |
 | `rama`, `pr`, `commits`, `version`, `inicio`, `cierre`, `nota` | no | `commits` son los hashes tal como quedaron en `dev` (o en su rama si no llegaron); fechas `AAAA-MM-DD`; `version` `vX.Y.Z` |
 | `relaciones` | no | Lista de `{tipo, a, nota?}`; ver abajo |
