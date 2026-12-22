@@ -59,7 +59,7 @@ Estructura fija del documento de alcance. Reglas de uso:
 [Reglas que valen para todas las fases: avisos que no rompen el build frente a errores que sí, caché incremental de OpenAPI, alias `@/`, negociación de contenido. Cierra con la nota: los nombres de archivos y clases del documento son propuestos y los ajusta `implementation` según `conventions/code`.]
 
 ### Contenido del backend, formatos y entorno afectados
-[Vista consolidada de todas las fases: el contenido o fixtures del backend (`../<BACKEND_REPO>/docs/`) que cambian o se necesitan para probar, el marcador u opción de `nav.json`/OpenAPI/MDX que cambia (y, si cambia, el ajuste a `conventions/documentation` y a `scripts/CLAUDE.md`), y las variables de entorno nuevas. Si no hay cambios: "No cambia ningún formato del backend ni el entorno."]
+[Vista consolidada de todas las fases: el contenido o fixtures del backend (`../<BACKEND_REPO>/docs/`) que cambian o se necesitan para probar, el marcador u opción de `nav.json`/OpenAPI/MDX que cambia (y, si cambia, el ajuste a `scripts/CLAUDE.md`), y las variables de entorno nuevas. Si no hay cambios: "No cambia ningún formato del backend ni el entorno."]
 
 | Formato, contenido o variable | Cambio | Fase |
 |-------------------------------|--------|------|
@@ -116,5 +116,5 @@ Estructura fija del documento de alcance. Reglas de uso:
 
 ## Entregables transversales
 - [Lo que aplica a todas las fases y no vive en una sola: dependencias nuevas en `package.json`, variables nuevas en `.env.template`, avisos al equipo del backend si cambia un formato que escriben.]
-- La documentación de doclink que cambie (`CLAUDE.md`, `scripts/CLAUDE.md`, `conventions/documentation`) la genera `implementation` al terminar todas las fases con el agente `documenter`, y los casos de prueba, `use-cases`.
+- La documentación de doclink que cambie (`CLAUDE.md`, `scripts/CLAUDE.md`) se actualiza en el mismo commit que el cambio.
 ```

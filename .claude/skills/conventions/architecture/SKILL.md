@@ -89,7 +89,7 @@ Esta estructura es la vigente: las tareas futuras la respetan en lugar de crear 
 4. Las dependencias entre módulos van en un solo sentido, sin ciclos, y `shared/` no importa de ningún módulo.
 5. Se importa con el alias `@/…` (apunta a `src/`); `./` solo entre archivos de la misma carpeta. **No se usan `index.ts` que reexporten**: se importa el archivo concreto, para no arrastrar componentes de cliente al servidor.
 6. Los nombres de archivo usan notación de punto, `<nombre-en-kebab>.<tipo>.<ext>`, y dicen qué contienen (`ai-search.context.tsx`, `hotkey.hook.ts`). Detalle y sufijos por carpeta en [`archivos`](../code/files/SKILL.md).
-7. Los tests van junto al archivo que prueban (`*.test.mjs`, `*.test.js`). Ver [`tests`](../tests/SKILL.md).
+7. Los tests van junto al archivo que prueban (`*.test.mjs`, `*.test.js`).
 
 ---
 

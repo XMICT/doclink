@@ -13,4 +13,4 @@ Un proceso es una secuencia de pasos con su formato y sus reglas de confirmació
 
 **Lee solo el que aplica.** Las carpetas de `processes/` **no son skills independientes**: solo `processes` está registrada y todo lo demás se lee con Read.
 
-Un proceso se apoya en las convenciones: por ejemplo, el título del PR lleva el folio de `conventions/git/branches` y el escenario de `conventions/git/commits`, y al terminar actualiza el `task.md` de la tarea en `.tasks/`.
+Un proceso se apoya en las convenciones: por ejemplo, el título del PR lleva el folio de `conventions/git/branches` y el escenario de `conventions/git/commits`, y al terminar revisa el entregable de la tarea en `.tasks/`.
