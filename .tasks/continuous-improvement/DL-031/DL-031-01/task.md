@@ -1,7 +1,7 @@
 ---
 id: DL-031-01
 tipo: refact
-titulo: Quien revisa una tarea la encuentra sin pasar por una épica y la ve clasificada igual en el registro, GitHub y Linear
+titulo: Cada tarea se clasifica igual que su PR e issue
 estado: en-curso
 rama: DL-031-01
 inicio: 2026-12-22
