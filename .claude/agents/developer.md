@@ -38,10 +38,10 @@ construiste en incrementos anteriores, reutilízalo y vuelve a leer solo lo que 
   convenciones. Solo al extender un archivo con otra estructura se agrega a su estructura sin reescribirla;
   menciónalo en tu respuesta.
 - Si el cambio altera un formato que el backend ya escribe (navegación, marcadores de OpenAPI, enlaces entre
-  páginas), avísalo en tu respuesta: `conventions/documentation` y `scripts/CLAUDE.md` tendrán que actualizarse.
-- Escribe las pruebas junto al código (`*.test.mjs`, `*.test.js`) siguiendo `conventions/tests`: cubren los criterios
+  páginas), avísalo en tu respuesta: `scripts/CLAUDE.md` tendrá que actualizarse.
+- Escribe las pruebas junto al código (`*.test.mjs`, `*.test.js`) como las pruebas vecinas: cubren los criterios
   de aceptación y se corren con `node --test` antes de responder.
-- Si el cambio invalida `CLAUDE.md`, `scripts/CLAUDE.md`, `conventions/documentation` o una skill, actualízalo.
+- Si el cambio invalida `CLAUDE.md`, `scripts/CLAUDE.md` o una skill, actualízalo.
 - Antes de responder, revisa que lo que escribiste compile: `npm run types:check`. Si tocaste `scripts/`,
   `next.config.mjs` o `source.config.ts`, o cambiaste algo que se resuelve al construir, corre también
   `npm run build` (necesita un `BACKEND_REPO` accesible como carpeta hermana con su `docs/index.json`; si no lo

@@ -90,7 +90,7 @@ El título responde **qué logra el commit para quien usa o mantiene doclink**, 
 - **Los tipos** siempre en inglés (`feat`, `fix`, `refact`…).
 - **El scope** es el nombre del módulo, método o archivo afectado, en kebab-case (`openapi`, `nav`, `claude-md`, `remark-validate-links`).
 - Si el commit toca varios archivos con propósitos distintos, cada cambio lleva su propia línea. Si esos propósitos son escenarios distintos para el usuario, probablemente son commits distintos.
-- **Si cambia un formato que consumen los repositorios hermanos** (marcadores OpenAPI, nodos de `nav.json`, validación de enlaces), dilo en una línea con todas sus letras y recuerda al usuario que el contrato de [`documentation`](../../documentation/SKILL.md) y `scripts/CLAUDE.md` debieron actualizarse.
+- **Si cambia un formato que consumen los repositorios hermanos** (marcadores OpenAPI, nodos de `nav.json`, validación de enlaces), dilo en una línea con todas sus letras y recuerda al usuario que `scripts/CLAUDE.md` debió actualizarse.
 - **Cuando el commit lo escribe Claude**, el mensaje termina, tras una línea en blanco, con la línea de coautoría que indique el sistema (`Co-Authored-By: …`).
 
 ---
@@ -105,8 +105,8 @@ npm run types:check                      # si el cambio toca src/ o tipos
 npm run build                            # si toca scripts/, rutas, el render o los enlaces
 ```
 
-- No hay `npm test` ni linter configurado: las pruebas se corren por archivo y la verificación es `types:check` y `build` (ver [`tests`](../../tests/SKILL.md)). **Si alguna falla, dilo y no propongas el commit** hasta que el usuario decida.
-- **El cambio y su documentación van en el mismo commit:** si invalida `CLAUDE.md`, `scripts/CLAUDE.md`, el contrato de [`documentation`](../../documentation/SKILL.md) o una skill, actualízalo en ese mismo commit.
+- No hay `npm test` ni linter configurado: las pruebas se corren por archivo y la verificación es `types:check` y `build`. **Si alguna falla, dilo y no propongas el commit** hasta que el usuario decida.
+- **El cambio y su documentación van en el mismo commit:** si invalida `CLAUDE.md`, `scripts/CLAUDE.md` o una skill, actualízalo en ese mismo commit.
 - **Si la tarea tiene entregable en `.tasks/`**, debe describir lo que se commitea antes de abrir el PR (ver `task/definition`).
 
 En qué rama se commitea, quién autoriza el commit y qué no puede entrar (archivos prohibidos, `git add -A`) está en [`conventions/git`](../SKILL.md).

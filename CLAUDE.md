@@ -16,7 +16,7 @@ No hay un script `npm test`: las pruebas son archivos `*.test.*` junto al códig
 
 ## Flujo de trabajo (`.claude/`)
 
-- **Skill `conventions`** ([`.claude/skills/conventions/`](.claude/skills/conventions/SKILL.md)): índice que dirige a `architecture` (dónde va cada archivo), `code` (principios, nomenclatura, estilo, errores, asincronía), `tests` (`node --test`, `types:check`, `build`), `git` (ramas, versiones y formato de commits) y `documentation` (contrato de los formatos que doclink renderiza). Se usa antes de escribir código, proponer una rama, generar un commit o editar ese contrato.
+- **Skill `conventions`** ([`.claude/skills/conventions/`](.claude/skills/conventions/SKILL.md)): índice que dirige a `architecture` (dónde va cada archivo), `code` (principios, nomenclatura, estilo, errores, asincronía) y `git` (ramas, versiones y formato de commits). Se usa antes de escribir código, proponer una rama o generar un commit.
 - **Skill `task`** ([`.claude/skills/task/`](.claude/skills/task/SKILL.md)): lleva una tarea `DL-xxx-xx` por fases: `analysis` y `scope` (opcionales) e `implementation`.
 - **Skill `processes`** ([`.claude/skills/processes/`](.claude/skills/processes/SKILL.md)): rutinas con efectos fuera del código; hoy `submit-pr` (título, base, etiquetas, push y `gh pr create`).
 - **Agente `developer`** ([`.claude/agents/developer.md`](.claude/agents/developer.md)): escribe el código y las pruebas de un incremento.

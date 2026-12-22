@@ -62,7 +62,7 @@ Lánzalo de nuevo, con el encargo autocontenido y un resumen mínimo de lo ya co
 - Lo que ya construyeron los incrementos anteriores, solo si se lanza de nuevo.
 - Convenciones transversales de la fuente (avisos frente a errores del build, caché de OpenAPI, negociación de contenido).
 
-**4.2 Verificación.** Con su respuesta, comprueba tú (ver `conventions/tests`):
+**4.2 Verificación.** Con su respuesta, comprueba tú:
 - `node --test` sobre las pruebas nuevas y las de incrementos anteriores.
 - `npm run types:check` y, si toca `scripts/`, rutas, el render o los enlaces, `npm run build`.
 - Cada criterio de aceptación contra el código y la salida: no basta con lo que reporta el desarrollador.

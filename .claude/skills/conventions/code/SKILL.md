@@ -43,9 +43,9 @@ Viven en [arquitectura](../architecture/SKILL.md); aquí solo se listan:
 3. Lee dónde va lo que vas a escribir en [arquitectura](../architecture/SKILL.md).
 4. Reutiliza código, no estilos: si ya existe una función, componente o constante que hace lo que necesitas, úsala.
 5. Respeta el contrato: si el encargo trae un formato o una firma, se respeta tal cual; los nombres propuestos son orientativos.
-6. Verifica que compila y que nada se rompió: `npm run types:check` y, si el cambio toca el pipeline, el build o el render, `npm run build` (ver [`tests`](../tests/SKILL.md)).
+6. Verifica que compila y que nada se rompió: `npm run types:check` y, si el cambio toca el pipeline, el build o el render, `npm run build`.
 7. Si falta una decisión de producto que cambia el comportamiento o un formato que consumen los repositorios hermanos, no la improvises: plantéala con un par de opciones.
-8. Si cambias un formato que el backend escribe (marcadores OpenAPI, nodos de navegación, enlaces), actualiza el contrato en [`documentation`](../documentation/SKILL.md) y `scripts/CLAUDE.md`.
+8. Si cambias un formato que el backend escribe (marcadores OpenAPI, nodos de navegación, enlaces), actualiza `scripts/CLAUDE.md`.
 
 ---
 
@@ -65,7 +65,7 @@ Viven en [arquitectura](../architecture/SKILL.md); aquí solo se listan:
 **Idioma del nombre:**
 - Identificadores → inglés, como todo el código existente: `resolveNav`, `pagesOutsideNav`
 - Mensajes a consola o al usuario, comentarios y documentación → español siempre
-- Los nombres de los formatos que escribe el backend (`operationId`, `nav.json`, `type: model`) se respetan tal como los define el contrato (ver [documentacion](../documentation/SKILL.md))
+- Los nombres de los formatos que escribe el backend (`operationId`, `nav.json`, `type: model`) se respetan tal como los define `scripts/CLAUDE.md`
 
 Los nombres dicen qué es o qué hace, sin leer el cuerpo; no se abrevian ni se repiten el tipo y el contexto.
 

@@ -110,7 +110,7 @@ backend de referencia y los archivos de configuración de la raíz.
    (pipeline) y cómo se presenta (Next.js). Lee con `Read` cada salto que entre al reporte.
 4. **Sigue las relaciones hacia afuera:** quién importa la pieza, qué fases dependen de su salida y qué formato del
    backend la alimenta. Revisa cada pieza con *Qué revisar*.
-5. **Contrasta con la documentación** (`CLAUDE.md`, `scripts/CLAUDE.md`, `conventions/documentation`): explica
+5. **Contrasta con la documentación** (`CLAUDE.md`, `scripts/CLAUDE.md`): explica
    convenciones y comportamientos esperados. Ninguna afirmación se apoya solo en un documento: confírmala en el
    código.
 6. **Verifica cada afirmación** del paso 1: *Confirmada*, *Refutada* o *Parcial*, con evidencia.
@@ -175,7 +175,7 @@ anótalo en *No encontrado o no verificable*.
 | Dimensión | Pregunta | Dónde mirar |
 |---|---|---|
 | **Capacidad actual** | ¿Qué hace hoy la pieza, en términos de quien escribe o lee la documentación? | el flujo de arriba |
-| **Formato de entrada** | ¿Qué escribe el backend y qué validación o error tiene? | `scripts/CLAUDE.md`, `conventions/documentation`, el código de la fase |
+| **Formato de entrada** | ¿Qué escribe el backend y qué validación o error tiene? | `scripts/CLAUDE.md`, el código de la fase |
 | **Comportamiento ante errores** | ¿Aborta el setup, omite el módulo o solo avisa? | `scripts/CLAUDE.md` («Comportamiento ante errores»), `⚠ [enlaces]` en el plugin |
 | **Caché y regeneración** | ¿Qué se recalcula y qué se reutiliza? | `scripts/openapi/cache.js` |
 | **Consumidores** | ¿Quién más importa o depende de la pieza? | `trace_path` inbound y `search_code` |

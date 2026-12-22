@@ -62,7 +62,7 @@ El PR no es draft salvo que el usuario lo pida.
 1. **Dónde estoy.** `git rev-parse --abbrev-ref HEAD && git status --short`. Si la rama es `main`, `release` o `dev`, detente: un PR sale de una rama de trabajo. Si hay cambios sin commit, dilo y detente; no los commitees tú. El folio sale del nombre de la rama (`DL-xxx-xx`).
 2. **Que no exista ya.** `gh pr list --head <rama> --state open`. Si ya hay un PR, muéstralo y detente; no abras otro.
 3. **Al día con la base.** `git fetch origin` y `git log --oneline HEAD..origin/<base>`. Si la rama está atrasada, avísalo y propón `git merge origin/<base>`, que es un commit y necesita la autorización del usuario. Si hay conflictos, **detente y señálalos**: los resuelve el usuario.
-4. **Verificaciones.** Corre `node --test` sobre los archivos de prueba tocados (o sobre los tres grupos: `src/modules/docs/plugins/`, `scripts/nav/`, `scripts/openapi/`), `npm run types:check` y `npm run build` (ver `conventions/tests`). Si alguna falla, dilo con la salida y no sigas hasta que el usuario decida.
+4. **Verificaciones.** Corre `node --test` sobre los archivos de prueba tocados (o sobre los tres grupos: `src/modules/docs/plugins/`, `scripts/nav/`, `scripts/openapi/`), `npm run types:check` y `npm run build`. Si alguna falla, dilo con la salida y no sigas hasta que el usuario decida.
 5. **Resumen y confirmación.** Muestra rama origen, base, título, etiqueta, la descripción completa y los commits que entran (`git log --oneline origin/<base>..HEAD`). Pregunta si lo subes. Sin confirmación explícita, no hagas nada más.
 6. **Subir.** Con la confirmación, `git push -u origin <rama>` y luego:
 

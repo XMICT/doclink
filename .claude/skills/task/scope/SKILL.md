@@ -27,7 +27,7 @@ No generes ni actualices el `NN-scope.md` si el gate falla.
 5. Redacta cada fase con el **mismo esqueleto**, separando lo esperado de su implementación:
    - **Encabezado:** `Entrega`, `Depende de`, `Estado` (`Pendiente` al generarse) y `Commit` (`—` al generarse; lo llena `implementation`).
    - **Resultado esperado** — lo verificable sin mirar cómo está construido:
-     - **Contrato** *(si aplica)*: el formato que doclink consume o expone cuando cambia — el marcador o la opción de `nav.json`/OpenAPI/MDX que el backend escribe (ver `conventions/documentation`), o la petición y respuesta de una ruta como `/api/chat`. Es un contrato externo, no una decisión interna.
+     - **Contrato** *(si aplica)*: el formato que doclink consume o expone cuando cambia — el marcador o la opción de `nav.json`/OpenAPI/MDX que el backend escribe (ver `scripts/CLAUDE.md`), o la petición y respuesta de una ruta como `/api/chat`. Es un contrato externo, no una decisión interna.
      - **Pruebas y criterios de aceptación:** una sola tabla; cada criterio es una condición verificable, indica a qué funcionalidad pertenece y cómo se prueba (`node --test`, `npm run types:check`, `npm run build` sobre un `BACKEND_REPO` de prueba, o verificación manual en `npm run dev`). Sin código de prueba.
    - **Implementación** — cómo se construye:
      - **Contexto** *(si aplica)*: lo que ya existe y se reutiliza. La ubicación de lo que se toca vive en la "Estructura de alto nivel" de Arquitectura (carpetas de `scripts/` o de `src/`, no archivos con su contenido), marcada por fase. Los nombres de archivos y clases son **propuestos**: `implementation` los ajusta según `conventions/code`.
