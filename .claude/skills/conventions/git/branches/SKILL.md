@@ -66,17 +66,17 @@ La respuesta a la pregunta **vale para todo el trabajo**: no la repitas en cada 
 
 ## 3. Nombre de rama
 
-**La rama se llama solo con el folio de la tarea:** `DL-023-01`, `DL-028-01`. Sin prefijo de tipo (`fix/`, `feat/`) y sin descripción: el tipo ya queda en el título del commit y en el campo `tipo` de su `task.md`, y el campo `rama` lleva el folio.
+**La rama se llama solo con el folio de la tarea:** `DL-023-01`, `DL-028-01`. Sin prefijo de tipo (`fix/`, `feat/`) y sin descripción: el tipo ya queda en el título del commit y en el campo `tipo` de su entregable.
 
 | ✓ | ✗ |
 |---|---|
 | `DL-023-01` | `fix/DL-023-01-nombre-corto` |
 | `DL-028-01` | `refact/DL-028-01-modulos` |
 
-- El folio sale de `.tasks/`: el siguiente `DL-xxx-xx` libre dentro de su objetivo, o un objetivo `DL-xxx` nuevo si es un trabajo distinto (nunca se reutiliza un folio).
+- El folio sale de `.tasks/` y los proyectos de Linear: el siguiente `DL-xxx-xx` libre dentro de su objetivo, o un objetivo `DL-xxx` nuevo si es un trabajo distinto (nunca se reutiliza un folio). Ver [`definition`](../../../task/definition/SKILL.md).
 - Una tarea distinta va en **su propia rama** desde `origin/release`, aunque se pida en medio de otra.
 - Las ramas históricas sin folio (`feat/…`, `fix/…`, `hotfix/…`) conservan su nombre; no se renombran ni se usan de modelo.
-- Una corrección de algo que ya está en `release` sin publicar es una **tarea nueva** con su propio folio y una relación `corrige` en su `task.md`; una corrección que aún está en su rama se hace en esa misma rama.
+- Una corrección de algo que ya está en `release` sin publicar es una **tarea nueva** con su propio folio y una relación `related` en su entregable; una corrección que aún está en su rama se hace en esa misma rama.
 
 ---
 
@@ -85,25 +85,25 @@ La respuesta a la pregunta **vale para todo el trabajo**: no la repitas en cada 
 | Paso | Quién | Qué |
 |---|---|---|
 | 1 | Claude propone | Rama y descripción ([sección 2](#2-al-inicio-de-un-plan-proponer-la-rama)), y pregunta quién commitea |
-| 2 | Usuario o Claude | Crea la rama desde `origin/release` actualizada y registra la tarea `en-curso` en `.tasks/` |
+| 2 | Usuario o Claude | Crea la rama desde `origin/release` actualizada y el entregable de la tarea en `.tasks/` |
 | 3 | Ambos | Trabajo y commits en la rama (mensaje con `conventions/git/commits`) |
 | 4 | **Usuario** | `git push -u origin <rama>`. Claude nunca, salvo dentro de `processes/submit-pr` con confirmación |
 | 5 | Usuario | Para probar junto con otras: integra la rama en `dev` (`git switch dev && git pull && git merge --no-ff <rama> && git push`) |
 | 6 | Usuario | Si la prueba falla, se corrige **en la rama**, nunca en `dev` |
 | 7 | Usuario | Actualiza la rama con `release` antes del PR: `git fetch origin && git merge origin/release` |
-| 8 | Usuario | Pull request hacia `release`, con título `[DL-xxx-xx] …`. Claude solo lo abre con `processes/submit-pr`; la tarea pasa a `en-revision` y luego a `en-release` |
-| 9 | Usuario | Al publicar: pull request de `release` a `main` y commit de versión (sección 5); las tareas pasan a `liberada` |
+| 8 | Usuario | Pull request hacia `release`, con título `[DL-xxx-xx] …`. Claude solo lo abre con `processes/submit-pr` |
+| 9 | Usuario | Al publicar: pull request de `release` a `main` y commit de versión (sección 5) |
 
-Claude participa en los pasos 1 y 3, y propone el contenido de los pasos 8 y 9. El resto es del usuario. El estado de cada tarea sigue `pendiente → en-curso → en-revision → en-release → liberada` (o `descartada`), según [`definition`](../../../task/definition/SKILL.md).
+Claude participa en los pasos 1 y 3, y propone el contenido de los pasos 8 y 9. El resto es del usuario. El estado de cada tarea no se registra en el repositorio: vive en Linear y en git.
 
 ---
 
 ## 5. Versiones
 
-La versión es el campo `version` de `package.json` (semver `X.Y.Z`; hoy `0.3.0`) y hay un tag de git por versión publicada (`v0.3.0`). El commit que la sube tiene el formato `[vX.Y.Z] Título` y, además de cambiar `package.json`, deja las tareas publicadas como `liberada` en `.tasks/`:
+La versión es el campo `version` de `package.json` (semver `X.Y.Z`; hoy `0.3.0`) y hay un tag de git por versión publicada (`v0.3.0`). El commit que la sube tiene el formato `[vX.Y.Z] Título` y cambia `package.json`:
 
 ```
-[v0.3.0] Las 16 tareas integradas en release pasan a liberadas
+[v0.3.0] Las referencias de la API cargan más rápido
 ```
 
 | Qué sale | Qué número sube | Ejemplo |

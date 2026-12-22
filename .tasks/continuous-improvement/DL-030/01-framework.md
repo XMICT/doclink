@@ -1,5 +1,7 @@
 # DL-030 — Marco de trabajo de punta a punta
 
+> **Ajuste posterior (incremento 5 de DL-030-01):** el registro ya no guarda estados ni se valida con comandos; es un entregable por tarea (ver `.claude/skills/task/definition`). Lo que aquí describe estados derivados de git, `origen` o `npm run tasks` queda sin efecto y se revisa al arrancar DL-030-02.
+
 El marco que lleva cualquier trabajo de doclink desde que nace una idea hasta que se publica en una versión. Es híbrido: el backlog vive fuera del repositorio (Linear, equipo XMI) y `.tasks/` solo guarda trazabilidad. Todo corre con `git`, `gh`, `npm`, `node` y el destino de backlog desde Claude Code en la terminal de Carlos; un thread del Captain es una capa opcional que llama a las mismas skills.
 
 El contexto (qué cubren hoy las skills, los huecos, qué contenido de `.tasks/` es trazabilidad) está en `DL-030-01/01-analysis.md`. El diseño completo de las siete fases de implementación está en `DL-030-01/02-scope.md` del commit `1314a18` (`git show 1314a18:.tasks/continuous-improvement/DL-030/DL-030-01/02-scope.md`); aquí se resume por tarea.

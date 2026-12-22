@@ -14,7 +14,7 @@ Sin requisitos. Si el usuario ya trae una idea madura (problema, a quién y evid
 
 Una pregunta para fijar el terreno: ¿qué se explora y por qué ahora? Anota lo que ya se sabe y las restricciones. Si hay algo parecido en el repositorio, búscalo antes de seguir:
 
-- `npm run tasks -- --todas` y `.tasks/` para ver si una tarea ya lo resolvió, lo descartó o lo dejó como pendiente.
+- `.tasks/` (con `Grep`) para ver si una tarea ya lo resolvió o lo dejó fuera de alcance.
 - El destino, si permite buscar elementos (ver `destinations/`).
 
 Si ya existe, dilo y pregunta si se amplía ese elemento en lugar de crear otro. Si fue **descartada antes**, cita el motivo.

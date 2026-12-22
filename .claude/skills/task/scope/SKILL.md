@@ -1,26 +1,26 @@
 # Fase `scope` (opcional)
 
-Traduce el requerimiento (su `task.md`) y el análisis, si existe, a fases técnicas concretas. Aterriza el *qué* a nivel de pipeline de `scripts/`, módulos de `src/modules/`, rutas de `src/app/` y formatos que consume del backend — nunca al *cómo* se escribe el código, eso lo decide `conventions/code` durante `implementation`. Una tarea pequeña puede saltarse esta fase e ir directo a `implementation`. El documento resultante (`NN-scope.md` en la carpeta de la tarea) es la **fuente para implementar**.
+Traduce el requerimiento (la *Intención* de su entregable) y el análisis, si existe, a fases técnicas concretas. Aterriza el *qué* a nivel de pipeline de `scripts/`, módulos de `src/modules/`, rutas de `src/app/` y formatos que consume del backend — nunca al *cómo* se escribe el código, eso lo decide `conventions/code` durante `implementation`. Una tarea pequeña puede saltarse esta fase e ir directo a `implementation`. El documento resultante (`NN-scope.md` en la carpeta de la tarea) es la **fuente para implementar**.
 
-En este punto se asume que ya no surge nada distinto a lo decidido: el alcance **no estima tiempos, no registra hallazgos, no abre puntos a clarificar y no repite el contexto de las tareas relacionadas** (ese contexto vive en el análisis y en las relaciones de `task.md`). Lo único que se escribe en él después de redactado es el seguimiento que deja `implementation` en cada fase: **Estado**, **Commit** y, si las hay, **Desviaciones**. Si al redactarlo aparece una duda de comportamiento, se resuelve con el usuario antes de escribirla (retomando `analysis`), no se archiva en el documento.
+En este punto se asume que ya no surge nada distinto a lo decidido: el alcance **no estima tiempos, no registra hallazgos, no abre puntos a clarificar y no repite el contexto de las tareas relacionadas** (ese contexto vive en el análisis y en las relaciones del entregable). Lo único que se escribe en él después de redactado es el seguimiento que deja `implementation` en cada fase: **Estado**, **Commit** y, si las hay, **Desviaciones**. Si al redactarlo aparece una duda de comportamiento, se resuelve con el usuario antes de escribirla (retomando `analysis`), no se archiva en el documento.
 
 La estructura del documento está en [`scope-template.md`](scope-template.md). Léela con Read antes de redactar y síguela al pie de la letra.
 
 ## Gate
 
-La tarea `DL-xxx-xx` debe existir en `.tasks/` con `titulo` y descripción claros (si `.tasks/` no existe, basta el texto del requerimiento que da el usuario). **El análisis no es requisito**: un `NN-analysis.md` en su carpeta es un insumo opcional y el alcance puede definirse sin que se haya hecho.
+La tarea `DL-xxx-xx` debe tener su entregable en `.tasks/` con `titulo` e *Intención* claros (si `.tasks/` no existe, basta el texto del requerimiento que da el usuario). **El análisis no es requisito**: un `NN-analysis.md` en `.work/DL-xxx-xx/` es un insumo opcional y el alcance puede definirse sin que se haya hecho.
 
 Si el análisis **existe**, no debe tener huecos con resolución **Pendiente** ni decisiones abiertas (ver su sección "Huecos encontrados"): una decisión abierta no debe traducirse a fases técnicas.
 
 Si el gate falla:
-- Si la tarea no existe o su descripción no alcanza → aborta e indica completar el requerimiento primero (en `task.md`).
+- Si la tarea no existe o su intención no alcanza → aborta e indica completar el requerimiento primero (en su entregable).
 - Si el análisis existente tiene puntos sin resolver → aborta, lista textualmente cada punto pendiente e indica que deben resolverse (retomando `analysis`) antes de continuar.
 
 No generes ni actualices el `NN-scope.md` si el gate falla.
 
 ## Procedimiento
 
-1. Lee `task.md` (`titulo`, descripción, `nota` y `relaciones`). Si existe un `NN-analysis.md` en su carpeta, léelo también (decisiones tomadas, modificaciones al requerimiento) y prevalece sobre el requerimiento donde lo modifique.
+1. Lee el entregable (`titulo`, *Intención* y `relaciones`). Si existe un `NN-analysis.md` en `.work/DL-xxx-xx/`, léelo también (decisiones tomadas, modificaciones al requerimiento) y prevalece sobre el requerimiento donde lo modifique.
 2. **Verifica el código real** de lo que el trabajo toca (el pipeline de `scripts/`, los servicios, componentes y plugins de `src/modules/`, las rutas de `src/app/` y, si el requerimiento depende de un formato del backend, el contenido de `../<BACKEND_REPO>/docs/`) y deja el resultado en "Punto de partida". El alcance se escribe contra lo que el código hace hoy, no contra lo que los documentos suponen. Donde el código contradiga al análisis o al requerimiento en un dato verificable, el alcance usa el dato del código y solo lo refleja en la columna "Consecuencia" de esa tabla, sin abrir una discusión.
 3. Divide el trabajo en **fases**: cada fase es un incremento implementable y verificable por sí solo, no una capa técnica aislada. Una fase agrupa todo lo que necesita para poder probarse de forma independiente (ej. "el marcador nuevo se expande en el pipeline", "la página renderiza el componente nuevo", "la ruta responde en Markdown"). Si el orden de construcción difiere del numérico, divide la fase (`4A`, `4B`) y explica el orden con un diagrama bajo la tabla de fases de la Introducción.
 4. **Ordena y enlaza las fases:** cada fase declara qué entrega y de cuál depende. La tabla de la Introducción y el encabezado de cada fase deben coincidir. Una fase no puede depender de otra que se construye después.
@@ -37,7 +37,7 @@ No generes ni actualices el `NN-scope.md` si el gate falla.
 
 **Por qué no se incluye código:** `conventions/architecture` y `conventions/code` ya definen dónde va cada tipo de archivo y cómo debe verse en este proyecto. Duplicar esas decisiones aquí generaría dos fuentes de verdad que pueden desincronizarse.
 
-## Salida — `NN-scope.md` en la carpeta de la tarea
+## Salida — `NN-scope.md` en `.work/DL-xxx-xx/`
 
 Se genera con la estructura de [`scope-template.md`](scope-template.md). Resumen del orden:
 
@@ -50,4 +50,4 @@ Se genera con la estructura de [`scope-template.md`](scope-template.md). Resumen
 
 ## Regla de salida
 
-`implementation` no puede ejecutarse si el análisis existente tiene puntos sin resolver. El alcance no lleva puntos a clarificar: si al terminar quedó una duda abierta, resuélvela con el usuario antes de dar el alcance por concluido. Al concluirlo, guárdalo con el siguiente número libre de la carpeta y ejecuta `npm run tasks`.
+`implementation` no puede ejecutarse si el análisis existente tiene puntos sin resolver. El alcance no lleva puntos a clarificar: si al terminar quedó una duda abierta, resuélvela con el usuario antes de dar el alcance por concluido. Al concluirlo, guárdalo en `.work/DL-xxx-xx/` con el siguiente número libre.

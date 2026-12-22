@@ -1,19 +1,19 @@
 # Fase `analysis` (opcional)
 
-Lee el requerimiento de la tarea (su `task.md`), aterriza qué es lo que realmente se quiere, lo contrasta con doclink y con los formatos que consume del backend, y produce el documento de análisis (`NN-analysis.md` en la carpeta de la tarea): qué se va a hacer, qué incoherencias y huecos se encontraron y qué se decidió sobre cada uno. Es la fuente de verdad conceptual — cualquier decisión de comportamiento observable pasa por aquí antes que por `scope`.
+Lee el requerimiento de la tarea (la *Intención* de su entregable), aterriza qué es lo que realmente se quiere, lo contrasta con doclink y con los formatos que consume del backend, y produce el documento de análisis (`NN-analysis.md` en `.work/DL-xxx-xx/`): qué se va a hacer, qué incoherencias y huecos se encontraron y qué se decidió sobre cada uno. Es la fuente de verdad conceptual — cualquier decisión de comportamiento observable pasa por aquí antes que por `scope`.
 
 Este documento suele ser el **punto de partida** de quien retoma la tarea. Debe poder leerse rápido y entenderse sin abrir el código. El *cómo* técnico (módulos, archivos, funciones, cambios en el pipeline de `scripts/`) vive en el documento de alcance (`NN-scope.md`), no aquí.
 
 ## Precondición
 
-El requerimiento es el `task.md` de la tarea en `.tasks/` (`titulo` y la descripción debajo de los metadatos), que el dispatcher `task` ya dio de alta.
+El requerimiento es el entregable de la tarea (`.tasks/DL-xxx/DL-xxx-xx.md`: `titulo` e *Intención*), que el dispatcher `task` ya creó.
 
 - Si la tarea no existe, vuelve al dispatcher: se crea antes de analizar.
-- Si la descripción es una frase que no alcanza para entender la necesidad, pide al usuario que la amplíe en la conversación; si cambia, actualiza `task.md`.
+- Si la intención no alcanza para entender la necesidad, pide al usuario que la amplíe en la conversación; si cambia, actualiza el entregable.
 - No avances sin un requerimiento con contenido real.
 - Si `.tasks/` no existe en esta copia, el requerimiento es el texto que da el usuario y el documento se entrega en la conversación.
 
-Si el `NN-analysis.md` de la carpeta de la tarea ya existe, no repitas la Etapa 1 completa: léelo y continúa en la **Etapa 2, paso 2** (iteraciones). Repite la Etapa 1 solo si el requerimiento cambió desde la última versión (`task.md` se editó después que el documento, o el usuario lo indica).
+Si ya existe un `NN-analysis.md` en `.work/DL-xxx-xx/`, no repitas la Etapa 1 completa: léelo y continúa en la **Etapa 2, paso 2** (iteraciones). Repite la Etapa 1 solo si el requerimiento cambió o el usuario lo indica.
 
 ---
 
@@ -41,7 +41,7 @@ Objetivo: entender qué se quiere realmente y encontrar, **antes de escribir**, 
 
 **Pasos**
 
-1. **Aterriza lo que realmente se quiere.** Lee `task.md` (`titulo`, descripción, `nota` y `relaciones`) y su ubicación en `.tasks/` (el objetivo y la épica a los que pertenece y las tareas relacionadas) y responde, en lenguaje de negocio:
+1. **Aterriza lo que realmente se quiere.** Lee el entregable (`titulo`, *Intención* y `relaciones`), el `DL-xxx.md` de su objetivo y las tareas relacionadas, y responde, en lenguaje de negocio:
    - **Quién** lo necesita y **qué no puede hacer hoy**.
    - **Para qué**: el resultado que busca, no la pantalla o el botón que pide.
    - **Cómo se sabrá que quedó**: los criterios de aceptación que lo comprueban.
@@ -49,7 +49,7 @@ Objetivo: entender qué se quiere realmente y encontrar, **antes de escribir**, 
 
    Si el requerimiento describe una solución ("agregar un campo", "un botón que recalcule") en lugar de una necesidad, reconstruye la necesidad que hay detrás y comprueba que esa solución la resuelve.
 2. **Revisa la coherencia del requerimiento, sin abrir código.** Con solo el texto ya se detectan los huecos del grupo *En el requerimiento* (tabla de abajo). Anótalos antes de explorar: son los que más rápido cambian lo que se va a construir.
-3. **Explora la implementación actual.** Revisa los módulos de `src/modules/`, el pipeline de `scripts/` y los formatos del backend (`../<BACKEND_REPO>/docs/`) que el requerimiento toca o de los que depende, incluidas las tareas de las que depende y las que dependen de esta (relaciones `depende-de` y `relacionada` en `task.md`). Anota el `estado` de cada una (en su `task.md`): alimenta el diagrama de dependencias. Si el recorrido es amplio, apóyate en el agente `system-explorer`. Cada afirmación sobre el sistema ("ya existe", "no existe", "solo se hace desde…") debe venir de algo que viste en el código. Explora lo suficiente para confirmar o descartar cada afirmación y cada hueco; no diseñes la solución — eso es de `scope`.
+3. **Explora la implementación actual.** Revisa los módulos de `src/modules/`, el pipeline de `scripts/` y los formatos del backend (`../<BACKEND_REPO>/docs/`) que el requerimiento toca o de los que depende, incluidas las tareas de las que depende y las que dependen de esta (sus `relaciones`). Anota en qué está cada una (su issue en Linear o sus commits en git): alimenta el diagrama de dependencias. Si el recorrido es amplio, apóyate en el agente `system-explorer`. Cada afirmación sobre el sistema ("ya existe", "no existe", "solo se hace desde…") debe venir de algo que viste en el código. Explora lo suficiente para confirmar o descartar cada afirmación y cada hueco; no diseñes la solución — eso es de `scope`.
 4. **Escanea los huecos contra el sistema** con el grupo *Contra el sistema* de la tabla.
 
    Un hueco es un punto que **necesita una decisión**: un camino por el que la implementación podría fallar o quedar incompleta aunque se haga exactamente lo que dice el requerimiento. Revisa al menos estas fuentes:
@@ -82,7 +82,7 @@ Si no encontraste huecos, dilo explícitamente y explica qué revisaste. Espera 
 
 **Pasos**
 
-1. **Escribe el documento** `NN-analysis.md` en la carpeta de la tarea (el siguiente número libre, ej. `01-analysis.md`) con la plantilla [`template.md`](template.md), el criterio de *Qué va en cada sección* y el estilo de redacción. Todo hueco de la Etapa 1 se documenta en *Huecos encontrados* con su **Resolución**:
+1. **Escribe el documento** `NN-analysis.md` en `.work/DL-xxx-xx/` (el siguiente número libre, ej. `01-analysis.md`) con la plantilla [`template.md`](template.md), el criterio de *Qué va en cada sección* y el estilo de redacción. Todo hueco de la Etapa 1 se documenta en *Huecos encontrados* con su **Resolución**:
    - **Resuelto con el usuario** → una `#### Decisión N` en *Decisiones*, y la resolución del hueco remite a ella.
    - **Requiere decisión de alguien más** (negocio, otro equipo) → `**Pendiente** — decide: <quién>`.
    - **Descartado** (no era un hueco real) → se conserva con "No aplica — por qué", para que nadie lo vuelva a abrir.
@@ -137,6 +137,6 @@ La plantilla agrupa el documento en cinco bloques (`##`); cada uno reúne subsec
 
 ## Regla de salida
 
-Este documento es opcional y no condiciona a las demás fases: en tareas cortas puede no hacerse, y `scope` o `implementation` no dependen de su formato. Al terminarlo, ejecuta `npm run tasks`.
+Este documento es opcional y no condiciona a las demás fases: en tareas cortas puede no hacerse, y `scope` o `implementation` no dependen de su formato. Es temporal: las decisiones que deban perdurar se copian al entregable.
 
 Al terminar, dile explícitamente al usuario qué huecos quedaron **Pendientes** y quién debe decidirlos, y que avanzar sin resolverlos es decisión suya.

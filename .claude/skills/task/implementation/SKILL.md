@@ -10,15 +10,15 @@ Lleva la tarea a código y a su documentación. **No escribes código, pruebas n
 
 Cada incremento pasa por el ciclo **developer → tester → (correcciones) → aprobado → commit**, y al cerrarlo la fase avanza sola al siguiente incremento. El `documenter` entra una sola vez, cuando todos los incrementos están cerrados (paso 6), y solo si algo documentado cambió.
 
-**Esta fase no genera ningún documento de seguimiento sobre lo desarrollado.** Su producto es el código con sus pruebas, la documentación de doclink que haya cambiado (que escribe el `documenter` al terminar) y un commit por incremento aprobado más uno por la documentación. El seguimiento vive en `task.md` (`estado` y `commits`) y, si existe un `NN-scope.md` en la carpeta de la tarea, dentro de cada fase: **Estado** (`Pendiente` → `En progreso` → `Completada`), **Commit** (hash de cada commit) y, si las hay, **Desviaciones** respecto a lo planeado (ver paso 5). Fuera del código y de la documentación, es lo único que se escribe: no se crean otros archivos ni secciones. Las decisiones nuevas de comportamiento se plantean en la conversación.
+Su producto es el código con sus pruebas, la documentación de doclink que haya cambiado (que escribe el `documenter` al terminar), un commit por incremento aprobado más uno por la documentación, y el **entregable completado** (paso 7). Si existe un `NN-scope.md` en `.work/DL-xxx-xx/`, el avance se anota dentro de cada fase: **Estado** (`Pendiente` → `En progreso` → `Completada`), **Commit** (hash de cada commit) y, si las hay, **Desviaciones** respecto a lo planeado (ver paso 5). No se crean otros documentos. Las decisiones nuevas de comportamiento se plantean en la conversación.
 
 Corre en la sesión principal a propósito: el usuario controla el contexto de la conversación, y solo la sesión principal puede lanzar subagentes (un subagente no puede lanzar otros).
 
 ## Gate
 
-Debe existir la tarea `DL-xxx-xx` en `.tasks/` con `titulo` y descripción (o el usuario da un objetivo en texto si `.tasks/` no existe). Lo ideal es un `NN-scope.md` en su carpeta; sin él, armas el plan de incrementos y lo confirmas con el usuario antes de escribir código.
+Debe existir el entregable de la tarea con `titulo` e *Intención* (o el usuario da un objetivo en texto si `.tasks/` no existe). Lo ideal es un `NN-scope.md` en `.work/DL-xxx-xx/`; sin él, armas el plan de incrementos y lo confirmas con el usuario antes de escribir código.
 
-Si existe un `NN-analysis.md` en la carpeta de la tarea, no debe tener huecos con resolución **Pendiente**. Si el gate falla, lista los pendientes y en qué archivo están, y no lances a ningún subagente.
+Si existe un `NN-analysis.md` en `.work/DL-xxx-xx/`, no debe tener huecos con resolución **Pendiente**. Si el gate falla, lista los pendientes y en qué archivo están, y no lances a ningún subagente.
 
 ## Fuentes
 
@@ -26,10 +26,10 @@ Si existe un `NN-analysis.md` en la carpeta de la tarea, no debe tener huecos co
 |---|---|---|
 | `NN-scope.md` | Fases ordenadas con dependencias, contrato, criterios de aceptación, capas, punto de partida. | Nada: es la fuente ideal. Úsala tal cual. |
 | `NN-analysis.md` | Decisiones y modificaciones al requerimiento. | Partir en incrementos y redactar criterios verificables. |
-| `task.md` | `titulo` y descripción del requerimiento. | Explorar el código, partir en incrementos, aterrizar criterios a nivel técnico. |
+| El entregable | `titulo`, *Intención* y `relaciones`. | Explorar el código, partir en incrementos, aterrizar criterios a nivel técnico. |
 | Un objetivo en texto | La intención. | Todo lo anterior. |
 
-Con la tarea activa, toma el documento más avanzado que exista (alcance > análisis > `task.md`) y lee también los anteriores como contexto.
+Con la tarea activa, toma el documento más avanzado que exista (alcance > análisis > entregable) y lee también los anteriores como contexto.
 
 ## Procedimiento
 
@@ -48,7 +48,7 @@ Revisa `git status` y la rama actual. Si estás en `main`, `release` o `dev`, o 
 Un **incremento** es lo que el desarrollador entrega y el tester aprueba de una vez: implementable y verificable por sí solo, no una capa técnica aislada.
 
 - **Fuente = alcance:** cada fase del alcance es un incremento; respeta su orden y su `Depende de`. Si una fase trae más de 3 funcionalidades o toca varios módulos, pártela por funcionalidad (cada parte se prueba por separado). Los criterios son los de su tabla "Pruebas y criterios de aceptación".
-- **Otra fuente:** divide tú el trabajo en incrementos y redacta para cada uno sus **criterios de aceptación** — condiciones verificables con una prueba `node --test`, con `npm run types:check`/`npm run build` o, si es un cambio visual o de ruta, con una verificación en `npm run dev` (resultado, error o aviso esperado con su mensaje, salida del build) — derivados del requerimiento o análisis. Cada criterio cita de qué parte de `task.md`, del análisis o de qué decisión sale.
+- **Otra fuente:** divide tú el trabajo en incrementos y redacta para cada uno sus **criterios de aceptación** — condiciones verificables con una prueba `node --test`, con `npm run types:check`/`npm run build` o, si es un cambio visual o de ruta, con una verificación en `npm run dev` (resultado, error o aviso esperado con su mensaje, salida del build) — derivados del requerimiento o análisis. Cada criterio cita de qué parte del entregable, del análisis o de qué decisión sale.
 
 Si el plan **no** sale de un alcance, preséntalo al usuario (incrementos, orden, criterios por incremento, módulos que se tocan) y espera su confirmación con `AskUserQuestion` antes del primer incremento: los criterios que redactaste son una interpretación. Con un alcance, arranca directamente.
 
@@ -92,10 +92,10 @@ Las observaciones **no bloqueantes** (mejoras de calidad) no detienen el ciclo: 
 Con el veredicto **Aprobado**, el cierre es automático y sigue este orden:
 
 1. **Commit.** Invoca la skill `conventions`, aplica `conventions/git/commits` y commitea solo lo del incremento:
-   - Revisa `git status` y agrega **por ruta** los archivos que reportaron el `developer` y el `tester` (código y pruebas). Nunca `git add -A` ni `git add .`, y nunca `.env.local`, `.generated/` ni credenciales (están fuera del control de versiones por diseño). Los archivos de `.tasks/` no entran a estos commits: se registran aparte (paso 2).
+   - Revisa `git status` y agrega **por ruta** los archivos que reportaron el `developer` y el `tester` (código y pruebas). Nunca `git add -A` ni `git add .`, y nunca `.env.local`, `.generated/` ni credenciales (están fuera del control de versiones por diseño). El entregable no entra a estos commits: se commitea aparte al cerrar (paso 7).
    - El mensaje sigue `conventions/git/commits` con el folio de la tarea como ticket: el título es `DL-xxx-xx Escenario…` (sin corchetes) con lo que queda funcionando desde la perspectiva del usuario, y cada propósito distinto lleva su línea `- type(scope) descripción`.
    - Si el commit falla (hook, conflicto), detente y repórtalo. No uses `--no-verify`, no hagas `--amend` ni reescribas historia, y no avances.
-2. **Seguimiento.** Registra el commit en `task.md`: agrega su hash corto a `commits` y mantén `estado: "en-curso"`. Con alcance, actualiza además la fase en su `NN-scope.md`. Un commit no puede contener su propio hash, así que estos cambios no entran al commit del incremento: se acumulan y se commitean juntos en un commit de seguimiento (`chore(tasks)`) al cerrar la tarea. Si `.tasks/` no existe, informa el hash al usuario y sigue.
+2. **Seguimiento.** Con alcance, actualiza la fase en su `NN-scope.md` (es temporal y no se commitea). El enlace entre commit y tarea lo da el folio en el título del commit:
    - **Commit** (fase del alcance): anota el hash corto del commit que acabas de hacer. Si la fase se partió en varios incrementos, los hashes se acumulan separados por coma. Si la fase no trae la línea, agrégala debajo de **Estado**.
    - **Estado:** `Completada` cuando cierra el último incremento de la fase; mientras tanto, `En progreso`.
    - **Desviaciones:** si hubo alguna respecto a la fuente (nombres ajustados a `conventions/code`, caso borde cubierto, dependencia no prevista), agrégala como viñeta en una sección `### Desviaciones` al final de esa fase, creándola con la primera. Una línea por desviación, sin repetir lo que la fase ya dice.
@@ -116,7 +116,7 @@ Cuando todos los incrementos estén aprobados y commiteados, la documentación e
 - Resume: incrementos y su estado, archivos por módulo, variables de entorno o dependencias nuevas, pruebas, `types:check` y `build` con su resultado, observaciones de calidad no bloqueantes que quedaron, desviaciones respecto a la fuente y lo que documentó el `documenter`.
 - Los commits ya se hicieron: incluye su lista (hash y título), con el de la documentación. Hasta aquí no se ha hecho push.
 - Si la fuente era un alcance, informa que la tarea está lista para `use-cases`.
-- Deja `task.md` con `estado: "en-curso"` y todos los `commits` registrados, y commitea ese seguimiento (`chore(tasks)`); pasa a `en-revision` al subir el PR (paso 8). Ejecuta `npm run tasks`.
+- **Completa el entregable** (`.tasks/DL-xxx/DL-xxx-xx.md`) según su plantilla: *Intención*, *Qué quedó*, *Decisiones* y *Fuera de alcance*, entendible sin abrir el código ni `.work/`. Revisa `tipo` y `modules` contra lo que realmente cambió y commitéalo aparte (`chore(tasks)`).
 
 ### 8. Subir el pull request
 
@@ -131,4 +131,4 @@ Es el paso final y **nunca es automático**: depende de la confirmación del usu
 - No escribes código de producción, pruebas ni documentación: si ves algo que corregir, va como encargo al subagente que corresponda.
 - No inventas reglas de negocio ni amplías el alcance. Lo que no está en la fuente se pregunta.
 - Los únicos commits son los de cierre de incremento (paso 5) y el de la documentación (paso 6), con el formato de `conventions/git/commits`: invocar esta fase los autoriza. No haces push, stash ni cambias de rama sin que el usuario lo pida; el único push posible es el del paso 8, y solo tras su confirmación.
-- No generas documentos de seguimiento: el seguimiento va en `task.md` (`commits`, `estado`) y, con alcance, dentro de cada fase (**Estado**, **Commit** y **Desviaciones**); no se agrega nada más. La documentación la escribe solo el `documenter`.
+- No generas documentos de seguimiento: el avance va dentro de las fases del alcance (**Estado**, **Commit** y **Desviaciones**). La documentación la escribe solo el `documenter`.

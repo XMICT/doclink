@@ -12,7 +12,7 @@ No usa ninguna integración ni escribe archivos: `git status` queda limpio.
 | **Leer** elementos | No hay nada que leer. Pedir al usuario que pegue el elemento o el backlog (o que indique la ruta de un archivo suyo), y trabajar con eso |
 | **Editar o mover** | Mostrar el elemento **completo y actualizado**, con una línea que diga qué cambió y la estructura nueva (estado, prioridad, grupo) |
 | **Enlazar** con otro elemento | Escribir la referencia (título o clave que el usuario use) en el campo "Depende de" o en el cuerpo |
-| **Enlazar con una tarea** | Al arrancar la tarea en `task`, el usuario pega la referencia del elemento; se guarda en `origen` cuando ese campo exista (DL-030-02) |
+| **Enlazar con una tarea** | Al arrancar la tarea en `task`, el usuario pega el elemento: su tipo, módulos y relaciones pasan al entregable |
 
 ## Estructura de un elemento
 
@@ -27,7 +27,7 @@ El mismo contenido que otros destinos, en Markdown:
 | Idea | Capturada, sin definir |
 | Requerimiento | Definido, con tareas candidatas |
 | Lista | Candidata sin dependencias ni preguntas bloqueantes |
-| En curso → Liberada | Siguen a la tarea en `.tasks/` y git; el usuario los actualiza o los pide a `planning` |
+| En curso → Liberada | El usuario los actualiza o los pide a `planning`; `.tasks/` no guarda estado |
 | Descartada | Rechazada, con su motivo |
 
 ## Reglas

@@ -12,7 +12,7 @@ Al menos un **Requerimiento** con tareas candidatas. Si hay ideas sin definir, o
 
 ### 1. Ver el estado actual
 
-Lee el backlog por el destino activo (ver `destinations/`) y lo que ya está en curso en el repositorio: `npm run tasks` (tareas `en-curso`, `en-revision`, `en-release`). Si el destino no permite leer, pide al usuario que pegue el backlog actual.
+Lee el backlog por el destino activo (ver `destinations/`), incluido lo que ya está en curso (`In Progress`, `In Review`, `In Release`). Si el destino no permite leer, pide al usuario que pegue el backlog actual.
 
 ### 2. Elegir la operación
 

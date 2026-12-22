@@ -39,14 +39,14 @@ DL-028-01 Cada módulo separa sus archivos por tipo para saber de un vistazo qu�
 
 **Sin folio** (fix o mejora puntual que aún no tiene tarea en el registro, p. ej. un `chore` de bookkeeping): el título va solo, sin folio ni corchetes, y el detalle va en las viñetas. Si se trata de trabajo que merece tarea, primero se registra la tarea.
 ```
-El grafo de tareas refleja lo integrado a release y registra DL-010 como descartada
-- chore(tasks) Se marcan las tareas integradas como en-release con su PR
+El registro deja claro qué se hizo en cada tarea
+- chore(tasks) Se completan los entregables de las tareas anteriores
 ```
 
-**Versión** (el commit que mueve lo ya publicado a liberado; el número es el `version` de `package.json`):
+**Versión** (el commit que publica lo integrado; el número es el `version` de `package.json`):
 ```
-[v0.3.0] Las 16 tareas integradas en release pasan a liberadas
-- chore(tasks) Se marcan como liberadas con la versión y la fecha de cierre
+[v0.3.0] Las referencias de la API cargan más rápido
+- chore(release) Se sube la versión en package.json
 ```
 El historial antiguo usa `v0.2.3 - fix(nav) …`; la forma vigente es `[vX.Y.Z] Título`. Ver [`branches`](../branches/SKILL.md#5-versiones).
 
@@ -107,6 +107,6 @@ npm run build                            # si toca scripts/, rutas, el render o 
 
 - No hay `npm test` ni linter configurado: las pruebas se corren por archivo y la verificación es `types:check` y `build` (ver [`tests`](../../tests/SKILL.md)). **Si alguna falla, dilo y no propongas el commit** hasta que el usuario decida.
 - **El cambio y su documentación van en el mismo commit:** si invalida `CLAUDE.md`, `scripts/CLAUDE.md`, el contrato de [`documentation`](../../documentation/SKILL.md) o una skill, actualízalo en ese mismo commit.
-- **Si la tarea está registrada en `.tasks/`**, el commit de cierre deja su `task.md` al día (`commits`, `estado`) y se corre `npm run tasks`. Un commit no puede contener su propio hash, así que los hashes se registran en un commit de seguimiento (`chore(tasks)`).
+- **Si la tarea tiene entregable en `.tasks/`**, debe describir lo que se commitea antes de abrir el PR (ver `task/definition`).
 
 En qué rama se commitea, quién autoriza el commit y qué no puede entrar (archivos prohibidos, `git add -A`) está en [`conventions/git`](../SKILL.md).

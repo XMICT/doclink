@@ -16,7 +16,7 @@ El backlog vive en el equipo **XMICT** de Linear (clave `XMI`), a través del MC
 | Grupo Ahora / Siguiente / Después | **Todo** = Ahora; **Backlog** = Siguiente o Después | Una línea `**Grupo:** Siguiente` o `**Grupo:** Después` al inicio de la descripción de las que están en Backlog |
 | Módulos que toca | Etiquetas del grupo **`module`** | `labels` o `addLabels` con una o varias de las seis (abajo); el grupo es de selección múltiple |
 | Objetivo (`DL-xxx`) | **Proyecto** | `save_project` con `addTeams: [XMI]`; se crea cuando nace el folio y se nombra `DL-xxx · título` |
-| Tipo | Etiqueta del grupo **`type`** | `labels` con una sola: `feature`, `bug`, `improvement` o `refactor`. `feat` → feature · `fix` y `hotfix` → bug · `refact` → refactor · `chore` y `recovery` → sin etiqueta. `improvement` es la mejora puntual a algo que ya existe |
+| Tipo | Etiqueta del grupo **`type`** | `labels` con una sola: `feature`, `bug`, `improvement` o `refactor`. `feat` → feature · `fix` y `hotfix` → bug · `refact` → refactor · `chore` y `recovery` → improvement. `improvement` es la mejora puntual a algo que ya existe |
 | Versión | No se modela | Sale de los tags `vX.Y.Z` de git |
 
 ### Estados
@@ -36,7 +36,7 @@ El backlog vive en el equipo **XMICT** de Linear (clave `XMI`), a través del MC
 
 ### Etiquetas
 
-Las mismas que en GitHub y en `task.md`, con otra escritura: en GitHub llevan prefijo (`kind/`, `module/`) porque allí las etiquetas son planas; en Linear se separan en grupos.
+Las mismas que en GitHub y en el entregable de la tarea, con otra escritura: en GitHub llevan prefijo (`kind/`, `module/`) porque allí las etiquetas son planas; en Linear se separan en grupos.
 
 | Grupo | Selección | Etiquetas | En GitHub |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Un cambio lleva **un** tipo y **uno o varios** módulos. Si ningún módulo enca
 | **Mover** | `save_issue` con `id` y el `state` nuevo; mostrar el antes y el después |
 | **Repriorizar** | `save_issue` con `id` y `priority`; los cambios por lote se confirman juntos |
 | **Enlazar entre elementos** | `parentId` para candidatas y `blockedBy` para dependencias; `relatedTo` para referencias sueltas |
-| **Enlazar con una tarea** | La clave `XMI-n` es la referencia hacia `origen` de `task.md` (cuando exista el campo, DL-030-02). Al arrancar la tarea: `save_issue` a `In Progress` y un comentario (`save_comment`) con el folio `DL-xxx-xx` y la rama. Después, con el PR: `links` con la URL |
+| **Enlazar con una tarea** | Al arrancar la tarea: `save_issue` a `In Progress` y un comentario (`save_comment`) con el folio `DL-xxx-xx` y la rama. Después, con el PR: `links` con la URL |
 | **Liberar** | `save_issue` a `Done` y un comentario con la versión (`vX.Y.Z`) |
 | **Descartar** | `save_issue` a `Canceled` y un comentario con el motivo |
 
@@ -86,6 +86,6 @@ Siempre se muestra el elemento completo antes de escribir y se espera el "sí" d
 ## Reglas
 
 - **La clave de Linear (`XMI-n`) y el folio (`DL-xxx-xx`) son distintos.** El folio nace en `task` al arrancar la tarea; `planning` nunca lo asigna ni lo escribe en una issue antes de ese momento.
-- **Una sola fuente de estado.** Para una tarea en curso o posterior, el registro del repositorio y git mandan; la issue se mueve para reflejarlos, no al revés.
+- **Una sola fuente de estado.** El estado de una tarea vive aquí; `.tasks/` no lo guarda. Lo integrado y publicado se confirma en git.
 - **Descripciones para personas.** Frases cortas, el mismo término para lo mismo; el detalle técnico para agentes va en una sección plegable `>>> Notas para agentes` al final.
 - **Nada de `.tasks/`.** Este destino solo escribe en Linear.

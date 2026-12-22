@@ -45,7 +45,7 @@
 ### 1. <Título como escenario>
 
 - **Descripción:** <una o dos oraciones>
-- **`tipo`:** <feat · fix · refact · hotfix · chore · recovery>
+- **`tipo`:** <feature · bug · improvement · refactor>
 - **Criterios de aceptación:** <los que cubre>
 - **Depende de:** <otra candidata, `DL-xxx-xx` o —>
 

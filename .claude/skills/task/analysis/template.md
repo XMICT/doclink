@@ -22,7 +22,7 @@
 
 ### De qué depende esta tarea
 
-<Diagrama obligatorio si hay dependencias o tareas sucesoras (relaciones `depende-de` de `task.md`): muestra en qué punto de la cadena está esta tarea y cómo está cada una de las demás. Colorea por `estado` de la tarea con las clases de abajo; omite las que no uses.>
+<Diagrama obligatorio si hay dependencias o tareas sucesoras (`relaciones` del entregable): muestra en qué punto de la cadena está esta tarea y cómo está cada una de las demás. Colorea según el estado de cada tarea en Linear o git, con las clases de abajo; omite las que no uses.>
 
 ```mermaid
 flowchart LR

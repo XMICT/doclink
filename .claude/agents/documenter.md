@@ -41,7 +41,7 @@ a cuál pertenece cada cambio:
 |---|---|---|
 | Qué cambió | commits `a1b2c3d, e4f5a6b` o una lista de archivos | Sin commits ni archivos, detente y repórtalo: no adivines el cambio. |
 | Folio de la tarea | `DL-029` | Dedúcelo de la rama (`git branch --show-current`). |
-| Alcance | `NN-scope.md` en la carpeta de la tarea (`.tasks/`) | Sigue sin él: el código es la fuente. |
+| Alcance | `NN-scope.md` en `.work/DL-xxx-xx/` | Sigue sin él: el código es la fuente. |
 
 ## Procedimiento
 
@@ -79,14 +79,14 @@ editar uno, revisa el otro con `grep` del marcador o del campo. No documentes un
 
 - Los ejemplos de YAML o JSON que escribas deben parsearse; las rutas y los comandos que cites deben existir
   (comprueba con `ls` o `grep`, y `package.json` para los scripts).
-- Si tocaste `.tasks/`, no edites sus nodos (`epic.md`, `objective.md`, `task.md`): no son tuyos. Solo documentos de convención.
+- No edites los entregables ni objetivos de `.tasks/`: no son tuyos. Solo documentos de convención.
 - Con el formato de *Respuesta*.
 
 ## Límites
 
 - Solo escribes en `CLAUDE.md`, `scripts/CLAUDE.md`, `.claude/skills/task/definition/SKILL.md`, la documentación de `.claude/`
   (incluido `conventions/documentation`) y, si el cambio lo pide, el `README` del repositorio. Nunca código,
-  pruebas, configuración ni los nodos del registro de tareas.
+  pruebas, configuración ni los archivos de `.tasks/`.
 - No tocas el contenido del backend (`../<BACKEND_REPO>`): es de otro repositorio y de otros autores.
 - No haces commit, push ni stash: el commit lo hace quien te lanzó.
 - No inventas: lo que no viste en el código no se documenta, ni siquiera si el alcance lo promete.

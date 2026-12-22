@@ -15,7 +15,7 @@ Cierra una tarea: toma la rama de trabajo, la publica y abre su PR. Tiene dos pa
 
 ## Formato del PR
 
-**Título.** `[DL-xxx-xx] Título`, con el folio **entre corchetes** (a diferencia del commit, que lleva `DL-xxx-xx` sin corchetes) y el título en lenguaje natural, igual que el del commit (`conventions/git/commits`). Con un solo commit, usa su título. Con varios, redacta el objetivo de toda la tarea, no el del último commit. Es el mismo texto del `titulo` de su `task.md`, salvo que lo haya dejado desactualizado.
+**Título.** `[DL-xxx-xx] Título`, con el folio **entre corchetes** (a diferencia del commit, que lleva `DL-xxx-xx` sin corchetes) y el título en lenguaje natural, igual que el del commit (`conventions/git/commits`). Con un solo commit, usa su título. Con varios, redacta el objetivo de toda la tarea, no el del último commit. Es el mismo texto del `titulo` de su entregable, salvo que lo haya dejado desactualizado.
 
 ```
 [DL-028] Reorganización del código por módulos y tipo de archivo
@@ -26,16 +26,16 @@ Cierra una tarea: toma la rama de trabajo, la publica y abre su PR. Tiene dos pa
 
 Nunca `dev`: ahí se integra a mano para probar, y no por PR. Si no es claro de dónde salió la rama, comprueba con `git merge-base` contra `origin/release` y pregunta si sigue sin ser claro.
 
-**Etiquetas.** Una sola, según el `tipo` de su `task.md` en `.tasks/`. Solo las que ya existen en el repo (`gh label list`); no se crean etiquetas nuevas y no hay etiquetas de módulo.
+**Etiquetas.** Una de tipo, según el `tipo` del entregable de la tarea. Solo las que ya existen en el repo (`gh label list`); no se crean etiquetas nuevas. Las de módulo (`module/*`) se agregan cuando existan en el repo (DL-031-01).
 
 | `tipo` de la tarea | Etiqueta |
 |---|---|
-| `feat` | `kind/feature` |
-| `fix` | `kind/bug` |
-| `refact` | `kind/refactor` |
-| `mejora` | `kind/improvement` |
+| `feature` | `kind/feature` |
+| `bug` | `kind/bug` |
+| `refactor` | `kind/refactor` |
+| `improvement` | `kind/improvement` |
 
-Si la tarea no está registrada (o `.tasks/` falta), deduce el tipo de los commits (`- type(scope)`). Si el tipo no está en la tabla (`hotfix`, `chore`, `recovery`), no pongas etiqueta por tu cuenta: dilo en el resumen y deja que el usuario elija.
+Si la tarea no tiene entregable, deduce el tipo de los commits (`- type(scope)`): `feat` → `kind/feature`, `fix` y `hotfix` → `kind/bug`, `refact` → `kind/refactor`; con otro, dilo en el resumen y deja que el usuario elija.
 
 **Revisores.** No asignes ninguno salvo que el usuario lo indique.
 
@@ -51,7 +51,7 @@ Qué logra la tarea para el usuario, en una o dos oraciones.
 
 Si algún cambio altera un formato que los autores del backend ya escriben (`nav.json`, OpenAPI, MDX), dilo en el punto correspondiente. No agregues más secciones ni detalle técnico: eso vive en los commits.
 
-**Documentos de la tarea.** Si el análisis, el alcance o los casos de uso de la tarea (`.tasks/`) aportan al revisor, resume en una línea lo que importa dentro de Objetivo o Cambios; si no, omítelo. No pegues su contenido ni agregues una sección de enlaces.
+**Documentos de la tarea.** Si el análisis, el alcance o los casos de uso de la tarea (`.work/`) aportan al revisor, resume en una línea lo que importa dentro de Objetivo o Cambios; si no, omítelo. No pegues su contenido ni agregues una sección de enlaces.
 
 El PR no es draft salvo que el usuario lo pida.
 
@@ -71,7 +71,7 @@ gh pr create --base <base> --head <rama> --title "<título>" --label "<etiqueta>
 ```
 
 La descripción se pasa con `--body-file` desde un archivo temporal para que respete los saltos de línea. Una `--label` por etiqueta.
-7. **Registrar en la tarea.** Con el PR creado y si `.tasks/` existe, edita su `task.md` en `.tasks/`: `pr` con el número del PR (entero), `estado: "en-revision"`, y `commits` completo si faltara alguno. Ejecuta `npm run tasks`; los avisos se los mencionas al usuario sin corregirlos. Ese cambio no lo commitees tú: queda para el commit de seguimiento que decida el usuario.
+7. **Revisar el entregable.** Antes de entregar, confirma que `.tasks/DL-xxx/DL-xxx-xx.md` describe lo que entra en el PR; si le falta algo, proponlo al usuario. No registra número de PR ni estado: si hay MCP de Linear, ofrece mover la issue a `In Review` (con confirmación).
 8. **Entregar.** Devuelve la URL del PR y recuerda lo que sigue siendo del usuario: probar en `dev` (merge a mano, sin PR), el merge del PR a `release` y la publicación hacia `main`.
 
 ## Nunca

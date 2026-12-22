@@ -10,7 +10,6 @@ npm run build        # Genera symlinks y construye para producción
 npm run start        # Inicia el servidor de producción en el puerto 4000
 npm run setup        # Solo regenera los symlinks y meta.json (sin servidor)
 npm run types:check  # Verifica tipos TypeScript (fumadocs-mdx + next typegen + tsc)
-npm run tasks        # Valida el registro de .tasks/ y muestra el resumen (--todas, --github, --json)
 ```
 
 No hay un script `npm test`: las pruebas son archivos `*.test.*` junto al código que prueban y se corren con `node --test <archivo>` (hoy: `src/modules/docs/plugins/`, `scripts/nav/` y `scripts/openapi/`).
@@ -28,21 +27,15 @@ No hay un script `npm test`: las pruebas son archivos `*.test.*` junto al códig
 
 ## Registro de tareas (`.tasks/`)
 
-Carpeta **versionada**: cada tarea vive en su rama y toca solo su propia carpeta, por eso dos ramas no chocan al registrar su trabajo. Si no existe en tu copia, omite esta sección.
+Carpeta **versionada** con **un entregable por tarea**, para entender qué se hizo en cada cambio y con qué intención. Si no existe en tu copia, omite esta sección.
 
-Todo trabajo en este repo (fix, feat, refact…) queda registrado con la estructura **épica → objetivo → tarea**: una carpeta por nivel (`continuous-improvement/DL-029/DL-029-02/`): la épica con un nombre en kebab-case y el objetivo y la tarea solo con su folio, y un nodo `.md` en cada una (`epic.md`, `objective.md`, `task.md`). El formato, las validaciones y cómo editar el registro están en [`definicion/SKILL.md`](.claude/skills/task/definition/SKILL.md); el comando `npm run tasks` es `.tasks/index.js` y un hook (`.claude/hooks/registry.js`) valida el registro tras cada edición de Claude y la bloquea si deja errores.
+`.tasks/DL-xxx/` es la carpeta del objetivo, con su `DL-xxx.md` y un `DL-xxx-xx.md` por tarea (título, `tipo`, `modules`, relaciones y contenido). No guarda estado, commits ni PR: eso vive en Linear y en git. No hay comandos que lo validen. El formato está en [`task/definition`](.claude/skills/task/definition/SKILL.md). Las tareas anteriores conservan el formato viejo (épica → objetivo → tarea) hasta que DL-031-01 las migre.
 
-La skill `task` ([`.claude/skills/task/`](.claude/skills/task/SKILL.md)) aplica estos pasos en cada fase de la tarea.
+Los documentos de trabajo (análisis, alcance, casos de uso, informes) van en `.work/<folio>/`, ignorado por git; el usuario los sube a Drive.
 
-**Al empezar una tarea:**
-1. Busca si ya existe una tarea para ese trabajo. Si no, ubica su objetivo `DL-xxx` o crea uno con el siguiente folio libre de todo el registro (nunca reutilices un folio), y dentro de él crea la tarea `DL-xxx-xx` con su `task.md`: `titulo` (escenario desde la perspectiva del usuario, como en [`conventions/git/commits`](.claude/skills/conventions/git/commits/SKILL.md)), una o dos oraciones de descripción, `tipo`, `estado: en-curso` e `inicio`.
-2. El objetivo va dentro de la épica que corresponda (la carpeta con su nombre, ej. `continuous-improvement`). Si ninguna encaja, propón una nueva al usuario antes de crearla.
-3. Declara en `relaciones` (`depende-de`, `corrige`, `reemplaza` o `relacionada`) solo las que sean reales y verificables. No inventes relaciones.
-4. La rama se llama solo con el folio de la tarea (`DL-023-01`), sin prefijo de tipo ni slug, y parte de `origin/release`. El mismo folio va en el título del commit (`DL-023-01 Escenario…`).
+**Al empezar una tarea:** busca si ya existe; si no, crea su entregable con el siguiente folio libre (nunca reutilices uno) y la rama con el mismo folio (`DL-023-01`, sin prefijo ni slug) desde `origin/release`. El folio abre el título del commit (`DL-023-01 Escenario…`).
 
-**Al avanzar:** mantén actualizados `rama`, `pr`, `commits` (hashes tal como quedan en `dev`), `estado`, `cierre` y `version` en `task.md`. Los análisis y notas largas son documentos numerados por orden de creación dentro de la carpeta de la tarea (`01-analysis.md`, `02-scope.md`…).
-
-**Siempre:** ejecuta `npm run tasks` después de editar el registro. No des por terminada la edición mientras reporte errores. Al usuario menciónale los avisos; no los corrijas sin preguntar.
+**Antes de abrir el PR:** completa el entregable con lo que realmente quedó.
 
 ## Architecture
 

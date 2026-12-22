@@ -20,7 +20,7 @@ Los archivos de instrucciones **no son skills independientes**: se leen con Read
 - **Nunca escribe en `.tasks/` ni asigna folios `DL-xxx-xx`.** La tarea nace en la skill `task`, cuando arranca. Mientras tanto, un elemento solo tiene la referencia que le da su destino.
 - **Solo usa lo que hay en la terminal**: `git`, `gh`, `npm`, `node` y el destino activo. No nombra herramientas de plataformas externas ni depende de ellas.
 - **Confirmación antes de crear o editar** un elemento en el destino. Mostrar el elemento completo es parte de la fase; escribirlo requiere un "sí" explícito. Leer no pide confirmación.
-- **Una idea no es una tarea.** Lo pendiente que deja una tarea, un análisis o un aviso del build se captura aquí con `ideas`, no en la `nota` de un `task.md`.
+- **Una idea no es una tarea.** Lo pendiente que deja una tarea, un análisis o un aviso del build se captura aquí con `ideas`, no en el entregable de una tarea.
 - **Solo hechos del repositorio.** Cada afirmación sobre doclink ("no existe", "ya lo hace") viene de algo que se vio en el código o en `.tasks/`; si no, se marca como supuesto.
 
 ## Destino activo

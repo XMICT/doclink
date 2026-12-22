@@ -1,6 +1,6 @@
 # Fase `requirement` — Definición
 
-Convierte una **Idea** en un elemento **Requerimiento**: la necesidad, cuándo se considera lista, qué no incluye y las **tareas candidatas** en que se parte, con dependencias. Es el insumo directo de la skill `task`: cada candidata trae lo que pide un `task.md` mínimo, de modo que arrancarla sea casi copiar el elemento.
+Convierte una **Idea** en un elemento **Requerimiento**: la necesidad, cuándo se considera lista, qué no incluye y las **tareas candidatas** en que se parte, con dependencias. Es el insumo directo de la skill `task`: cada candidata trae lo que pide un entregable mínimo, de modo que arrancarla sea casi copiar el elemento.
 
 Un requerimiento acotado y bien definido vale más que uno amplio y vago. Sé firme con el alcance.
 
@@ -20,7 +20,7 @@ Pregunta lo más importante primero, sin volcar todo el cuestionario; completa l
 
 Busca lo relacionado antes de escribir, sin abrir lo que no haga falta:
 
-- `npm run tasks -- --json` y `.tasks/` para tareas que toquen lo mismo, y sus `relaciones`.
+- `.tasks/` (con `Grep`) para tareas que toquen lo mismo, y sus `relaciones`.
 - El destino, para elementos parecidos (ver `destinations/`).
 - El código de `src/`, `scripts/` o `lib/` que el cambio tocaría, para confirmar que lo que se afirma ("ya existe", "no existe") es cierto. Para un recorrido amplio, apóyate en el agente `system-explorer`.
 
@@ -42,7 +42,7 @@ Si lo definido no cabe en una sola tarea, pártelo en fases y deja detallada la 
 |---|---|
 | **Título** | Escenario desde la perspectiva del usuario, como el título de un commit; sin nombres de archivos ni verbos de código, de menos de 50 caracteres y sin abusar de preposiciones (ver `conventions/git/commits`) |
 | **Descripción** | Una o dos oraciones: qué problema resuelve o qué se agrega |
-| **`tipo`** | Uno de `feat`, `fix`, `refact`, `hotfix`, `chore`, `recovery` (ver `task/definition`) |
+| **`tipo` y `modules`** | Un tipo (`feature`, `bug`, `improvement`, `refactor`) y uno o varios módulos (ver `task/definition`) |
 | **Criterios de aceptación** | Los del requerimiento que cubre esta tarea |
 | **Depende de** | Otras candidatas (o `DL-xxx-xx` ya existentes), solo cuando la relación es real y verificable |
 

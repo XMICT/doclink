@@ -32,7 +32,7 @@ Skill registrada en `.claude/skills/planning/`: `SKILL.md` orquesta (todas las f
 | Objetivo | Proyecto de Linear; al nacer el folio se nombra `DL-xxx · título` |
 | Versión | No se modela: sale de los tags `vX.Y.Z` de git |
 
-La clave de la issue (`XMI-n`) es la referencia de ida y vuelta con la tarea; el campo `origen` de `task.md` llega en DL-030-02.
+La clave de la issue (`XMI-n`) es la referencia de ida y vuelta con la tarea.
 
 ## Siembra del backlog
 
@@ -47,11 +47,15 @@ Se copian como ideas, cada una con la ruta y el commit de donde sale. **En esta 
 
 ## Cambios a las skills de `task`
 
-*Por definir por Carlos, que los hará dentro de esta tarea.*
+Decididos por Carlos. El registro deja de llevar estado, ahora que eso lo cubre Linear:
 
-**Intención:** las skills de `task` quedan con lo mínimo para definir una tarea: crear su `task.md` (título, descripción, `tipo`, relaciones, rama) y validarlo con `npm run tasks`. Lo que hoy hacen de más (`analysis`, `scope`, `use-cases` y la creación de la tarea desde la conversación) se reubica; dónde y cómo lo decide Carlos.
+- **Formato:** `.tasks/DL-xxx/` con `DL-xxx.md` (objetivo) y un entregable `DL-xxx-xx.md` por tarea: título, `tipo`, `modules`, relaciones y contenido. Sin épicas, estados, commits ni PR.
+- **Sin comandos:** se retiran `npm run tasks`, `.tasks/index.js` y el hook `registry.js`.
+- **Documentos de trabajo:** análisis, alcance, casos de uso e informes van en `.work/`, ignorado por git; Carlos los sube a Drive.
+- **Fases y agentes:** se conservan `analysis`, `scope`, `implementation`, `use-cases` y todos los agentes. No se agrega una fase para documentar.
+- **Migración** de las tareas anteriores al formato nuevo: DL-031-01.
 
-Lo que ya se sabe que **no** va aquí: el campo `origen` y las rutas rotas de `task/SKILL.md` quedan para DL-030-02 (Fase 3 del diseño), que se ajusta a lo que resulte de este recorte.
+El campo `origen` y los estados derivados de git que planteaba el diseño de DL-030-02 ya no aplican.
 
 ## Incrementos
 
@@ -61,4 +65,4 @@ Lo que ya se sabe que **no** va aquí: el campo `origen` y las rutas rotas de `t
 | 2 | Estructura de XMI | Los estados, grupos de etiquetas `type` y `module` y la convención de proyectos existen en XMI, creados con autorización de Carlos, y `destinations/linear.md` los describe | Hecho |
 | 3 | Destino `linear` | Con el MCP de Linear, cada fase muestra el elemento y solo lo crea o edita tras confirmación; `roadmap` respeta las dependencias "blocked by" | Hecho, sin probar con una issue real (decisión de Carlos) |
 | 4 | Siembra | Cada fila de "Siembra del backlog" existe en XMI con su referencia; `.tasks/` sin cambios | Parcial: 6 de 9 elementos creados en Triage (XMI-2 a XMI-7); faltan los 3 de DL-029-03 y la idea de referencia, a la espera de su `01-idea.md` |
-| 5 | Skills de `task` reducidas a lo mínimo para definir una tarea | Por definir por Carlos | Pendiente |
+| 5 | Skills de `task` con un entregable por tarea | Las skills, agentes y `CLAUDE.md` describen el formato nuevo; no queda ningún comando ni hook del registro; `.work/` está ignorado | Hecho, sin correr `/task` en una sesión nueva |
