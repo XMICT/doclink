@@ -40,7 +40,7 @@ Si lo definido no cabe en una sola tarea, pártelo en fases y deja detallada la 
 
 | Campo | Regla |
 |---|---|
-| **Título** | Escenario desde la perspectiva del usuario, como el título de un commit; sin nombres de archivos ni verbos de código |
+| **Título** | Escenario desde la perspectiva del usuario, como el título de un commit; sin nombres de archivos ni verbos de código, de menos de 50 caracteres y sin abusar de preposiciones (ver `conventions/git/commits`) |
 | **Descripción** | Una o dos oraciones: qué problema resuelve o qué se agrega |
 | **`tipo`** | Uno de `feat`, `fix`, `refact`, `hotfix`, `chore`, `recovery` (ver `task/definition`) |
 | **Criterios de aceptación** | Los del requerimiento que cubre esta tarea |

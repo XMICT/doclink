@@ -49,7 +49,7 @@ Arma el elemento **Idea** con estos campos:
 
 | Campo | Contenido |
 |---|---|
-| **Título** | Escenario desde la perspectiva del usuario, como el título de un commit (sin términos técnicos) |
+| **Título** | Escenario desde la perspectiva del usuario, como el título de un commit: sin términos técnicos y de menos de 50 caracteres, sin abusar de preposiciones (ver `conventions/git/commits`) |
 | **Qué duele** | El problema en 2–3 frases, no la solución |
 | **A quién** | Quién lo sufre: lector de la documentación, autor del backend o mantenedor |
 | **Evidencia** | Lo que se vio: archivo, aviso del build, `DL-xxx-xx`, commit o ruta. Si es opinión, dilo |
